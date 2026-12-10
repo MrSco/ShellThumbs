@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{4C7B67F8-CC17-4E6A-9D0D-68E6A1C26C21}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>ShellThumbs</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>ShellThumbs</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)x64\Release\</OutDir>
+    <IntDir>$(SolutionDir)x64\Release\ShellThumbs\</IntDir>
+    <TargetName>ShellThumbs</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(SolutionDir)x64\Debug\</OutDir>
+    <IntDir>$(SolutionDir)x64\Debug\ShellThumbs\</IntDir>
+    <TargetName>ShellThumbs</TargetName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ControlFlowGuard>Guard</ControlFlowGuard>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp23</LanguageStandard>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>third_party\gpr_vc5\vc5_decoder;third_party\gpr_vc5\vc5_common;third_party\gpr_vc5\common\public;third_party\gpr_vc5\common\private;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>src\assets;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(AppVerMaj)'!=''">APP_VER_MAJ=$(AppVerMaj);APP_VER_MIN=$(AppVerMin);APP_VER_BLD=$(AppVerBld);APP_VER_REV=$(AppVerRev);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(AppVersionStr)'!=''">APP_VERSION_STR=$(AppVersionStr);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)ShellThumbs.map</MapFileName>
+      <AdditionalDependencies>d2d1.lib;dwrite.lib;urlmon.lib;d3d11.lib;dxgi.lib;windowscodecs.lib;ole32.lib;shlwapi.lib;propsys.lib;gdiplus.lib;crypt32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\shell\dllmain.cpp" />
+    <ClCompile Include="src\common\FormatRegistry.cpp" />
+    <ClCompile Include="src\common\ShellPreviewHost.cpp" />
+    <ClCompile Include="src\formats\svg\SvgRender.cpp" />
+    <ClCompile Include="src\formats\sbsar\SbsarRender.cpp" />
+    <ClCompile Include="src\formats\psd\PsdRender.cpp" />
+    <ClCompile Include="src\formats\dxf\DxfRender.cpp" />
+    <ClCompile Include="src\formats\model3d\Model3DRender.cpp" />
+    <ClCompile Include="src\formats\model3d\puff.c" />
+    <ClCompile Include="src\formats\vector\VectorRender.cpp" />
+    <ClCompile Include="src\formats\font\FontRender.cpp" />
+    <ClCompile Include="src\formats\gcode\GcodeRender.cpp" />
+    <ClCompile Include="src\formats\dwg\DwgRender.cpp" />
+    <ClCompile Include="src\formats\rhino3dm\Rhino3dmRender.cpp" />
+    <ClCompile Include="src\formats\step\StepRender.cpp" />
+    <ClCompile Include="src\formats\c4d\C4dRender.cpp" />
+    <ClCompile Include="src\formats\pdf\PdfRender.cpp" />
+    <ClCompile Include="src\formats\gif\GifRender.cpp" />
+    <ClCompile Include="src\formats\cdr\CdrRender.cpp" />
+    <ClCompile Include="src\formats\skp\SkpRender.cpp" />
+    <ClCompile Include="src\formats\max\MaxRender.cpp" />
+    <ClCompile Include="src\formats\code\CodeRender.cpp" />
+    <ClCompile Include="src\formats\markdown\MarkdownRender.cpp" />
+    <ClCompile Include="src\formats\qoi\QoiRender.cpp" />
+    <ClCompile Include="src\formats\indd\InddRender.cpp" />
+    <ClCompile Include="src\formats\blend\zstddeclib.c">
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+    </ClCompile>
+    <ClCompile Include="src\formats\blend\BlendRender.cpp" />
+    <ClCompile Include="src\formats\raw\CameraRawRender.cpp" />
+    <ClCompile Include="src\formats\texture\TextureRender.cpp" />
+    <ClCompile Include="src\formats\apng\ApngRender.cpp" />
+    <ClCompile Include="src\formats\hdr\HdrRender.cpp" />
+    <ClCompile Include="src\formats\cur\CurRender.cpp" />
+    <ClCompile Include="src\formats\kra\KraRender.cpp" />
+    <ClCompile Include="src\formats\f3d\F3dRender.cpp" />
+    <ClCompile Include="src\formats\fcstd\FcstdRender.cpp" />
+    <ClCompile Include="src\formats\epub\EpubRender.cpp" />
+    <ClCompile Include="src\formats\ipt\IptRender.cpp" />
+    <ClCompile Include="src\formats\wbmp\WbmpRender.cpp" />
+    <ClCompile Include="src\formats\pcx\PcxRender.cpp" />
+    <ClCompile Include="src\formats\heic\HeicRender.cpp" />
+    <ClCompile Include="src\formats\xcf\XcfRender.cpp" />
+    <ClCompile Include="src\formats\solidworks\SolidWorksRender.cpp" />
+    <ClCompile Include="src\formats\cbz\CbzRender.cpp" />
+    <ClCompile Include="src\formats\procreate\ProcreateRender.cpp" />
+    <ClCompile Include="src\formats\csv\CsvRender.cpp" />
+    <ClCompile Include="src\formats\amf\AmfRender.cpp" />
+    <ClCompile Include="src\formats\dwf\DwfRender.cpp" />
+    <ClCompile Include="src\formats\flt\FltRender.cpp" />
+    <ClCompile Include="src\formats\rfa\RfaRender.cpp" />
+    <ClCompile Include="src\formats\ms3d\Ms3dRender.cpp" />
+    <ClCompile Include="src\formats\wrl\WrlRender.cpp" />
+    <ClCompile Include="src\formats\zipdoc\ZipDocRender.cpp" />
+    <ClCompile Include="src\formats\artmisc\ArtMiscRender.cpp" />
+    <ClCompile Include="src\shell\UniversalHandlers.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\formats\zipdoc\ZipDocRender.h" />
+    <ClInclude Include="src\formats\artmisc\ArtMiscRender.h" />
+    <ClInclude Include="src\common\Guids.h" />
+    <ClInclude Include="src\common\FormatRegistry.h" />
+    <ClInclude Include="src\common\ShellPreviewHost.h" />
+    <ClInclude Include="src\common\ZipExtractor.h" />
+    <ClInclude Include="src\formats\raw\CameraRawRender.h" />
+    <ClInclude Include="src\formats\texture\TextureRender.h" />
+    <ClInclude Include="src\formats\blend\BlendRender.h" />
+    <ClInclude Include="third_party\zstd\zstd.h" />
+    <ClInclude Include="src\formats\svg\SvgRender.h" />
+    <ClInclude Include="src\formats\sbsar\SbsarRender.h" />
+    <ClInclude Include="src\formats\psd\PsdRender.h" />
+    <ClInclude Include="src\formats\dxf\DxfRender.h" />
+    <ClInclude Include="src\formats\model3d\Model3DRender.h" />
+    <ClInclude Include="src\formats\vector\VectorRender.h" />
+    <ClInclude Include="src\formats\font\FontRender.h" />
+    <ClInclude Include="src\formats\gcode\GcodeRender.h" />
+    <ClInclude Include="src\formats\dwg\DwgRender.h" />
+    <ClInclude Include="src\formats\rhino3dm\Rhino3dmRender.h" />
+    <ClInclude Include="src\formats\step\StepRender.h" />
+    <ClInclude Include="src\formats\c4d\C4dRender.h" />
+    <ClInclude Include="src\formats\pdf\PdfRender.h" />
+    <ClInclude Include="src\formats\gif\GifRender.h" />
+    <ClInclude Include="src\formats\cdr\CdrRender.h" />
+    <ClInclude Include="src\formats\skp\SkpRender.h" />
+    <ClInclude Include="src\formats\max\MaxRender.h" />
+    <ClInclude Include="src\formats\code\CodeRender.h" />
+    <ClInclude Include="src\formats\markdown\MarkdownRender.h" />
+    <ClInclude Include="src\formats\qoi\QoiRender.h" />
+    <ClInclude Include="src\formats\apng\ApngRender.h" />
+    <ClInclude Include="src\formats\hdr\HdrRender.h" />
+    <ClInclude Include="third_party\tinyexr\tinyexr.h" />
+    <ClInclude Include="third_party\stb\stb_image.h" />
+    <ClInclude Include="src\formats\cur\CurRender.h" />
+    <ClInclude Include="src\formats\kra\KraRender.h" />
+    <ClInclude Include="src\formats\f3d\F3dRender.h" />
+    <ClInclude Include="src\formats\fcstd\FcstdRender.h" />
+    <ClInclude Include="src\formats\epub\EpubRender.h" />
+    <ClInclude Include="src\formats\ipt\IptRender.h" />
+    <ClInclude Include="src\formats\wbmp\WbmpRender.h" />
+    <ClInclude Include="src\formats\pcx\PcxRender.h" />
+    <ClInclude Include="src\formats\heic\HeicRender.h" />
+    <ClInclude Include="src\formats\xcf\XcfRender.h" />
+    <ClInclude Include="src\formats\solidworks\SolidWorksRender.h" />
+    <ClInclude Include="src\formats\cbz\CbzRender.h" />
+    <ClInclude Include="src\formats\procreate\ProcreateRender.h" />
+    <ClInclude Include="src\formats\csv\CsvRender.h" />
+    <ClInclude Include="src\formats\model3d\puff.h" />
+    <ClInclude Include="src\formats\model3d\MeshVS.h" />
+    <ClInclude Include="src\formats\model3d\MeshPS.h" />
+    <ClInclude Include="src\shell\UniversalHandlers.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="src\shell\ShellThumbs.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

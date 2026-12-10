@@ -1,0 +1,43 @@
+name: Bug Report
+description: File a bug report for ShellThumbs thumbnail generation or preview pane rendering
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue! Please provide as much detail as possible.
+  - type: input
+    id: extension
+    attributes:
+      label: File Format / Extension
+      description: What file format is affected (e.g. .obj, .gltf, .dwg, .psd)?
+      placeholder: ".obj"
+    validations:
+      required: true
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue Category
+      options:
+        - Thumbnail broken / not generating
+        - Preview Pane rendering error or crash
+        - App settings or registration issue
+        - Performance / high resource usage
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description of the Problem
+      description: Describe what happened versus what you expected to happen.
+    validations:
+      required: true
+  - type: input
+    id: os_version
+    attributes:
+      label: Windows Version & Architecture
+      description: e.g. Windows 11 23H2 (Build 22631), x64
+      placeholder: "Windows 11 Pro 23H2 (x64)"
+    validations:
+      required: true

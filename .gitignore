@@ -1,0 +1,66 @@
+# Visual Studio / MSVC Build Outputs
+.vs/
+.vscode/
+x64/
+Debug/
+Release/
+*.obj
+*.res
+*.exp
+*.lib
+*.ilk
+*.pdb
+*.tlog
+*.idb
+*.opensdf
+*.sdf
+*.ipch
+*.aps
+*.iobj
+*.ipdb
+third_party/libwinui/build/
+third_party/gpr_vc5/build/
+
+# Test and temporary binaries
+tests/*.exe
+tests/*.obj
+tests/output/
+tests/dummy_psd.png
+tests/test_psd_py.png
+tests/site_check.png
+tests/pricing_check.png
+tests/loopcut_*.png
+tests/verify_*.png
+tests/ref_underline.png
+tests/install_bottom.png
+
+# Application & DLL build outputs in root or release
+ShellThumbs.exe
+ShellThumbs.dll
+release/
+release_msix/
+
+# Scratch & diagnostic scripts
+scratch/
+
+# User-specific settings & caches
+*.user
+*.suo
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Certificates and keys
+*.pfx
+*.cer
+*.pvk
+
+# Node / Web temporary files
+website-next/.next/
+website-next/node_modules/
+
+docs/RELEASE_TODO.md
+
+Samples/

@@ -1,0 +1,5411 @@
+{
+  "primaryCount": 171,
+  "codeCount": 636,
+  "formats": [
+    {
+      "ext": ".svg",
+      "name": "Vector Graphic",
+      "badge": ".SVG",
+      "category": "design",
+      "categoryName": "Design, Vectors & SVG",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Direct2D Vector",
+      "description": "Vector Graphic (Direct2D Vector)",
+      "thumbImg": "/assets/renders/.svg_thumb.png",
+      "previewImg": "/assets/previews/.svg_preview.png"
+    },
+    {
+      "ext": ".psd",
+      "name": "Photoshop PSD",
+      "badge": ".PSD",
+      "category": "design",
+      "categoryName": "Design, Vectors & SVG",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Direct2D / PostScript",
+      "description": "Photoshop PSD (Direct2D / PostScript)",
+      "thumbImg": "/assets/renders/.psd_thumb.png",
+      "previewImg": "/assets/previews/.psd_preview.png"
+    },
+    {
+      "ext": ".dxf",
+      "name": "AutoCAD Drawing",
+      "badge": ".DXF",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "AutoCAD Drawing (CAD Parser)",
+      "thumbImg": "/assets/renders/.dxf_thumb.png",
+      "previewImg": "/assets/previews/.dxf_preview.png"
+    },
+    {
+      "ext": ".obj",
+      "name": "Wavefront 3D",
+      "badge": ".OBJ",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "Wavefront 3D (Interactive 3D)",
+      "thumbImg": "/assets/renders/.obj_thumb.png",
+      "previewImg": "/assets/previews/.obj_preview.png"
+    },
+    {
+      "ext": ".fbx",
+      "name": "Autodesk 3D",
+      "badge": ".FBX",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "Autodesk 3D (Interactive 3D)",
+      "thumbImg": "/assets/renders/.fbx_thumb.png",
+      "previewImg": "/assets/previews/.fbx_preview.png"
+    },
+    {
+      "ext": ".glb",
+      "name": "glTF 2.0 Binary 3D",
+      "badge": ".GLB",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "glTF 2.0 Binary 3D (Interactive 3D)",
+      "thumbImg": "/assets/renders/.glb_thumb.png",
+      "previewImg": "/assets/previews/.glb_preview.png"
+    },
+    {
+      "ext": ".eps",
+      "name": "Encapsulated PostScript",
+      "badge": ".EPS",
+      "category": "design",
+      "categoryName": "Design, Vectors & SVG",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Direct2D / PostScript",
+      "description": "Encapsulated PostScript (Direct2D / PostScript)",
+      "thumbImg": "/assets/renders/.eps_thumb.png",
+      "previewImg": "/assets/previews/.eps_preview.png"
+    },
+    {
+      "ext": ".ai",
+      "name": "Adobe Illustrator Artwork",
+      "badge": ".AI",
+      "category": "design",
+      "categoryName": "Design, Vectors & SVG",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Direct2D / PostScript",
+      "description": "Adobe Illustrator Artwork (Direct2D / PostScript)",
+      "thumbImg": "/assets/renders/.ai_thumb.png",
+      "previewImg": "/assets/previews/.ai_preview.png"
+    },
+    {
+      "ext": ".ttf",
+      "name": "TrueType Font",
+      "badge": ".TTF",
+      "category": "font",
+      "categoryName": "Typography & Fonts",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Font Waterfall",
+      "description": "TrueType Font (Font Waterfall)",
+      "thumbImg": "/assets/renders/.ttf_thumb.png",
+      "previewImg": "/assets/previews/.ttf_preview.png"
+    },
+    {
+      "ext": ".otf",
+      "name": "OpenType Font",
+      "badge": ".OTF",
+      "category": "font",
+      "categoryName": "Typography & Fonts",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Font Waterfall",
+      "description": "OpenType Font (Font Waterfall)",
+      "thumbImg": "/assets/renders/.otf_thumb.png",
+      "previewImg": "/assets/previews/.otf_preview.png"
+    },
+    {
+      "ext": ".stl",
+      "name": "3D Stereolithography",
+      "badge": ".STL",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "3D Stereolithography (Interactive 3D)",
+      "thumbImg": "/assets/renders/.stl_thumb.png",
+      "previewImg": "/assets/previews/.stl_preview.png"
+    },
+    {
+      "ext": ".gcode",
+      "name": "G-code Toolpath",
+      "badge": ".GCODE",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "G-code Toolpath (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.gcode_thumb.png",
+      "previewImg": "/assets/previews/.gcode_preview.png"
+    },
+    {
+      "ext": ".dwg",
+      "name": "AutoCAD Drawing",
+      "badge": ".DWG",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "AutoCAD Drawing (CAD Parser)",
+      "thumbImg": "/assets/renders/.dwg_thumb.png",
+      "previewImg": "/assets/previews/.dwg_preview.png"
+    },
+    {
+      "ext": ".3dm",
+      "name": "Rhino 3D Model",
+      "badge": ".3DM",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "Rhino 3D Model (Interactive 3D)",
+      "thumbImg": "/assets/renders/.3dm_thumb.png",
+      "previewImg": "/assets/previews/.3dm_preview.png"
+    },
+    {
+      "ext": ".stp",
+      "name": "STEP 3D CAD",
+      "badge": ".STP",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "STEP 3D CAD (CAD Parser)",
+      "thumbImg": "/assets/renders/.stp_thumb.png",
+      "previewImg": "/assets/previews/.stp_preview.png"
+    },
+    {
+      "ext": ".step",
+      "name": "STEP 3D CAD",
+      "badge": ".STEP",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "STEP 3D CAD (CAD Parser)",
+      "thumbImg": "/assets/renders/.step_thumb.png",
+      "previewImg": "/assets/previews/.step_preview.png"
+    },
+    {
+      "ext": ".ply",
+      "name": "Stanford Triangle 3D",
+      "badge": ".PLY",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "Stanford Triangle 3D (Interactive 3D)",
+      "thumbImg": "/assets/renders/.ply_thumb.png",
+      "previewImg": "/assets/previews/.ply_preview.png"
+    },
+    {
+      "ext": ".dae",
+      "name": "COLLADA 3D Asset",
+      "badge": ".DAE",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "COLLADA 3D Asset (Interactive 3D)",
+      "thumbImg": "/assets/renders/.dae_thumb.png",
+      "previewImg": "/assets/previews/.dae_preview.png"
+    },
+    {
+      "ext": ".usdz",
+      "name": "Universal Scene Description",
+      "badge": ".USDZ",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "Universal Scene Description (Interactive 3D)",
+      "thumbImg": "/assets/renders/.usdz_thumb.png",
+      "previewImg": "/assets/previews/.usdz_preview.png"
+    },
+    {
+      "ext": ".gltf",
+      "name": "glTF 2.0 3D Model",
+      "badge": ".GLTF",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "glTF 2.0 3D Model (Interactive 3D)",
+      "thumbImg": "/assets/renders/.gltf_thumb.png",
+      "previewImg": "/assets/previews/.gltf_preview.png"
+    },
+    {
+      "ext": ".c4d",
+      "name": "Cinema 4D Project",
+      "badge": ".C4D",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "Cinema 4D Project (Interactive 3D)",
+      "thumbImg": "/assets/renders/.c4d_thumb.png",
+      "previewImg": "/assets/previews/.c4d_preview.png"
+    },
+    {
+      "ext": ".pdf",
+      "name": "PDF Document",
+      "badge": ".PDF",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "PDF Document (Rich Document)",
+      "thumbImg": "/assets/renders/.pdf_thumb.png",
+      "previewImg": "/assets/previews/.pdf_preview.png"
+    },
+    {
+      "ext": ".gif",
+      "name": "GIF Animation",
+      "badge": ".GIF",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "GIF Animation (Raster & Animation)",
+      "thumbImg": "/assets/renders/.gif_thumb.png",
+      "previewImg": "/assets/previews/.gif_preview.png"
+    },
+    {
+      "ext": ".usd",
+      "name": "Universal Scene Description",
+      "badge": ".USD",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "Universal Scene Description (Interactive 3D)",
+      "thumbImg": "/assets/renders/.usd_thumb.png",
+      "previewImg": "/assets/previews/.usd_preview.png"
+    },
+    {
+      "ext": ".igs",
+      "name": "Initial Graphics Exchange (IGES)",
+      "badge": ".IGS",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "Initial Graphics Exchange (IGES) (CAD Parser)",
+      "thumbImg": "/assets/renders/.igs_thumb.png",
+      "previewImg": "/assets/previews/.igs_preview.png"
+    },
+    {
+      "ext": ".iges",
+      "name": "Initial Graphics Exchange (IGES)",
+      "badge": ".IGES",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "Initial Graphics Exchange (IGES) (CAD Parser)",
+      "thumbImg": "/assets/renders/.iges_thumb.png",
+      "previewImg": "/assets/previews/.iges_preview.png"
+    },
+    {
+      "ext": ".nc",
+      "name": "CNC Numerical Control Toolpath",
+      "badge": ".NC",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "CNC Numerical Control Toolpath (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.nc_thumb.png",
+      "previewImg": "/assets/previews/.nc_preview.png"
+    },
+    {
+      "ext": ".tap",
+      "name": "Mach3 / CNC Toolpath",
+      "badge": ".TAP",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "Mach3 / CNC Toolpath (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.tap_thumb.png",
+      "previewImg": "/assets/previews/.tap_preview.png"
+    },
+    {
+      "ext": ".gco",
+      "name": "G-code Toolpath",
+      "badge": ".GCO",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "G-code Toolpath (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.gco_thumb.png",
+      "previewImg": "/assets/previews/.gco_preview.png"
+    },
+    {
+      "ext": ".bgcode",
+      "name": "Prusa Binary G-code",
+      "badge": ".BGCODE",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "Prusa Binary G-code (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.bgcode_thumb.png",
+      "previewImg": "/assets/previews/.bgcode_preview.png"
+    },
+    {
+      "ext": ".cdr",
+      "name": "CorelDRAW Drawing",
+      "badge": ".CDR",
+      "category": "design",
+      "categoryName": "Design, Vectors & SVG",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Direct2D / PostScript",
+      "description": "CorelDRAW Drawing (Direct2D / PostScript)",
+      "thumbImg": "/assets/renders/.cdr_thumb.png",
+      "previewImg": "/assets/previews/.cdr_preview.png"
+    },
+    {
+      "ext": ".ngc",
+      "name": "CNC Numerical Control Toolpath",
+      "badge": ".NGC",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "CNC Numerical Control Toolpath (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.ngc_thumb.png",
+      "previewImg": "/assets/previews/.ngc_preview.png"
+    },
+    {
+      "ext": ".3ds",
+      "name": "Autodesk 3D Studio",
+      "badge": ".3DS",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "Autodesk 3D Studio (Interactive 3D)",
+      "thumbImg": "/assets/renders/.3ds_thumb.png",
+      "previewImg": "/assets/previews/.3ds_preview.png"
+    },
+    {
+      "ext": ".skp",
+      "name": "SketchUp 3D Model",
+      "badge": ".SKP",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "SketchUp 3D Model (Interactive 3D)",
+      "thumbImg": "/assets/renders/.skp_thumb.png",
+      "previewImg": "/assets/previews/.skp_preview.png"
+    },
+    {
+      "ext": ".max",
+      "name": "Autodesk 3ds Max Scene",
+      "badge": ".MAX",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "Autodesk 3ds Max Scene (Interactive 3D)",
+      "thumbImg": "/assets/renders/.max_thumb.png",
+      "previewImg": "/assets/previews/.max_preview.png"
+    },
+    {
+      "ext": ".qoi",
+      "name": "Quite OK Image",
+      "badge": ".QOI",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "Quite OK Image (Raster & Animation)",
+      "thumbImg": "/assets/renders/.qoi_thumb.png",
+      "previewImg": "/assets/previews/.qoi_preview.png"
+    },
+    {
+      "ext": ".indd",
+      "name": "Adobe InDesign Document",
+      "badge": ".INDD",
+      "category": "design",
+      "categoryName": "Design, Vectors & SVG",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Direct2D / PostScript",
+      "description": "Adobe InDesign Document (Direct2D / PostScript)",
+      "thumbImg": "/assets/renders/.indd_thumb.png",
+      "previewImg": "/assets/previews/.indd_preview.png"
+    },
+    {
+      "ext": ".idml",
+      "name": "InDesign Markup Language",
+      "badge": ".IDML",
+      "category": "design",
+      "categoryName": "Design, Vectors & SVG",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Direct2D / PostScript",
+      "description": "InDesign Markup Language (Direct2D / PostScript)",
+      "thumbImg": "/assets/renders/.idml_thumb.png",
+      "previewImg": "/assets/previews/.idml_preview.png"
+    },
+    {
+      "ext": ".blend",
+      "name": "Blender 3D Project",
+      "badge": ".BLEND",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "Blender 3D Project (Interactive 3D)",
+      "thumbImg": "/assets/renders/.blend_thumb.png",
+      "previewImg": "/assets/previews/.blend_preview.png"
+    },
+    {
+      "ext": ".cr2",
+      "name": "Canon Raw Image",
+      "badge": ".CR2",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Canon Raw Image (Camera RAW)",
+      "thumbImg": "/assets/renders/.cr2_thumb.png",
+      "previewImg": "/assets/previews/.cr2_preview.png"
+    },
+    {
+      "ext": ".cr3",
+      "name": "Canon Raw Image v3",
+      "badge": ".CR3",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Canon Raw Image v3 (Camera RAW)",
+      "thumbImg": "/assets/renders/.cr3_thumb.png",
+      "previewImg": "/assets/previews/.cr3_preview.png"
+    },
+    {
+      "ext": ".nef",
+      "name": "Nikon Electronic Format",
+      "badge": ".NEF",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Nikon Electronic Format (Camera RAW)",
+      "thumbImg": "/assets/renders/.nef_thumb.png",
+      "previewImg": "/assets/previews/.nef_preview.png"
+    },
+    {
+      "ext": ".arw",
+      "name": "Sony Alpha Raw",
+      "badge": ".ARW",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Sony Alpha Raw (Camera RAW)",
+      "thumbImg": "/assets/renders/.arw_thumb.png",
+      "previewImg": "/assets/previews/.arw_preview.png"
+    },
+    {
+      "ext": ".dng",
+      "name": "Adobe Digital Negative",
+      "badge": ".DNG",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Adobe Digital Negative (Camera RAW)",
+      "thumbImg": "/assets/renders/.dng_thumb.png",
+      "previewImg": "/assets/previews/.dng_preview.png"
+    },
+    {
+      "ext": ".orf",
+      "name": "Olympus Raw Format",
+      "badge": ".ORF",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Olympus Raw Format (Camera RAW)",
+      "thumbImg": "/assets/renders/.orf_thumb.png",
+      "previewImg": "/assets/previews/.orf_preview.png"
+    },
+    {
+      "ext": ".rw2",
+      "name": "Panasonic Lumix Raw",
+      "badge": ".RW2",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Panasonic Lumix Raw (Camera RAW)",
+      "thumbImg": "/assets/renders/.rw2_thumb.png",
+      "previewImg": "/assets/previews/.rw2_preview.png"
+    },
+    {
+      "ext": ".pef",
+      "name": "Pentax Electronic Format",
+      "badge": ".PEF",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Pentax Electronic Format (Camera RAW)",
+      "thumbImg": "/assets/renders/.pef_thumb.png",
+      "previewImg": "/assets/previews/.pef_preview.png"
+    },
+    {
+      "ext": ".raf",
+      "name": "Fujifilm Raw Format",
+      "badge": ".RAF",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Fujifilm Raw Format (Camera RAW)",
+      "thumbImg": "/assets/renders/.raf_thumb.png",
+      "previewImg": "/assets/previews/.raf_preview.png"
+    },
+    {
+      "ext": ".psb",
+      "name": "Photoshop Large Document",
+      "badge": ".PSB",
+      "category": "design",
+      "categoryName": "Design, Vectors & SVG",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Direct2D / PostScript",
+      "description": "Photoshop Large Document (Direct2D / PostScript)",
+      "thumbImg": "/assets/renders/.psb_thumb.png",
+      "previewImg": "/assets/previews/.psb_preview.png"
+    },
+    {
+      "ext": ".tga",
+      "name": "Truevision Targa Graphic",
+      "badge": ".TGA",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "Truevision Targa Graphic (Raster & Animation)",
+      "thumbImg": "/assets/renders/.tga_thumb.png",
+      "previewImg": "/assets/previews/.tga_preview.png"
+    },
+    {
+      "ext": ".dds",
+      "name": "DirectDraw Surface Texture",
+      "badge": ".DDS",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "DirectDraw Surface Texture (Raster & Animation)",
+      "thumbImg": "/assets/renders/.dds_thumb.png",
+      "previewImg": "/assets/previews/.dds_preview.png"
+    },
+    {
+      "ext": ".apng",
+      "name": "Animated Portable Network Graphics",
+      "badge": ".APNG",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "Animated Portable Network Graphics (Raster & Animation)",
+      "thumbImg": "/assets/renders/.apng_thumb.png",
+      "previewImg": "/assets/previews/.apng_preview.png"
+    },
+    {
+      "ext": ".png",
+      "name": "Portable Network Graphics",
+      "badge": ".PNG",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "Portable Network Graphics (Raster & Animation)",
+      "thumbImg": "/assets/renders/.png_thumb.png",
+      "previewImg": "/assets/previews/.png_preview.png"
+    },
+    {
+      "ext": ".hdr",
+      "name": "Radiance High Dynamic Range Image",
+      "badge": ".HDR",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "Radiance High Dynamic Range Image (Raster & Animation)",
+      "thumbImg": "/assets/renders/.hdr_thumb.png",
+      "previewImg": "/assets/previews/.hdr_preview.png"
+    },
+    {
+      "ext": ".exr",
+      "name": "OpenEXR Image",
+      "badge": ".EXR",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "OpenEXR Image (Raster & Animation)",
+      "thumbImg": "/assets/renders/.exr_thumb.png",
+      "previewImg": "/assets/previews/.exr_preview.png"
+    },
+    {
+      "ext": ".cur",
+      "name": "Windows Cursor",
+      "badge": ".CUR",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "Windows Cursor (Raster & Animation)",
+      "thumbImg": "/assets/renders/.cur_thumb.png",
+      "previewImg": "/assets/previews/.cur_preview.png"
+    },
+    {
+      "ext": ".kra",
+      "name": "Krita Painting Document",
+      "badge": ".KRA",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "Krita Painting Document (Raster & Animation)",
+      "thumbImg": "/assets/renders/.kra_thumb.png",
+      "previewImg": "/assets/previews/.kra_preview.png"
+    },
+    {
+      "ext": ".f3d",
+      "name": "Autodesk Fusion 360 Archive",
+      "badge": ".F3D",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "Autodesk Fusion 360 Archive (CAD Parser)",
+      "thumbImg": "/assets/renders/.f3d_thumb.png",
+      "previewImg": "/assets/previews/.f3d_preview.png"
+    },
+    {
+      "ext": ".fcstd",
+      "name": "FreeCAD Document",
+      "badge": ".FCSTD",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "FreeCAD Document (CAD Parser)",
+      "thumbImg": "/assets/renders/.fcstd_thumb.png",
+      "previewImg": "/assets/previews/.fcstd_preview.png"
+    },
+    {
+      "ext": ".epub",
+      "name": "Electronic Publication (EPUB)",
+      "badge": ".EPUB",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Electronic Publication (EPUB) (Rich Document)",
+      "thumbImg": "/assets/renders/.epub_thumb.png",
+      "previewImg": "/assets/previews/.epub_preview.png"
+    },
+    {
+      "ext": ".ipt",
+      "name": "Autodesk Inventor Part",
+      "badge": ".IPT",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "Autodesk Inventor Part (CAD Parser)",
+      "thumbImg": "/assets/renders/.ipt_thumb.png",
+      "previewImg": "/assets/previews/.ipt_preview.png"
+    },
+    {
+      "ext": ".wbmp",
+      "name": "Wireless Application Protocol Bitmap",
+      "badge": ".WBMP",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "Wireless Application Protocol Bitmap (Raster & Animation)",
+      "thumbImg": "/assets/renders/.wbmp_thumb.png",
+      "previewImg": "/assets/previews/.wbmp_preview.png"
+    },
+    {
+      "ext": ".pcx",
+      "name": "Personal Computer Exchange",
+      "badge": ".PCX",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "Personal Computer Exchange (Raster & Animation)",
+      "thumbImg": "/assets/renders/.pcx_thumb.png",
+      "previewImg": "/assets/previews/.pcx_preview.png"
+    },
+    {
+      "ext": ".heic",
+      "name": "High Efficiency Image Container",
+      "badge": ".HEIC",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "High Efficiency Image Container (Raster & Animation)",
+      "thumbImg": "/assets/renders/.heic_thumb.png",
+      "previewImg": "/assets/previews/.heic_preview.png"
+    },
+    {
+      "ext": ".heif",
+      "name": "High Efficiency Image Format",
+      "badge": ".HEIF",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "High Efficiency Image Format (Raster & Animation)",
+      "thumbImg": "/assets/renders/.heif_thumb.png",
+      "previewImg": "/assets/previews/.heif_preview.png"
+    },
+    {
+      "ext": ".xcf",
+      "name": "GIMP Image Document",
+      "badge": ".XCF",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "GIMP Image Document (Raster & Animation)",
+      "thumbImg": "/assets/renders/.xcf_thumb.png",
+      "previewImg": "/assets/previews/.xcf_preview.png"
+    },
+    {
+      "ext": ".sldprt",
+      "name": "SolidWorks Part",
+      "badge": ".SLDPRT",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "SolidWorks Part (CAD Parser)",
+      "thumbImg": "/assets/renders/.sldprt_thumb.png",
+      "previewImg": "/assets/previews/.sldprt_preview.png"
+    },
+    {
+      "ext": ".sldasm",
+      "name": "SolidWorks Assembly",
+      "badge": ".SLDASM",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "SolidWorks Assembly (CAD Parser)",
+      "thumbImg": "/assets/renders/.sldasm_thumb.png",
+      "previewImg": "/assets/previews/.sldasm_preview.png"
+    },
+    {
+      "ext": ".iam",
+      "name": "Autodesk Inventor Assembly",
+      "badge": ".IAM",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "Autodesk Inventor Assembly (CAD Parser)",
+      "thumbImg": "/assets/renders/.iam_thumb.png",
+      "previewImg": "/assets/previews/.iam_preview.png"
+    },
+    {
+      "ext": ".cbz",
+      "name": "Comic Book Archive (ZIP)",
+      "badge": ".CBZ",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Comic Book Archive (ZIP) (Rich Document)",
+      "thumbImg": "/assets/renders/.cbz_thumb.png",
+      "previewImg": "/assets/previews/.cbz_preview.png"
+    },
+    {
+      "ext": ".procreate",
+      "name": "Procreate Artwork",
+      "badge": ".PROCREATE",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "Procreate Artwork (Raster & Animation)",
+      "thumbImg": "/assets/renders/.procreate_thumb.png",
+      "previewImg": "/assets/previews/.procreate_preview.png"
+    },
+    {
+      "ext": ".amf",
+      "name": "Additive Manufacturing File",
+      "badge": ".AMF",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "Additive Manufacturing File (Interactive 3D)",
+      "thumbImg": "/assets/renders/.amf_thumb.png",
+      "previewImg": "/assets/previews/.amf_preview.png"
+    },
+    {
+      "ext": ".dwf",
+      "name": "Design Web Format",
+      "badge": ".DWF",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "Design Web Format (CAD Parser)",
+      "thumbImg": "/assets/renders/.dwf_thumb.png",
+      "previewImg": "/assets/previews/.dwf_preview.png"
+    },
+    {
+      "ext": ".flt",
+      "name": "OpenFlight 3D Scene",
+      "badge": ".FLT",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "OpenFlight 3D Scene (Interactive 3D)",
+      "thumbImg": "/assets/renders/.flt_thumb.png",
+      "previewImg": "/assets/previews/.flt_preview.png"
+    },
+    {
+      "ext": ".rfa",
+      "name": "Revit Family Architecture",
+      "badge": ".RFA",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "Revit Family Architecture (CAD Parser)",
+      "thumbImg": "/assets/renders/.rfa_thumb.png",
+      "previewImg": "/assets/previews/.rfa_preview.png"
+    },
+    {
+      "ext": ".ms3d",
+      "name": "MilkShape 3D Model",
+      "badge": ".MS3D",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "MilkShape 3D Model (Interactive 3D)",
+      "thumbImg": "/assets/renders/.ms3d_thumb.png",
+      "previewImg": "/assets/previews/.ms3d_preview.png"
+    },
+    {
+      "ext": ".wrl",
+      "name": "VRML 3D World",
+      "badge": ".WRL",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "VRML 3D World (Interactive 3D)",
+      "thumbImg": "/assets/renders/.wrl_thumb.png",
+      "previewImg": "/assets/previews/.wrl_preview.png"
+    },
+    {
+      "ext": ".odt",
+      "name": "OpenDocument Text",
+      "badge": ".ODT",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "OpenDocument Text (Rich Document)",
+      "thumbImg": "/assets/renders/.odt_thumb.png",
+      "previewImg": "/assets/previews/.odt_preview.png"
+    },
+    {
+      "ext": ".ods",
+      "name": "OpenDocument Spreadsheet",
+      "badge": ".ODS",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "OpenDocument Spreadsheet (Rich Document)",
+      "thumbImg": "/assets/renders/.ods_thumb.png",
+      "previewImg": "/assets/previews/.ods_preview.png"
+    },
+    {
+      "ext": ".odp",
+      "name": "OpenDocument Presentation",
+      "badge": ".ODP",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "OpenDocument Presentation (Rich Document)",
+      "thumbImg": "/assets/renders/.odp_thumb.png",
+      "previewImg": "/assets/previews/.odp_preview.png"
+    },
+    {
+      "ext": ".odg",
+      "name": "OpenDocument Graphic",
+      "badge": ".ODG",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "OpenDocument Graphic (Rich Document)",
+      "thumbImg": "/assets/renders/.odg_thumb.png",
+      "previewImg": "/assets/previews/.odg_preview.png"
+    },
+    {
+      "ext": ".ott",
+      "name": "OpenDocument Text Template",
+      "badge": ".OTT",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "OpenDocument Text Template (Rich Document)",
+      "thumbImg": "/assets/renders/.ott_thumb.png",
+      "previewImg": "/assets/previews/.ott_preview.png"
+    },
+    {
+      "ext": ".ots",
+      "name": "OpenDocument Spreadsheet Template",
+      "badge": ".OTS",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "OpenDocument Spreadsheet Template (Rich Document)",
+      "thumbImg": "/assets/renders/.ots_thumb.png",
+      "previewImg": "/assets/previews/.ots_preview.png"
+    },
+    {
+      "ext": ".otp",
+      "name": "OpenDocument Presentation Template",
+      "badge": ".OTP",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "OpenDocument Presentation Template (Rich Document)",
+      "thumbImg": "/assets/renders/.otp_thumb.png",
+      "previewImg": "/assets/previews/.otp_preview.png"
+    },
+    {
+      "ext": ".otg",
+      "name": "OpenDocument Graphic Template",
+      "badge": ".OTG",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "OpenDocument Graphic Template (Rich Document)",
+      "thumbImg": "/assets/renders/.otg_thumb.png",
+      "previewImg": "/assets/previews/.otg_preview.png"
+    },
+    {
+      "ext": ".ora",
+      "name": "OpenRaster Image",
+      "badge": ".ORA",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "OpenRaster Image (Raster & Animation)",
+      "thumbImg": "/assets/renders/.ora_thumb.png",
+      "previewImg": "/assets/previews/.ora_preview.png"
+    },
+    {
+      "ext": ".docx",
+      "name": "Microsoft Word Document",
+      "badge": ".DOCX",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Microsoft Word Document (Rich Document)",
+      "thumbImg": "/assets/renders/.docx_thumb.png",
+      "previewImg": "/assets/previews/.docx_preview.png"
+    },
+    {
+      "ext": ".xlsx",
+      "name": "Microsoft Excel Spreadsheet",
+      "badge": ".XLSX",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Microsoft Excel Spreadsheet (Rich Document)",
+      "thumbImg": "/assets/renders/.xlsx_thumb.png",
+      "previewImg": "/assets/previews/.xlsx_preview.png"
+    },
+    {
+      "ext": ".pptx",
+      "name": "Microsoft PowerPoint Presentation",
+      "badge": ".PPTX",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Microsoft PowerPoint Presentation (Rich Document)",
+      "thumbImg": "/assets/renders/.pptx_thumb.png",
+      "previewImg": "/assets/previews/.pptx_preview.png"
+    },
+    {
+      "ext": ".ppt",
+      "name": "Microsoft PowerPoint 97-2003 Presentation",
+      "badge": ".PPT",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Microsoft PowerPoint 97-2003 Presentation (Rich Document)",
+      "thumbImg": "/assets/renders/.ppt_thumb.png",
+      "previewImg": "/assets/previews/.ppt_preview.png"
+    },
+    {
+      "ext": ".dotx",
+      "name": "Microsoft Word Template",
+      "badge": ".DOTX",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Microsoft Word Template (Rich Document)",
+      "thumbImg": "/assets/renders/.dotx_thumb.png",
+      "previewImg": "/assets/previews/.dotx_preview.png"
+    },
+    {
+      "ext": ".xltx",
+      "name": "Microsoft Excel Template",
+      "badge": ".XLTX",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Microsoft Excel Template (Rich Document)",
+      "thumbImg": "/assets/renders/.xltx_thumb.png",
+      "previewImg": "/assets/previews/.xltx_preview.png"
+    },
+    {
+      "ext": ".potx",
+      "name": "Microsoft PowerPoint Template",
+      "badge": ".POTX",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Microsoft PowerPoint Template (Rich Document)",
+      "thumbImg": "/assets/renders/.potx_thumb.png",
+      "previewImg": "/assets/previews/.potx_preview.png"
+    },
+    {
+      "ext": ".vsdx",
+      "name": "Microsoft Visio Drawing",
+      "badge": ".VSDX",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Microsoft Visio Drawing (Rich Document)",
+      "thumbImg": "/assets/renders/.vsdx_thumb.png",
+      "previewImg": "/assets/previews/.vsdx_preview.png"
+    },
+    {
+      "ext": ".vsdm",
+      "name": "Microsoft Visio Macro Drawing",
+      "badge": ".VSDM",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Microsoft Visio Macro Drawing (Rich Document)",
+      "thumbImg": "/assets/renders/.vsdm_thumb.png",
+      "previewImg": "/assets/previews/.vsdm_preview.png"
+    },
+    {
+      "ext": ".xps",
+      "name": "XML Paper Specification",
+      "badge": ".XPS",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "XML Paper Specification (Rich Document)",
+      "thumbImg": "/assets/renders/.xps_thumb.png",
+      "previewImg": "/assets/previews/.xps_preview.png"
+    },
+    {
+      "ext": ".oxps",
+      "name": "Open XML Paper Specification",
+      "badge": ".OXPS",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Open XML Paper Specification (Rich Document)",
+      "thumbImg": "/assets/renders/.oxps_thumb.png",
+      "previewImg": "/assets/previews/.oxps_preview.png"
+    },
+    {
+      "ext": ".xmind",
+      "name": "XMind Mind Map",
+      "badge": ".XMIND",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "XMind Mind Map (Rich Document)",
+      "thumbImg": "/assets/renders/.xmind_thumb.png",
+      "previewImg": "/assets/previews/.xmind_preview.png"
+    },
+    {
+      "ext": ".sketch",
+      "name": "Sketch Design File",
+      "badge": ".SKETCH",
+      "category": "design",
+      "categoryName": "Design, Vectors & SVG",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Direct2D / PostScript",
+      "description": "Sketch Design File (Direct2D / PostScript)",
+      "thumbImg": "/assets/renders/.sketch_thumb.png",
+      "previewImg": "/assets/previews/.sketch_preview.png"
+    },
+    {
+      "ext": ".fig",
+      "name": "Figma Design File",
+      "badge": ".FIG",
+      "category": "design",
+      "categoryName": "Design, Vectors & SVG",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Direct2D / PostScript",
+      "description": "Figma Design File (Direct2D / PostScript)",
+      "thumbImg": "/assets/renders/.fig_thumb.png",
+      "previewImg": "/assets/previews/.fig_preview.png"
+    },
+    {
+      "ext": ".xd",
+      "name": "Adobe XD Project",
+      "badge": ".XD",
+      "category": "design",
+      "categoryName": "Design, Vectors & SVG",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Direct2D / PostScript",
+      "description": "Adobe XD Project (Direct2D / PostScript)",
+      "thumbImg": "/assets/renders/.xd_thumb.png",
+      "previewImg": "/assets/previews/.xd_preview.png"
+    },
+    {
+      "ext": ".pages",
+      "name": "Apple Pages Document",
+      "badge": ".PAGES",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Apple Pages Document (Rich Document)",
+      "thumbImg": "/assets/renders/.pages_thumb.png",
+      "previewImg": "/assets/previews/.pages_preview.png"
+    },
+    {
+      "ext": ".numbers",
+      "name": "Apple Numbers Spreadsheet",
+      "badge": ".NUMBERS",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Apple Numbers Spreadsheet (Rich Document)",
+      "thumbImg": "/assets/renders/.numbers_thumb.png",
+      "previewImg": "/assets/previews/.numbers_preview.png"
+    },
+    {
+      "ext": ".key",
+      "name": "Apple Keynote Presentation",
+      "badge": ".KEY",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Apple Keynote Presentation (Rich Document)",
+      "thumbImg": "/assets/renders/.key_thumb.png",
+      "previewImg": "/assets/previews/.key_preview.png"
+    },
+    {
+      "ext": ".lxf",
+      "name": "LEGO Digital Designer Model",
+      "badge": ".LXF",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "LEGO Digital Designer Model (Interactive 3D)",
+      "thumbImg": "/assets/renders/.lxf_thumb.png",
+      "previewImg": "/assets/previews/.lxf_preview.png"
+    },
+    {
+      "ext": ".tilt",
+      "name": "Tilt Brush Artwork",
+      "badge": ".TILT",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "Tilt Brush Artwork (Interactive 3D)",
+      "thumbImg": "/assets/renders/.tilt_thumb.png",
+      "previewImg": "/assets/previews/.tilt_preview.png"
+    },
+    {
+      "ext": ".sbsar",
+      "name": "Substance Archive",
+      "badge": ".SBSAR",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "Substance Archive (Interactive 3D)",
+      "thumbImg": "/assets/renders/.sbsar_thumb.png",
+      "previewImg": "/assets/previews/.sbsar_preview.png"
+    },
+    {
+      "ext": ".ufp",
+      "name": "Ultimaker Format Package",
+      "badge": ".UFP",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "Ultimaker Format Package (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.ufp_thumb.png",
+      "previewImg": "/assets/previews/.ufp_preview.png"
+    },
+    {
+      "ext": ".sl1",
+      "name": "Prusa SLA 3D Print File",
+      "badge": ".SL1",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "Prusa SLA 3D Print File (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.sl1_thumb.png",
+      "previewImg": "/assets/previews/.sl1_preview.png"
+    },
+    {
+      "ext": ".sl1s",
+      "name": "Prusa SLA 3D Print File",
+      "badge": ".SL1S",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "Prusa SLA 3D Print File (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.sl1s_thumb.png",
+      "previewImg": "/assets/previews/.sl1s_preview.png"
+    },
+    {
+      "ext": ".makerbot",
+      "name": "MakerBot 3D Print File",
+      "badge": ".MAKERBOT",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "MakerBot 3D Print File (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.makerbot_thumb.png",
+      "previewImg": "/assets/previews/.makerbot_preview.png"
+    },
+    {
+      "ext": ".rvt",
+      "name": "Revit Project",
+      "badge": ".RVT",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "Revit Project (CAD Parser)",
+      "thumbImg": "/assets/renders/.rvt_thumb.png",
+      "previewImg": "/assets/previews/.rvt_preview.png"
+    },
+    {
+      "ext": ".rte",
+      "name": "Revit Template",
+      "badge": ".RTE",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "Revit Template (CAD Parser)",
+      "thumbImg": "/assets/renders/.rte_thumb.png",
+      "previewImg": "/assets/previews/.rte_preview.png"
+    },
+    {
+      "ext": ".rft",
+      "name": "Revit Family Template",
+      "badge": ".RFT",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "Revit Family Template (CAD Parser)",
+      "thumbImg": "/assets/renders/.rft_thumb.png",
+      "previewImg": "/assets/previews/.rft_preview.png"
+    },
+    {
+      "ext": ".slddrw",
+      "name": "SolidWorks Drawing",
+      "badge": ".SLDDRW",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "SolidWorks Drawing (CAD Parser)",
+      "thumbImg": "/assets/renders/.slddrw_thumb.png",
+      "previewImg": "/assets/previews/.slddrw_preview.png"
+    },
+    {
+      "ext": ".sldlfp",
+      "name": "SolidWorks Library Feature",
+      "badge": ".SLDLFP",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "SolidWorks Library Feature (CAD Parser)",
+      "thumbImg": "/assets/renders/.sldlfp_thumb.png",
+      "previewImg": "/assets/previews/.sldlfp_preview.png"
+    },
+    {
+      "ext": ".idw",
+      "name": "Autodesk Inventor Drawing",
+      "badge": ".IDW",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "Autodesk Inventor Drawing (CAD Parser)",
+      "thumbImg": "/assets/renders/.idw_thumb.png",
+      "previewImg": "/assets/previews/.idw_preview.png"
+    },
+    {
+      "ext": ".ipn",
+      "name": "Autodesk Inventor Presentation",
+      "badge": ".IPN",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "Autodesk Inventor Presentation (CAD Parser)",
+      "thumbImg": "/assets/renders/.ipn_thumb.png",
+      "previewImg": "/assets/previews/.ipn_preview.png"
+    },
+    {
+      "ext": ".par",
+      "name": "Solid Edge Part",
+      "badge": ".PAR",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "Solid Edge Part (CAD Parser)",
+      "thumbImg": "/assets/renders/.par_thumb.png",
+      "previewImg": "/assets/previews/.par_preview.png"
+    },
+    {
+      "ext": ".psm",
+      "name": "Solid Edge Sheet Metal",
+      "badge": ".PSM",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "Solid Edge Sheet Metal (CAD Parser)",
+      "thumbImg": "/assets/renders/.psm_thumb.png",
+      "previewImg": "/assets/previews/.psm_preview.png"
+    },
+    {
+      "ext": ".asm",
+      "name": "Solid Edge Assembly",
+      "badge": ".ASM",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "Solid Edge Assembly (CAD Parser)",
+      "thumbImg": "/assets/renders/.asm_thumb.png",
+      "previewImg": "/assets/previews/.asm_preview.png"
+    },
+    {
+      "ext": ".dft",
+      "name": "Solid Edge Draft",
+      "badge": ".DFT",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "Solid Edge Draft (CAD Parser)",
+      "thumbImg": "/assets/renders/.dft_thumb.png",
+      "previewImg": "/assets/previews/.dft_preview.png"
+    },
+    {
+      "ext": ".catpart",
+      "name": "CATIA V5 Part",
+      "badge": ".CATPART",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "CATIA V5 Part (CAD Parser)",
+      "thumbImg": "/assets/renders/.catpart_thumb.png",
+      "previewImg": "/assets/previews/.catpart_preview.png"
+    },
+    {
+      "ext": ".catproduct",
+      "name": "CATIA V5 Product",
+      "badge": ".CATPRODUCT",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "CATIA V5 Product (CAD Parser)",
+      "thumbImg": "/assets/renders/.catproduct_thumb.png",
+      "previewImg": "/assets/previews/.catproduct_preview.png"
+    },
+    {
+      "ext": ".catdrawing",
+      "name": "CATIA V5 Drawing",
+      "badge": ".CATDRAWING",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "CATIA V5 Drawing (CAD Parser)",
+      "thumbImg": "/assets/renders/.catdrawing_thumb.png",
+      "previewImg": "/assets/previews/.catdrawing_preview.png"
+    },
+    {
+      "ext": ".dwt",
+      "name": "AutoCAD Drawing Template",
+      "badge": ".DWT",
+      "category": "cad",
+      "categoryName": "CAD & Engineering",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "CAD Parser",
+      "description": "AutoCAD Drawing Template (CAD Parser)",
+      "thumbImg": "/assets/renders/.dwt_thumb.png",
+      "previewImg": "/assets/previews/.dwt_preview.png"
+    },
+    {
+      "ext": ".ctb",
+      "name": "ChituBox Resin 3D File",
+      "badge": ".CTB",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "ChituBox Resin 3D File (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.ctb_thumb.png",
+      "previewImg": "/assets/previews/.ctb_preview.png"
+    },
+    {
+      "ext": ".cbddlp",
+      "name": "ChituBox Resin 3D File",
+      "badge": ".CBDDLP",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "ChituBox Resin 3D File (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.cbddlp_thumb.png",
+      "previewImg": "/assets/previews/.cbddlp_preview.png"
+    },
+    {
+      "ext": ".photon",
+      "name": "Anycubic Photon 3D File",
+      "badge": ".PHOTON",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "Anycubic Photon 3D File (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.photon_thumb.png",
+      "previewImg": "/assets/previews/.photon_preview.png"
+    },
+    {
+      "ext": ".pwmx",
+      "name": "Anycubic Mono X 3D File",
+      "badge": ".PWMX",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "Anycubic Mono X 3D File (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.pwmx_thumb.png",
+      "previewImg": "/assets/previews/.pwmx_preview.png"
+    },
+    {
+      "ext": ".pwma",
+      "name": "Anycubic SLA 3D File",
+      "badge": ".PWMA",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "Anycubic SLA 3D File (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.pwma_thumb.png",
+      "previewImg": "/assets/previews/.pwma_preview.png"
+    },
+    {
+      "ext": ".pws",
+      "name": "Anycubic Photon S 3D File",
+      "badge": ".PWS",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "Anycubic Photon S 3D File (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.pws_thumb.png",
+      "previewImg": "/assets/previews/.pws_preview.png"
+    },
+    {
+      "ext": ".goo",
+      "name": "Elegoo Resin 3D File",
+      "badge": ".GOO",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "Elegoo Resin 3D File (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.goo_thumb.png",
+      "previewImg": "/assets/previews/.goo_preview.png"
+    },
+    {
+      "ext": ".lbrn",
+      "name": "LightBurn Project",
+      "badge": ".LBRN",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "LightBurn Project (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.lbrn_thumb.png",
+      "previewImg": "/assets/previews/.lbrn_preview.png"
+    },
+    {
+      "ext": ".lbrn2",
+      "name": "LightBurn Project v2",
+      "badge": ".LBRN2",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "LightBurn Project v2 (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.lbrn2_thumb.png",
+      "previewImg": "/assets/previews/.lbrn2_preview.png"
+    },
+    {
+      "ext": ".crv",
+      "name": "Vectric VCarve Project",
+      "badge": ".CRV",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "Vectric VCarve Project (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.crv_thumb.png",
+      "previewImg": "/assets/previews/.crv_preview.png"
+    },
+    {
+      "ext": ".crv3d",
+      "name": "Vectric Aspire 3D Project",
+      "badge": ".CRV3D",
+      "category": "cnc",
+      "categoryName": "CNC & 3D Printing",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Toolpath Renderer",
+      "description": "Vectric Aspire 3D Project (Toolpath Renderer)",
+      "thumbImg": "/assets/renders/.crv3d_thumb.png",
+      "previewImg": "/assets/previews/.crv3d_preview.png"
+    },
+    {
+      "ext": ".afdesign",
+      "name": "Affinity Designer Document",
+      "badge": ".AFDESIGN",
+      "category": "design",
+      "categoryName": "Design, Vectors & SVG",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Direct2D / PostScript",
+      "description": "Affinity Designer Document (Direct2D / PostScript)",
+      "thumbImg": "/assets/renders/.afdesign_thumb.png",
+      "previewImg": "/assets/previews/.afdesign_preview.png"
+    },
+    {
+      "ext": ".afphoto",
+      "name": "Affinity Photo Document",
+      "badge": ".AFPHOTO",
+      "category": "design",
+      "categoryName": "Design, Vectors & SVG",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Direct2D / PostScript",
+      "description": "Affinity Photo Document (Direct2D / PostScript)",
+      "thumbImg": "/assets/renders/.afphoto_thumb.png",
+      "previewImg": "/assets/previews/.afphoto_preview.png"
+    },
+    {
+      "ext": ".afpub",
+      "name": "Affinity Publisher Document",
+      "badge": ".AFPUB",
+      "category": "design",
+      "categoryName": "Design, Vectors & SVG",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Direct2D / PostScript",
+      "description": "Affinity Publisher Document (Direct2D / PostScript)",
+      "thumbImg": "/assets/renders/.afpub_thumb.png",
+      "previewImg": "/assets/previews/.afpub_preview.png"
+    },
+    {
+      "ext": ".clip",
+      "name": "Clip Studio Paint Document",
+      "badge": ".CLIP",
+      "category": "design",
+      "categoryName": "Design, Vectors & SVG",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Direct2D / PostScript",
+      "description": "Clip Studio Paint Document (Direct2D / PostScript)",
+      "thumbImg": "/assets/renders/.clip_thumb.png",
+      "previewImg": "/assets/previews/.clip_preview.png"
+    },
+    {
+      "ext": ".pdn",
+      "name": "Paint.NET Image Document",
+      "badge": ".PDN",
+      "category": "design",
+      "categoryName": "Design, Vectors & SVG",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Direct2D / PostScript",
+      "description": "Paint.NET Image Document (Direct2D / PostScript)",
+      "thumbImg": "/assets/renders/.pdn_thumb.png",
+      "previewImg": "/assets/previews/.pdn_preview.png"
+    },
+    {
+      "ext": ".crw",
+      "name": "Canon Raw CIFF Image",
+      "badge": ".CRW",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Canon Raw CIFF Image (Camera RAW)",
+      "thumbImg": "/assets/renders/.crw_thumb.png",
+      "previewImg": "/assets/previews/.crw_preview.png"
+    },
+    {
+      "ext": ".srw",
+      "name": "Samsung Raw Image",
+      "badge": ".SRW",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Samsung Raw Image (Camera RAW)",
+      "thumbImg": "/assets/renders/.srw_thumb.png",
+      "previewImg": "/assets/previews/.srw_preview.png"
+    },
+    {
+      "ext": ".3fr",
+      "name": "Hasselblad Raw Image",
+      "badge": ".3FR",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Hasselblad Raw Image (Camera RAW)",
+      "thumbImg": "/assets/renders/.3fr_thumb.png",
+      "previewImg": "/assets/previews/.3fr_preview.png"
+    },
+    {
+      "ext": ".iiq",
+      "name": "Phase One Raw Image",
+      "badge": ".IIQ",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Phase One Raw Image (Camera RAW)",
+      "thumbImg": "/assets/renders/.iiq_thumb.png",
+      "previewImg": "/assets/previews/.iiq_preview.png"
+    },
+    {
+      "ext": ".x3f",
+      "name": "Sigma Raw Image",
+      "badge": ".X3F",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Sigma Raw Image (Camera RAW)",
+      "thumbImg": "/assets/renders/.x3f_thumb.png",
+      "previewImg": "/assets/previews/.x3f_preview.png"
+    },
+    {
+      "ext": ".mrw",
+      "name": "Minolta Raw Image",
+      "badge": ".MRW",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Minolta Raw Image (Camera RAW)",
+      "thumbImg": "/assets/renders/.mrw_thumb.png",
+      "previewImg": "/assets/previews/.mrw_preview.png"
+    },
+    {
+      "ext": ".kdc",
+      "name": "Kodak Raw Image",
+      "badge": ".KDC",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Kodak Raw Image (Camera RAW)",
+      "thumbImg": "/assets/renders/.kdc_thumb.png",
+      "previewImg": "/assets/previews/.kdc_preview.png"
+    },
+    {
+      "ext": ".dcr",
+      "name": "Kodak Digital Camera Raw",
+      "badge": ".DCR",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Kodak Digital Camera Raw (Camera RAW)",
+      "thumbImg": "/assets/renders/.dcr_thumb.png",
+      "previewImg": "/assets/previews/.dcr_preview.png"
+    },
+    {
+      "ext": ".erf",
+      "name": "Epson Raw Image",
+      "badge": ".ERF",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Epson Raw Image (Camera RAW)",
+      "thumbImg": "/assets/renders/.erf_thumb.png",
+      "previewImg": "/assets/previews/.erf_preview.png"
+    },
+    {
+      "ext": ".mef",
+      "name": "Mamiya Raw Image",
+      "badge": ".MEF",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Mamiya Raw Image (Camera RAW)",
+      "thumbImg": "/assets/renders/.mef_thumb.png",
+      "previewImg": "/assets/previews/.mef_preview.png"
+    },
+    {
+      "ext": ".mos",
+      "name": "Leaf Raw Image",
+      "badge": ".MOS",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Leaf Raw Image (Camera RAW)",
+      "thumbImg": "/assets/renders/.mos_thumb.png",
+      "previewImg": "/assets/previews/.mos_preview.png"
+    },
+    {
+      "ext": ".nrw",
+      "name": "Nikon Coolpix Raw",
+      "badge": ".NRW",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Nikon Coolpix Raw (Camera RAW)",
+      "thumbImg": "/assets/renders/.nrw_thumb.png",
+      "previewImg": "/assets/previews/.nrw_preview.png"
+    },
+    {
+      "ext": ".sr2",
+      "name": "Sony Raw Image v2",
+      "badge": ".SR2",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Sony Raw Image v2 (Camera RAW)",
+      "thumbImg": "/assets/renders/.sr2_thumb.png",
+      "previewImg": "/assets/previews/.sr2_preview.png"
+    },
+    {
+      "ext": ".srf",
+      "name": "Sony Raw Format",
+      "badge": ".SRF",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Sony Raw Format (Camera RAW)",
+      "thumbImg": "/assets/renders/.srf_thumb.png",
+      "previewImg": "/assets/previews/.srf_preview.png"
+    },
+    {
+      "ext": ".rwl",
+      "name": "Leica Raw Image",
+      "badge": ".RWL",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Leica Raw Image (Camera RAW)",
+      "thumbImg": "/assets/renders/.rwl_thumb.png",
+      "previewImg": "/assets/previews/.rwl_preview.png"
+    },
+    {
+      "ext": ".gpr",
+      "name": "GoPro Raw Image",
+      "badge": ".GPR",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "GoPro Raw Image (Camera RAW)",
+      "thumbImg": "/assets/renders/.gpr_thumb.png",
+      "previewImg": "/assets/previews/.gpr_preview.png"
+    },
+    {
+      "ext": ".fff",
+      "name": "Imacon/Hasselblad Raw Image",
+      "badge": ".FFF",
+      "category": "raw",
+      "categoryName": "Camera RAW",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Camera RAW",
+      "description": "Imacon/Hasselblad Raw Image (Camera RAW)",
+      "thumbImg": "/assets/renders/.fff_thumb.png",
+      "previewImg": "/assets/previews/.fff_preview.png"
+    },
+    {
+      "ext": ".wfp",
+      "name": "Wondershare Filmora Project",
+      "badge": ".WFP",
+      "category": "photo",
+      "categoryName": "Raster Images & Media",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Raster & Animation",
+      "description": "Wondershare Filmora Project (Raster & Animation)",
+      "thumbImg": "/assets/renders/.wfp_thumb.png",
+      "previewImg": "/assets/previews/.wfp_preview.png"
+    },
+    {
+      "ext": ".csv",
+      "name": "Comma-Separated Values Table",
+      "badge": ".CSV",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Tabular Grid",
+      "description": "Comma-Separated Values Table (Tabular Grid)",
+      "thumbImg": "/assets/renders/.csv_thumb.png",
+      "previewImg": "/assets/previews/.csv_preview.png"
+    },
+    {
+      "ext": ".tsv",
+      "name": "Tab-Separated Values Table",
+      "badge": ".TSV",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Tabular Grid",
+      "description": "Tab-Separated Values Table (Tabular Grid)",
+      "thumbImg": "/assets/renders/.tsv_thumb.png",
+      "previewImg": "/assets/previews/.tsv_preview.png"
+    },
+    {
+      "ext": ".md",
+      "name": "Markdown Document",
+      "badge": ".MD",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Markdown Document (Rich Document)",
+      "thumbImg": "/assets/renders/.md_thumb.png",
+      "previewImg": "/assets/previews/.md_preview.png"
+    },
+    {
+      "ext": ".markdown",
+      "name": "Markdown Document",
+      "badge": ".MARKDOWN",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Markdown Document (Rich Document)",
+      "thumbImg": "/assets/renders/.markdown_thumb.png",
+      "previewImg": "/assets/previews/.markdown_preview.png"
+    },
+    {
+      "ext": ".mdown",
+      "name": "Markdown Document",
+      "badge": ".MDOWN",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Markdown Document (Rich Document)",
+      "thumbImg": "/assets/renders/.mdown_thumb.png",
+      "previewImg": "/assets/previews/.mdown_preview.png"
+    },
+    {
+      "ext": ".mkd",
+      "name": "Markdown Document",
+      "badge": ".MKD",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Markdown Document (Rich Document)",
+      "thumbImg": "/assets/renders/.mkd_thumb.png",
+      "previewImg": "/assets/previews/.mkd_preview.png"
+    },
+    {
+      "ext": ".mkdn",
+      "name": "Markdown Document",
+      "badge": ".MKDN",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Markdown Document (Rich Document)",
+      "thumbImg": "/assets/renders/.mkdn_thumb.png",
+      "previewImg": "/assets/previews/.mkdn_preview.png"
+    },
+    {
+      "ext": ".mdwn",
+      "name": "Markdown Document",
+      "badge": ".MDWN",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Markdown Document (Rich Document)",
+      "thumbImg": "/assets/renders/.mdwn_thumb.png",
+      "previewImg": "/assets/previews/.mdwn_preview.png"
+    },
+    {
+      "ext": ".mdtxt",
+      "name": "Markdown Document",
+      "badge": ".MDTXT",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Markdown Document (Rich Document)",
+      "thumbImg": "/assets/renders/.mdtxt_thumb.png",
+      "previewImg": "/assets/previews/.mdtxt_preview.png"
+    },
+    {
+      "ext": ".mdtext",
+      "name": "Markdown Document",
+      "badge": ".MDTEXT",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "Markdown Document (Rich Document)",
+      "thumbImg": "/assets/renders/.mdtext_thumb.png",
+      "previewImg": "/assets/previews/.mdtext_preview.png"
+    },
+    {
+      "ext": ".rmd",
+      "name": "R Markdown Document",
+      "badge": ".RMD",
+      "category": "docs",
+      "categoryName": "Documents & Tabular",
+      "thumbnail": false,
+      "preview": true,
+      "engine": "Rich Document",
+      "description": "R Markdown Document (Rich Document)",
+      "thumbImg": "/assets/renders/.rmd_thumb.png",
+      "previewImg": "/assets/previews/.rmd_preview.png"
+    }
+  ],
+  "codeExtensions": [
+    {
+      "ext": "._emacs",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".abap",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".abbrev_defs",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".acl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".action",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".actionscript-3",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ad",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ada",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ado",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".adoc",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".adoc.txt",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".ahk",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ahk2",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".angular-expression",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".angular-html",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".angular-inline-style",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".angular-inline-template",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".angular-let-declaration",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".angular-template",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".angular-template-blocks",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".angular-ts",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".apache",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".apex",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".apl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".apla",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".aplc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".aplf",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".apli",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".apln",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".aplo",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".applescript",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".ara",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".as",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".asc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".asciidoc",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".asd",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".asdf",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".asm",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".astro",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".awk",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".axaml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".b",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bal",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ballerina",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bash",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".bat",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".batch",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bb",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bbx",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bdf",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".be",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".berry",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bf",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bib",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".bibtex",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bicep",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".biicode.conf",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bird",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bird.conf",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bird2",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bird2.conf",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bird3",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bird3.conf",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".blade",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".blade.php",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bnf",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bnsh",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bnsi",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".boot",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bpr",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".brainfuck",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bse",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".bsl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".build.xml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".c",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".c++",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".c-objdump",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".c3",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".c3i",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".c3t",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cadence",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cairo",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cake",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cbl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cblcpy",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cblsrce",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ccp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cfc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cfm",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cfml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".chai",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".chaiscript",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".chapel",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".chpl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cil",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".circom",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".circomkit",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cjs",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".clang-format",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".clang-tidy",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".clar",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".clarity",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".clean",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".clj",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cljc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cljs",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cljs.hl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cljscm",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cljx",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".clojure",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cls",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".clue",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cmake",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".cmake.in",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cmd",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".cob",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cobcopy",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cobol",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".codeql",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".coffee",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".conf",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".conf.erb",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".config",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".coq",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cpp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cpp-objdump",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cpy",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cql",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cr",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".crystal",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cs",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".csharp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cshtml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".csl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".csproj",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".css",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".css.styl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".css.stylus",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cts",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cu",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cue",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cuh",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cwl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cxx",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cyp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".cypher",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".d",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".d-objdump",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".dart",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".dax",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".dcl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ddl",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".dds",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".def",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".delphi",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".desktop",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".dfm",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".diff",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".dircolors",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".directory",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".django",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".djt",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".dlang",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".dns",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".docker",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".dockerfile",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".dockerignore",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".dpr",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".draco",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".drools",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".dso",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".dst",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".dtd",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".dylan",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ebnf",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ebuild",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".eclass",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".editorconfig",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".edn",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".eex",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".el",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".elm",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".emacs",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".emacs.desktop",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".emberscript",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".env",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".eprime",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".erb",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".erl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".erlang",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".es",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".es6",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ex",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".exs",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".f",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".f#",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".f03",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".f08",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".f77",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".f90",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".f95",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".factor",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".fennel",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".filters",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".fish",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".fnl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".for",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".forth",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".fortran",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".fpp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".fr",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".fs",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".fsharp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".fsi",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".fsproj",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".fsx",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".fth",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ftl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".fun",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".g4",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".gawk",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".gd",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".gdscript",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ged",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".gedcom",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".gemspec",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".geojson",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".gherkin",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".gitattributes",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".gitconfig",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".gitignore",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".gitmodules",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".gleam",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".glsl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".gml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".gn",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".gni",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".gnuplot",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".go",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".golang",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".gp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".gql",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".gradle",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".graphql",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".groovy",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".gsh",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".gvy",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".gyp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".gypi",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".h",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".h++",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".hack",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".haml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".handlebars",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".hask",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".haskell",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".hbs",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".hcl",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".hh",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".hjson",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".hlsl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".hpp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".hs",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".hs-boot",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".hsc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".htm",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".html",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".html.erb",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".http",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".hx",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".hxx",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".hy",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".i",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".i7x",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".icn",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".idl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ijm",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".imba",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".inc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ini",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".inl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ino",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".io",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ipp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".irclog",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".it",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".j",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".janet",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".jav",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".java",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".jbuilder",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".jinja",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".jinja2",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".jison",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".jisonlex",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".jl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".jov",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".jovial",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".jq",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".js",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".json",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".json5",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".jsonc",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".jsonl",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".jsonnet",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".jsp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".jsx",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".julia",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".jxr",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".k",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".kdl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".kix",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".krl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ks",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".kt",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ktm",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".kts",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".kv",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".latex",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ldif",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".leaf",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".lean",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".less",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".lex",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".lfe",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".lhs",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".libsonnet",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".lisp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".litcoffee",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".livecodescript",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".llvm",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".log",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".lol",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".lsl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".lsp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".lua",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".luau",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".m",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".m2",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".m4",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mak",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".make",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".makefile",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".manifest",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".map",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".markdown",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".matlab",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".maxima",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mcfunction",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".md",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mdx",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mediawiki",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mel",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".merlin",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".metal",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mirc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mjs",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mli",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mll",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mly",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mm",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mma",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mo",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mod",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".mojo",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".monkey",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".moon",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mq4",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mq5",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mqh",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mrc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ms",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mts",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mu",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".mumps",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".n",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".nanorc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".nasm",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ncl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ne",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".nearley",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".neon",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".netlogo",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".nf",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".nginx",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".nginxconf",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ni",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".nim",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".nimble",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".nims",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".nix",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".nlogo",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".npmrc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".nsh",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".nsi",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".nu",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".numpy",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".nunjucks",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".nut",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ny",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".octave",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".odin",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".opa",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".opencl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".openedge",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".openscad",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".org",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".p",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".p6",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pac",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pan",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pas",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pascal",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".patch",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pawn",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pddl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pegjs",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".perl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pfa",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pgsql",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".php",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".php3",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".php4",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".php5",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".phps",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".phpt",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".phtml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pig",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pike",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pl6",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".plantuml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".plist",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".plot",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".plsql",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".pm",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pm6",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pod",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pony",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".postcss",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pov",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".powerquery",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".powershell",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pq",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pqc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pql",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".prg",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pro",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".prolog",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".properties",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".props",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".proto",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".prql",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ps",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ps1",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".psd1",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".psm1",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".pubxml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pug",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pwn",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".py",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pyi",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pyp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pyt",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".python",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pyw",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".pyx",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".q",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".qasm",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".qml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".qs",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".qsharp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".r",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".racket",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".raku",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".rakudoc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".rakumod",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".raml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".rascal",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".razor",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".rb",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".rbbas",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".rbt",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".rc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".reg",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".rhtml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".rkt",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".rktd",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".rktl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".rmd",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".robot",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".roff",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ron",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".rpy",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".rq",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".rs",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".rsc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".rst",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".ruby",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".rust",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sas",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sass",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sbt",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".scala",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".scaml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".scenic",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".scm",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".scpt",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".scss",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sdc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sed",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".sh",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".shader",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".shell",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".shen",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sieve",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sig",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".slang",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".slim",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sln",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sls",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".smali",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".smalltalk",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sol",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".solidity",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sparql",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".spec",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".spin",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sps",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sqf",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sql",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".sqlite",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".ss",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".st",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".stan",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".stata",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".styl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".stylus",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".sv",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".svelte",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".svh",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".swift",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".systemverilog",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".t",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".targets",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".tcl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".tcsh",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".tex",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".texi",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".tf",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".tfvars",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".thrift",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".tk",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".tmux",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".toc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".toml",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".tpl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ts",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".tsx",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".tt2",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".turing",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".twig",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".txt",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".typ",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".typst",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".uc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ucls",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".upc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".ur",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".urs",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".user",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".v",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".vala",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".vapi",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".vb",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".vba",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".vbproj",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".vbs",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".vcxproj",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".vert",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".vhd",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".vhdl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".vim",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".vimrc",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".vtl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".vue",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".vy",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".vyper",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".wast",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".wat",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".webmanifest",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".wisp",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".wren",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".wsf",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    },
+    {
+      "ext": ".wt",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".x",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".x10",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xaml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xdc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xht",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xhtml",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xi",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xjs",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xlf",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xliff",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xm",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xmi",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xml",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".xml.dist",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xpl",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xproc",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xquery",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xsd",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".xslt",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".xsp-config",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xtend",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xul",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".xz",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".y",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".yaml",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".yang",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".yawk",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".yml",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".yy",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".zep",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".zephir",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".zig",
+      "group": "programming",
+      "groupName": "Programming Languages"
+    },
+    {
+      "ext": ".zon",
+      "group": "config",
+      "groupName": "Configuration & Data"
+    },
+    {
+      "ext": ".zsh",
+      "group": "shell",
+      "groupName": "Command & Shell Scripts"
+    }
+  ]
+}

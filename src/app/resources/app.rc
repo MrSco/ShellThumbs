@@ -1,0 +1,44 @@
+#include <winver.h>
+
+#define _ST_STR2(x) #x
+#define _ST_STR(x) _ST_STR2(x)
+
+#ifndef APP_VERSION_COMMA
+#define APP_VERSION_COMMA 1,0,0,0
+#endif
+#ifndef APP_VERSION_STR
+#define APP_VERSION_STR 1.0.0.0
+#endif
+
+1 ICON "AppIcon.ico"
+100 RCDATA "ShellThumbs.dll"
+101 RCDATA "app_logo.png"
+200 RCDATA "locales/en-US.json"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     APP_VERSION_COMMA
+PRODUCTVERSION  APP_VERSION_COMMA
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       0x0L
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+FILESUBTYPE     0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "Jishnu Jithu"
+            VALUE "FileDescription",  "ShellThumbs Management Utility"
+            VALUE "FileVersion",      _ST_STR(APP_VERSION_STR)
+            VALUE "InternalName",     "ShellThumbs"
+            VALUE "OriginalFilename", "ShellThumbs.exe"
+            VALUE "ProductName",      "ShellThumbs"
+            VALUE "ProductVersion",   _ST_STR(APP_VERSION_STR)
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

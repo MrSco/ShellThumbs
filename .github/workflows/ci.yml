@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Setup MSVC x64
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Check Repository Hygiene & Format Sync
+        shell: pwsh
+        run: |
+          python scripts/check_repo_hygiene.py
+          python scripts/check_format_sync.py --strict-docs
+
+      - name: Build ShellThumbs (Portable)
+        shell: pwsh
+        run: .\build.ps1 -Target portable
+
+      - name: Run Automated Tests
+        shell: cmd
+        run: tests\run_tests.bat

@@ -1,0 +1,3 @@
+[submodule "third_party/libwinui"]
+	path = third_party/libwinui
+	url = https://github.com/jishnu-kv/libwinui.git

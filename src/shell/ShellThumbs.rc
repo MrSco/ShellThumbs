@@ -1,0 +1,50 @@
+#include <winver.h>
+
+102 RCDATA "fallback-image.svg"
+
+#define _ST_STR2(x) #x
+#define _ST_STR(x) _ST_STR2(x)
+
+#ifndef APP_VER_MAJ
+#define APP_VER_MAJ 1
+#endif
+#ifndef APP_VER_MIN
+#define APP_VER_MIN 0
+#endif
+#ifndef APP_VER_BLD
+#define APP_VER_BLD 0
+#endif
+#ifndef APP_VER_REV
+#define APP_VER_REV 0
+#endif
+#ifndef APP_VERSION_STR
+#define APP_VERSION_STR 1.0.0.0
+#endif
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     APP_VER_MAJ,APP_VER_MIN,APP_VER_BLD,APP_VER_REV
+PRODUCTVERSION  APP_VER_MAJ,APP_VER_MIN,APP_VER_BLD,APP_VER_REV
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       0x0L
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_DLL
+FILESUBTYPE     0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "Jishnu Jithu"
+            VALUE "FileDescription",  "ShellThumbs Windows Shell Extension"
+            VALUE "FileVersion",      _ST_STR(APP_VERSION_STR)
+            VALUE "InternalName",     "ShellThumbs.dll"
+            VALUE "OriginalFilename", "ShellThumbs.dll"
+            VALUE "ProductName",      "ShellThumbs"
+            VALUE "ProductVersion",   _ST_STR(APP_VERSION_STR)
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

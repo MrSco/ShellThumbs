@@ -1,0 +1,112 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    environment: release
+    outputs:
+      tag: ${{ steps.ver.outputs.tag }}
+      is_prerelease: ${{ steps.ver.outputs.is_prerelease }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Resolve version
+        id: ver
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
+          $isPre = ($tag -match '-').ToString().ToLower()
+          $raw = $tag.TrimStart('v', 'V').Split('-')[0]
+          $parts = $raw.Split('.')
+          while ($parts.Count -lt 4) { $parts += '0' }
+          $winVer = ($parts[0..3] -join '.')
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "win_ver=$winVer" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "is_prerelease=$isPre" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Setup MSVC x64
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Check Repository Hygiene & Format Sync
+        shell: pwsh
+        run: |
+          python scripts/check_repo_hygiene.py
+          python scripts/check_format_sync.py --strict-docs
+
+      - name: Build Portable EXE (ShellThumbs.exe)
+        shell: pwsh
+        run: .\build.ps1 -Target portable -Version ${{ steps.ver.outputs.win_ver }}
+
+      - name: Build Windows Installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = Get-Command iscc.exe -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source
+          if (-not $iscc) {
+            $candidates = @(
+              "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+              "${env:ProgramFiles}\Inno Setup 6\ISCC.exe",
+              "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
+            )
+            $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          }
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          }
+          & $iscc "/DMyAppVersion=${{ steps.ver.outputs.win_ver }}" "scripts\installer.iss"
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed." }
+
+      - name: Generate SHA-256 Checksums
+        shell: pwsh
+        run: |
+          Get-FileHash release\ShellThumbsSetup.exe, release\ShellThumbs.exe -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  $([System.IO.Path]::GetFileName($_.Path))" } |
+            Set-Content -Path release\SHA256SUMS.txt -Encoding utf8
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          prerelease: ${{ steps.ver.outputs.is_prerelease }}
+          generate_release_notes: true
+          files: |
+            release\ShellThumbsSetup.exe
+            release\ShellThumbs.exe
+            release\SHA256SUMS.txt
+
+  winget:
+    needs: release
+    if: ${{ needs.release.outputs.is_prerelease != 'true' }}
+    runs-on: windows-latest
+    env:
+      WINGET_CI_TOKEN: ${{ secrets.WINGET_CI_TOKEN }}
+    steps:
+      - name: Submit WinGet Manifest Update
+        if: ${{ env.WINGET_CI_TOKEN != '' }}
+        shell: pwsh
+        run: |
+          $tag = "${{ needs.release.outputs.tag }}"
+          $ver = $tag.TrimStart('v', 'V')
+          $url = "https://github.com/${{ github.repository }}/releases/download/$tag/ShellThumbsSetup.exe"
+          Invoke-WebRequest -Uri "https://aka.ms/wingetcreate/latest" -OutFile "$env:TEMP\wingetcreate.exe"
+          & "$env:TEMP\wingetcreate.exe" update JishnuJithu.ShellThumbs -v $ver -u $url --token "${{ secrets.WINGET_CI_TOKEN }}" --submit

@@ -1,0 +1,42 @@
+name: Format Request
+description: Suggest a new file format for ShellThumbs thumbnail or preview pane support
+title: "[Format Request]: "
+labels: ["enhancement", "format-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest a new format for ShellThumbs! Please ensure sample files and specs are available.
+  - type: input
+    id: extension
+    attributes:
+      label: File Extension
+      placeholder: ".xyz"
+    validations:
+      required: true
+  - type: input
+    id: format_name
+    attributes:
+      label: Format Name & Software
+      placeholder: "e.g. Siemens NX Part (.prt)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: requested_features
+    attributes:
+      label: Requested Capabilities
+      options:
+        - label: Explorer Thumbnail Provider (IThumbnailProvider)
+        - label: Interactive Preview Handler (IPreviewHandler)
+  - type: textarea
+    id: spec_links
+    attributes:
+      label: Format Specifications or Documentation Links
+      description: Provide links to file format specifications, open-source parsers, or documentation.
+  - type: textarea
+    id: samples
+    attributes:
+      label: Sample Files
+      description: Link to public sample files or repositories where we can verify test parsing.
+    validations:
+      required: true

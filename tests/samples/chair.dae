@@ -1,0 +1,1050 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <created>2026-11-27T16:48:24.375038</created>
+    <modified>2026-11-27T16:48:24.375042</modified>
+    <unit name="meter" meter="1.0" />
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_cameras>
+    <camera id="Camera-camera" name="Camera-camera">
+      <optics>
+        <technique_common>
+          <perspective>
+            <xfov>39.59775533577129</xfov>
+            <yfov>26.991466429975517</yfov>
+            <znear>0.10000000149011612</znear>
+            <zfar>100.0</zfar>
+          </perspective>
+        </technique_common>
+      </optics>
+    </camera>
+  </library_cameras>
+  <library_effects>
+    <effect id="walnut-effect" name="walnut-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <phong>
+            <diffuse>
+              <color>0.18000000715255737 0.15000000596046448 0.11999999731779099 1.0</color>
+            </diffuse>
+            <reflective>
+              <color>1 1 1 1.0</color>
+            </reflective>
+            <reflectivity>
+              <float>1.0</float>
+            </reflectivity>
+            <transparency>
+              <float>1.0</float>
+            </transparency>
+          </phong>
+        </technique>
+        <extra>
+          <technique profile="GOOGLEEARTH">
+            <double_sided>0</double_sided>
+          </technique>
+        </extra>
+      </profile_COMMON>
+    </effect>
+    <effect id="walnut_light-effect" name="walnut_light-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <phong>
+            <diffuse>
+              <color>0.18000000715255737 0.15000000596046448 0.11999999731779099 1.0</color>
+            </diffuse>
+            <reflective>
+              <color>1 1 1 1.0</color>
+            </reflective>
+            <reflectivity>
+              <float>1.0</float>
+            </reflectivity>
+            <transparency>
+              <float>1.0</float>
+            </transparency>
+          </phong>
+        </technique>
+        <extra>
+          <technique profile="GOOGLEEARTH">
+            <double_sided>0</double_sided>
+          </technique>
+        </extra>
+      </profile_COMMON>
+    </effect>
+    <effect id="dark_walnut-effect" name="dark_walnut-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <phong>
+            <diffuse>
+              <color>0.18000000715255737 0.15000000596046448 0.11999999731779099 1.0</color>
+            </diffuse>
+            <reflective>
+              <color>1 1 1 1.0</color>
+            </reflective>
+            <reflectivity>
+              <float>1.0</float>
+            </reflectivity>
+            <transparency>
+              <float>1.0</float>
+            </transparency>
+          </phong>
+        </technique>
+        <extra>
+          <technique profile="GOOGLEEARTH">
+            <double_sided>0</double_sided>
+          </technique>
+        </extra>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_geometries>
+    <geometry id="Back_slat_center-mesh" name="Back slat center">
+      <mesh>
+        <source id="Back_slat_center-mesh-positions">
+          <float_array count="72" id="Back_slat_center-mesh-positions-array">-0.0525 0.4225 1.07218 -0.0525 0.4225 1.87 -0.0525 0.4975 1.87 -0.0525 0.4975 1.07218 0.0525 0.4225 1.07218 0.0525 0.4975 1.07218 0.0525 0.4975 1.87 0.0525 0.4225 1.87 -0.0525 0.4225 1.07218 0.0525 0.4225 1.07218 0.0525 0.4225 1.87 -0.0525 0.4225 1.87 -0.0525 0.4975 1.07218 -0.0525 0.4975 1.87 0.0525 0.4975 1.87 0.0525 0.4975 1.07218 -0.0525 0.4225 1.07218 -0.0525 0.4975 1.07218 0.0525 0.4975 1.07218 0.0525 0.4225 1.07218 -0.0525 0.4225 1.87 0.0525 0.4225 1.87 0.0525 0.4975 1.87 -0.0525 0.4975 1.87</float_array>
+          <technique_common>
+            <accessor count="24" source="#Back_slat_center-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Back_slat_center-mesh-normals">
+          <float_array count="18" id="Back_slat_center-mesh-normals-array">-1 -0 -0 1 0 0 -0 -1 -0 0 1 0 -0 -0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="6" source="#Back_slat_center-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Back_slat_center-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Back_slat_center-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Back_slat_center-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Back_slat_center-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Back_slat_left-mesh" name="Back slat left">
+      <mesh>
+        <source id="Back_slat_left-mesh-positions">
+          <float_array count="72" id="Back_slat_left-mesh-positions-array">-0.3025 0.4225 1.07218 -0.3025 0.4225 1.87 -0.3025 0.4975 1.87 -0.3025 0.4975 1.07218 -0.1975 0.4225 1.07218 -0.1975 0.4975 1.07218 -0.1975 0.4975 1.87 -0.1975 0.4225 1.87 -0.3025 0.4225 1.07218 -0.1975 0.4225 1.07218 -0.1975 0.4225 1.87 -0.3025 0.4225 1.87 -0.3025 0.4975 1.07218 -0.3025 0.4975 1.87 -0.1975 0.4975 1.87 -0.1975 0.4975 1.07218 -0.3025 0.4225 1.07218 -0.3025 0.4975 1.07218 -0.1975 0.4975 1.07218 -0.1975 0.4225 1.07218 -0.3025 0.4225 1.87 -0.1975 0.4225 1.87 -0.1975 0.4975 1.87 -0.3025 0.4975 1.87</float_array>
+          <technique_common>
+            <accessor count="24" source="#Back_slat_left-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Back_slat_left-mesh-normals">
+          <float_array count="18" id="Back_slat_left-mesh-normals-array">-1 -0 -0 1 0 0 -0 -1 -0 0 1 0 -0 -0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="6" source="#Back_slat_left-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Back_slat_left-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Back_slat_left-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Back_slat_left-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Back_slat_left-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Back_slat_right-mesh" name="Back slat right">
+      <mesh>
+        <source id="Back_slat_right-mesh-positions">
+          <float_array count="72" id="Back_slat_right-mesh-positions-array">0.1975 0.4225 1.07218 0.1975 0.4225 1.87 0.1975 0.4975 1.87 0.1975 0.4975 1.07218 0.3025 0.4225 1.07218 0.3025 0.4975 1.07218 0.3025 0.4975 1.87 0.3025 0.4225 1.87 0.1975 0.4225 1.07218 0.3025 0.4225 1.07218 0.3025 0.4225 1.87 0.1975 0.4225 1.87 0.1975 0.4975 1.07218 0.1975 0.4975 1.87 0.3025 0.4975 1.87 0.3025 0.4975 1.07218 0.1975 0.4225 1.07218 0.1975 0.4975 1.07218 0.3025 0.4975 1.07218 0.3025 0.4225 1.07218 0.1975 0.4225 1.87 0.3025 0.4225 1.87 0.3025 0.4975 1.87 0.1975 0.4975 1.87</float_array>
+          <technique_common>
+            <accessor count="24" source="#Back_slat_right-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Back_slat_right-mesh-normals">
+          <float_array count="18" id="Back_slat_right-mesh-normals-array">-1 -0 -0 1 0 0 -0 -1 -0 0 1 0 -0 -0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="6" source="#Back_slat_right-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Back_slat_right-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Back_slat_right-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Back_slat_right-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Back_slat_right-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Curved-look_top_back_rail-mesh" name="Curved-look top back rail">
+      <mesh>
+        <source id="Curved-look_top_back_rail-mesh-positions">
+          <float_array count="72" id="Curved-look_top_back_rail-mesh-positions-array">-0.54 0.4 1.84 -0.54 0.4 2.04 -0.54 0.52 2.04 -0.54 0.52 1.84 0.54 0.4 1.84 0.54 0.52 1.84 0.54 0.52 2.04 0.54 0.4 2.04 -0.54 0.4 1.84 0.54 0.4 1.84 0.54 0.4 2.04 -0.54 0.4 2.04 -0.54 0.52 1.84 -0.54 0.52 2.04 0.54 0.52 2.04 0.54 0.52 1.84 -0.54 0.4 1.84 -0.54 0.52 1.84 0.54 0.52 1.84 0.54 0.4 1.84 -0.54 0.4 2.04 0.54 0.4 2.04 0.54 0.52 2.04 -0.54 0.52 2.04</float_array>
+          <technique_common>
+            <accessor count="24" source="#Curved-look_top_back_rail-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Curved-look_top_back_rail-mesh-normals">
+          <float_array count="18" id="Curved-look_top_back_rail-mesh-normals-array">-1 -0 -0 1 0 0 -0 -1 -0 0 1 0 -0 -0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="6" source="#Curved-look_top_back_rail-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Curved-look_top_back_rail-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Curved-look_top_back_rail-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="walnut_light-material">
+          <input offset="0" semantic="VERTEX" source="#Curved-look_top_back_rail-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Curved-look_top_back_rail-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Front_apron-mesh" name="Front apron">
+      <mesh>
+        <source id="Front_apron-mesh-positions">
+          <float_array count="72" id="Front_apron-mesh-positions-array">-0.455 -0.475 0.76 -0.455 -0.475 0.98 -0.455 -0.385 0.98 -0.455 -0.385 0.76 0.455 -0.475 0.76 0.455 -0.385 0.76 0.455 -0.385 0.98 0.455 -0.475 0.98 -0.455 -0.475 0.76 0.455 -0.475 0.76 0.455 -0.475 0.98 -0.455 -0.475 0.98 -0.455 -0.385 0.76 -0.455 -0.385 0.98 0.455 -0.385 0.98 0.455 -0.385 0.76 -0.455 -0.475 0.76 -0.455 -0.385 0.76 0.455 -0.385 0.76 0.455 -0.475 0.76 -0.455 -0.475 0.98 0.455 -0.475 0.98 0.455 -0.385 0.98 -0.455 -0.385 0.98</float_array>
+          <technique_common>
+            <accessor count="24" source="#Front_apron-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Front_apron-mesh-normals">
+          <float_array count="18" id="Front_apron-mesh-normals-array">-1 -0 -0 1 0 0 -0 -1 -0 0 1 0 -0 -0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="6" source="#Front_apron-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Front_apron-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Front_apron-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Front_apron-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Front_apron-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Front_left_leg-mesh" name="Front left leg">
+      <mesh>
+        <source id="Front_left_leg-mesh-positions">
+          <float_array count="72" id="Front_left_leg-mesh-positions-array">-0.53095 -0.47095 1.02 -0.44905 -0.47095 1.02 -0.44905 -0.38905 1.02 -0.53095 -0.38905 1.02 -0.6025 -0.5425 0.05 -0.6025 -0.4375 0.05 -0.4975 -0.4375 0.05 -0.4975 -0.5425 0.05 -0.53095 -0.47095 1.02 -0.6025 -0.5425 0.05 -0.4975 -0.5425 0.05 -0.44905 -0.47095 1.02 -0.44905 -0.47095 1.02 -0.4975 -0.5425 0.05 -0.4975 -0.4375 0.05 -0.44905 -0.38905 1.02 -0.44905 -0.38905 1.02 -0.4975 -0.4375 0.05 -0.6025 -0.4375 0.05 -0.53095 -0.38905 1.02 -0.53095 -0.38905 1.02 -0.6025 -0.4375 0.05 -0.6025 -0.5425 0.05 -0.53095 -0.47095 1.02</float_array>
+          <technique_common>
+            <accessor count="24" source="#Front_left_leg-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Front_left_leg-mesh-normals">
+          <float_array count="18" id="Front_left_leg-mesh-normals-array">0 0 1 -0 -0 -1 0 -0.9972906 0.07356304 0.998755 0 -0.04988626 0 0.998755 -0.04988626 -0.9972906 0 0.07356304</float_array>
+          <technique_common>
+            <accessor count="6" source="#Front_left_leg-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Front_left_leg-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Front_left_leg-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Front_left_leg-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Front_left_leg-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Front_lower_stretcher-mesh" name="Front lower stretcher">
+      <mesh>
+        <source id="Front_lower_stretcher-mesh-positions">
+          <float_array count="72" id="Front_lower_stretcher-mesh-positions-array">-0.49 -0.5275 0.34 -0.49 -0.5275 0.44 -0.49 -0.4525 0.44 -0.49 -0.4525 0.34 0.49 -0.5275 0.34 0.49 -0.4525 0.34 0.49 -0.4525 0.44 0.49 -0.5275 0.44 -0.49 -0.5275 0.34 0.49 -0.5275 0.34 0.49 -0.5275 0.44 -0.49 -0.5275 0.44 -0.49 -0.4525 0.34 -0.49 -0.4525 0.44 0.49 -0.4525 0.44 0.49 -0.4525 0.34 -0.49 -0.5275 0.34 -0.49 -0.4525 0.34 0.49 -0.4525 0.34 0.49 -0.5275 0.34 -0.49 -0.5275 0.44 0.49 -0.5275 0.44 0.49 -0.4525 0.44 -0.49 -0.4525 0.44</float_array>
+          <technique_common>
+            <accessor count="24" source="#Front_lower_stretcher-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Front_lower_stretcher-mesh-normals">
+          <float_array count="18" id="Front_lower_stretcher-mesh-normals-array">-1 -0 -0 1 0 0 -0 -1 -0 0 1 0 -0 -0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="6" source="#Front_lower_stretcher-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Front_lower_stretcher-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Front_lower_stretcher-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="dark_walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Front_lower_stretcher-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Front_lower_stretcher-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Front_right_leg-mesh" name="Front right leg">
+      <mesh>
+        <source id="Front_right_leg-mesh-positions">
+          <float_array count="72" id="Front_right_leg-mesh-positions-array">0.44905 -0.47095 1.02 0.53095 -0.47095 1.02 0.53095 -0.38905 1.02 0.44905 -0.38905 1.02 0.4975 -0.5425 0.05 0.4975 -0.4375 0.05 0.6025 -0.4375 0.05 0.6025 -0.5425 0.05 0.44905 -0.47095 1.02 0.4975 -0.5425 0.05 0.6025 -0.5425 0.05 0.53095 -0.47095 1.02 0.53095 -0.47095 1.02 0.6025 -0.5425 0.05 0.6025 -0.4375 0.05 0.53095 -0.38905 1.02 0.53095 -0.38905 1.02 0.6025 -0.4375 0.05 0.4975 -0.4375 0.05 0.44905 -0.38905 1.02 0.44905 -0.38905 1.02 0.4975 -0.4375 0.05 0.4975 -0.5425 0.05 0.44905 -0.47095 1.02</float_array>
+          <technique_common>
+            <accessor count="24" source="#Front_right_leg-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Front_right_leg-mesh-normals">
+          <float_array count="18" id="Front_right_leg-mesh-normals-array">0 0 1 -0 -0 -1 0 -0.9972906 0.07356304 0.9972906 0 0.07356304 0 0.998755 -0.04988626 -0.998755 0 -0.04988626</float_array>
+          <technique_common>
+            <accessor count="6" source="#Front_right_leg-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Front_right_leg-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Front_right_leg-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Front_right_leg-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Front_right_leg-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Left_back_upright-mesh" name="Left back upright">
+      <mesh>
+        <source id="Left_back_upright-mesh-positions">
+          <float_array count="72" id="Left_back_upright-mesh-positions-array">-0.5325 0.4175 1 -0.5325 0.4175 1.98 -0.5325 0.5025 1.98 -0.5325 0.5025 1 -0.4475 0.4175 1 -0.4475 0.5025 1 -0.4475 0.5025 1.98 -0.4475 0.4175 1.98 -0.5325 0.4175 1 -0.4475 0.4175 1 -0.4475 0.4175 1.98 -0.5325 0.4175 1.98 -0.5325 0.5025 1 -0.5325 0.5025 1.98 -0.4475 0.5025 1.98 -0.4475 0.5025 1 -0.5325 0.4175 1 -0.5325 0.5025 1 -0.4475 0.5025 1 -0.4475 0.4175 1 -0.5325 0.4175 1.98 -0.4475 0.4175 1.98 -0.4475 0.5025 1.98 -0.5325 0.5025 1.98</float_array>
+          <technique_common>
+            <accessor count="24" source="#Left_back_upright-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Left_back_upright-mesh-normals">
+          <float_array count="18" id="Left_back_upright-mesh-normals-array">-1 -0 -0 1 0 0 -0 -1 -0 0 1 0 -0 -0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="6" source="#Left_back_upright-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Left_back_upright-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Left_back_upright-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Left_back_upright-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Left_back_upright-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Left_lower_stretcher-mesh" name="Left lower stretcher">
+      <mesh>
+        <source id="Left_lower_stretcher-mesh-positions">
+          <float_array count="72" id="Left_lower_stretcher-mesh-positions-array">-0.5699184 -0.4301264 0.34 -0.5699184 -0.4301264 0.44 -0.5775 0.43 0.44 -0.5775 0.43 0.34 -0.4949184 -0.4301264 0.34 -0.5025 0.43 0.34 -0.5025 0.43 0.44 -0.4949184 -0.4301264 0.44 -0.5699184 -0.4301264 0.34 -0.4949184 -0.4301264 0.34 -0.4949184 -0.4301264 0.44 -0.5699184 -0.4301264 0.44 -0.5775 0.43 0.34 -0.5775 0.43 0.44 -0.5025 0.43 0.44 -0.5025 0.43 0.34 -0.5699184 -0.4301264 0.34 -0.5775 0.43 0.34 -0.5025 0.43 0.34 -0.4949184 -0.4301264 0.34 -0.5699184 -0.4301264 0.44 -0.4949184 -0.4301264 0.44 -0.5025 0.43 0.44 -0.5775 0.43 0.44</float_array>
+          <technique_common>
+            <accessor count="24" source="#Left_lower_stretcher-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Left_lower_stretcher-mesh-normals">
+          <float_array count="18" id="Left_lower_stretcher-mesh-normals-array">-0.9999612 -0.008814166 -0 0.9999612 0.008814166 0 -0 -1 -0 0 1 0 -0 -0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="6" source="#Left_lower_stretcher-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Left_lower_stretcher-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Left_lower_stretcher-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="dark_walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Left_lower_stretcher-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Left_lower_stretcher-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Left_side_apron-mesh" name="Left side apron">
+      <mesh>
+        <source id="Left_side_apron-mesh-positions">
+          <float_array count="72" id="Left_side_apron-mesh-positions-array">-0.505 -0.39 0.76 -0.505 -0.39 0.98 -0.505 0.39 0.98 -0.505 0.39 0.76 -0.415 -0.39 0.76 -0.415 0.39 0.76 -0.415 0.39 0.98 -0.415 -0.39 0.98 -0.505 -0.39 0.76 -0.415 -0.39 0.76 -0.415 -0.39 0.98 -0.505 -0.39 0.98 -0.505 0.39 0.76 -0.505 0.39 0.98 -0.415 0.39 0.98 -0.415 0.39 0.76 -0.505 -0.39 0.76 -0.505 0.39 0.76 -0.415 0.39 0.76 -0.415 -0.39 0.76 -0.505 -0.39 0.98 -0.415 -0.39 0.98 -0.415 0.39 0.98 -0.505 0.39 0.98</float_array>
+          <technique_common>
+            <accessor count="24" source="#Left_side_apron-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Left_side_apron-mesh-normals">
+          <float_array count="18" id="Left_side_apron-mesh-normals-array">-1 -0 -0 1 0 0 -0 -1 -0 0 1 0 -0 -0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="6" source="#Left_side_apron-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Left_side_apron-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Left_side_apron-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Left_side_apron-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Left_side_apron-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Rear_apron-mesh" name="Rear apron">
+      <mesh>
+        <source id="Rear_apron-mesh-positions">
+          <float_array count="72" id="Rear_apron-mesh-positions-array">-0.455 0.385 0.76 -0.455 0.385 0.98 -0.455 0.475 0.98 -0.455 0.475 0.76 0.455 0.385 0.76 0.455 0.475 0.76 0.455 0.475 0.98 0.455 0.385 0.98 -0.455 0.385 0.76 0.455 0.385 0.76 0.455 0.385 0.98 -0.455 0.385 0.98 -0.455 0.475 0.76 -0.455 0.475 0.98 0.455 0.475 0.98 0.455 0.475 0.76 -0.455 0.385 0.76 -0.455 0.475 0.76 0.455 0.475 0.76 0.455 0.385 0.76 -0.455 0.385 0.98 0.455 0.385 0.98 0.455 0.475 0.98 -0.455 0.475 0.98</float_array>
+          <technique_common>
+            <accessor count="24" source="#Rear_apron-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Rear_apron-mesh-normals">
+          <float_array count="18" id="Rear_apron-mesh-normals-array">-1 -0 -0 1 0 0 -0 -1 -0 0 1 0 -0 -0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="6" source="#Rear_apron-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Rear_apron-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Rear_apron-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Rear_apron-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Rear_apron-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Rear_left_leg-mesh" name="Rear left leg">
+      <mesh>
+        <source id="Rear_left_leg-mesh-positions">
+          <float_array count="72" id="Rear_left_leg-mesh-positions-array">-0.53095 0.38905 1.02 -0.44905 0.38905 1.02 -0.44905 0.47095 1.02 -0.53095 0.47095 1.02 -0.6325 0.4475 0.05 -0.6325 0.5525 0.05 -0.5275 0.5525 0.05 -0.5275 0.4475 0.05 -0.53095 0.38905 1.02 -0.6325 0.4475 0.05 -0.5275 0.4475 0.05 -0.44905 0.38905 1.02 -0.44905 0.38905 1.02 -0.5275 0.4475 0.05 -0.5275 0.5525 0.05 -0.44905 0.47095 1.02 -0.44905 0.47095 1.02 -0.5275 0.5525 0.05 -0.6325 0.5525 0.05 -0.53095 0.47095 1.02 -0.53095 0.47095 1.02 -0.6325 0.5525 0.05 -0.6325 0.4475 0.05 -0.53095 0.38905 1.02</float_array>
+          <technique_common>
+            <accessor count="24" source="#Rear_left_leg-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Rear_left_leg-mesh-normals">
+          <float_array count="21" id="Rear_left_leg-mesh-normals-array">0 0 1 -0 -0 -1 -0 -0.9981895 -0.06014862 0 -0.9981894 -0.06014863 0.9967455 0 -0.08061303 -0 0.9964846 0.08377662 -0.9945647 0 0.1041217</float_array>
+          <technique_common>
+            <accessor count="7" source="#Rear_left_leg-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Rear_left_leg-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Rear_left_leg-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Rear_left_leg-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Rear_left_leg-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 3 10 3 11 3 12 4 13 4 14 4 12 4 14 4 15 4 16 5 17 5 18 5 16 5 18 5 19 5 20 6 21 6 22 6 20 6 22 6 23 6</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Rear_lower_stretcher-mesh" name="Rear lower stretcher">
+      <mesh>
+        <source id="Rear_lower_stretcher-mesh-positions">
+          <float_array count="72" id="Rear_lower_stretcher-mesh-positions-array">-0.5073137 0.4525 0.34 -0.5073137 0.4525 0.44 -0.5073137 0.5275 0.44 -0.5073137 0.5275 0.34 0.5169132 0.4525 0.34 0.5169132 0.5275 0.34 0.5169132 0.5275 0.44 0.5169132 0.4525 0.44 -0.5073137 0.4525 0.34 0.5169132 0.4525 0.34 0.5169132 0.4525 0.44 -0.5073137 0.4525 0.44 -0.5073137 0.5275 0.34 -0.5073137 0.5275 0.44 0.5169132 0.5275 0.44 0.5169132 0.5275 0.34 -0.5073137 0.4525 0.34 -0.5073137 0.5275 0.34 0.5169132 0.5275 0.34 0.5169132 0.4525 0.34 -0.5073137 0.4525 0.44 0.5169132 0.4525 0.44 0.5169132 0.5275 0.44 -0.5073137 0.5275 0.44</float_array>
+          <technique_common>
+            <accessor count="24" source="#Rear_lower_stretcher-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Rear_lower_stretcher-mesh-normals">
+          <float_array count="18" id="Rear_lower_stretcher-mesh-normals-array">-1 -0 -0 1 0 0 -0 -1 -0 0 1 0 -0 -0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="6" source="#Rear_lower_stretcher-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Rear_lower_stretcher-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Rear_lower_stretcher-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="dark_walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Rear_lower_stretcher-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Rear_lower_stretcher-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Rear_right_leg-mesh" name="Rear right leg">
+      <mesh>
+        <source id="Rear_right_leg-mesh-positions">
+          <float_array count="72" id="Rear_right_leg-mesh-positions-array">0.44905 0.38905 1.02 0.53095 0.38905 1.02 0.53095 0.47095 1.02 0.44905 0.47095 1.02 0.5275 0.4475 0.05 0.5275 0.5525 0.05 0.6325 0.5525 0.05 0.6325 0.4475 0.05 0.44905 0.38905 1.02 0.5275 0.4475 0.05 0.6325 0.4475 0.05 0.53095 0.38905 1.02 0.53095 0.38905 1.02 0.6325 0.4475 0.05 0.6325 0.5525 0.05 0.53095 0.47095 1.02 0.53095 0.47095 1.02 0.6325 0.5525 0.05 0.5275 0.5525 0.05 0.44905 0.47095 1.02 0.44905 0.47095 1.02 0.5275 0.5525 0.05 0.5275 0.4475 0.05 0.44905 0.38905 1.02</float_array>
+          <technique_common>
+            <accessor count="24" source="#Rear_right_leg-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Rear_right_leg-mesh-normals">
+          <float_array count="21" id="Rear_right_leg-mesh-normals-array">0 0 1 -0 -0 -1 -0 -0.9981895 -0.06014862 0 -0.9981894 -0.06014862 0.9945647 0 0.1041217 -0 0.9964846 0.08377662 -0.9967455 0 -0.08061303</float_array>
+          <technique_common>
+            <accessor count="7" source="#Rear_right_leg-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Rear_right_leg-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Rear_right_leg-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Rear_right_leg-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Rear_right_leg-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 3 10 3 11 3 12 4 13 4 14 4 12 4 14 4 15 4 16 5 17 5 18 5 16 5 18 5 19 5 20 6 21 6 22 6 20 6 22 6 23 6</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Right_back_upright-mesh" name="Right back upright">
+      <mesh>
+        <source id="Right_back_upright-mesh-positions">
+          <float_array count="72" id="Right_back_upright-mesh-positions-array">0.4475 0.4175 1 0.4475 0.4175 1.98 0.4475 0.5025 1.98 0.4475 0.5025 1 0.5325 0.4175 1 0.5325 0.5025 1 0.5325 0.5025 1.98 0.5325 0.4175 1.98 0.4475 0.4175 1 0.5325 0.4175 1 0.5325 0.4175 1.98 0.4475 0.4175 1.98 0.4475 0.5025 1 0.4475 0.5025 1.98 0.5325 0.5025 1.98 0.5325 0.5025 1 0.4475 0.4175 1 0.4475 0.5025 1 0.5325 0.5025 1 0.5325 0.4175 1 0.4475 0.4175 1.98 0.5325 0.4175 1.98 0.5325 0.5025 1.98 0.4475 0.5025 1.98</float_array>
+          <technique_common>
+            <accessor count="24" source="#Right_back_upright-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Right_back_upright-mesh-normals">
+          <float_array count="18" id="Right_back_upright-mesh-normals-array">-1 -0 -0 1 0 0 -0 -1 -0 0 1 0 -0 -0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="6" source="#Right_back_upright-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Right_back_upright-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Right_back_upright-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Right_back_upright-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Right_back_upright-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Right_lower_stretcher-mesh" name="Right lower stretcher">
+      <mesh>
+        <source id="Right_lower_stretcher-mesh-positions">
+          <float_array count="72" id="Right_lower_stretcher-mesh-positions-array">0.5025 -0.4246832 0.34 0.5025 -0.4246832 0.44 0.5025 0.43 0.44 0.5025 0.43 0.34 0.5775 -0.4246832 0.34 0.5775 0.43 0.34 0.5775 0.43 0.44 0.5775 -0.4246832 0.44 0.5025 -0.4246832 0.34 0.5775 -0.4246832 0.34 0.5775 -0.4246832 0.44 0.5025 -0.4246832 0.44 0.5025 0.43 0.34 0.5025 0.43 0.44 0.5775 0.43 0.44 0.5775 0.43 0.34 0.5025 -0.4246832 0.34 0.5025 0.43 0.34 0.5775 0.43 0.34 0.5775 -0.4246832 0.34 0.5025 -0.4246832 0.44 0.5775 -0.4246832 0.44 0.5775 0.43 0.44 0.5025 0.43 0.44</float_array>
+          <technique_common>
+            <accessor count="24" source="#Right_lower_stretcher-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Right_lower_stretcher-mesh-normals">
+          <float_array count="18" id="Right_lower_stretcher-mesh-normals-array">-1 -0 -0 1 0 0 -0 -1 -0 0 1 0 -0 -0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="6" source="#Right_lower_stretcher-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Right_lower_stretcher-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Right_lower_stretcher-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="dark_walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Right_lower_stretcher-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Right_lower_stretcher-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Right_side_apron-mesh" name="Right side apron">
+      <mesh>
+        <source id="Right_side_apron-mesh-positions">
+          <float_array count="72" id="Right_side_apron-mesh-positions-array">0.415 -0.39 0.76 0.415 -0.39 0.98 0.415 0.39 0.98 0.415 0.39 0.76 0.505 -0.39 0.76 0.505 0.39 0.76 0.505 0.39 0.98 0.505 -0.39 0.98 0.415 -0.39 0.76 0.505 -0.39 0.76 0.505 -0.39 0.98 0.415 -0.39 0.98 0.415 0.39 0.76 0.415 0.39 0.98 0.505 0.39 0.98 0.505 0.39 0.76 0.415 -0.39 0.76 0.415 0.39 0.76 0.505 0.39 0.76 0.505 -0.39 0.76 0.415 -0.39 0.98 0.505 -0.39 0.98 0.505 0.39 0.98 0.415 0.39 0.98</float_array>
+          <technique_common>
+            <accessor count="24" source="#Right_side_apron-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Right_side_apron-mesh-normals">
+          <float_array count="18" id="Right_side_apron-mesh-normals-array">-1 -0 -0 1 0 0 -0 -1 -0 0 1 0 -0 -0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="6" source="#Right_side_apron-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Right_side_apron-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Right_side_apron-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="walnut-material">
+          <input offset="0" semantic="VERTEX" source="#Right_side_apron-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Right_side_apron-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+    <geometry id="Solid_wooden_seat-mesh" name="Solid wooden seat">
+      <mesh>
+        <source id="Solid_wooden_seat-mesh-positions">
+          <float_array count="72" id="Solid_wooden_seat-mesh-positions-array">-0.56 -0.525 0.975 -0.56 -0.525 1.105 -0.56 0.525 1.105 -0.56 0.525 0.975 0.56 -0.525 0.975 0.56 0.525 0.975 0.56 0.525 1.105 0.56 -0.525 1.105 -0.56 -0.525 0.975 0.56 -0.525 0.975 0.56 -0.525 1.105 -0.56 -0.525 1.105 -0.56 0.525 0.975 -0.56 0.525 1.105 0.56 0.525 1.105 0.56 0.525 0.975 -0.56 -0.525 0.975 -0.56 0.525 0.975 0.56 0.525 0.975 0.56 -0.525 0.975 -0.56 -0.525 1.105 0.56 -0.525 1.105 0.56 0.525 1.105 -0.56 0.525 1.105</float_array>
+          <technique_common>
+            <accessor count="24" source="#Solid_wooden_seat-mesh-positions-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Solid_wooden_seat-mesh-normals">
+          <float_array count="18" id="Solid_wooden_seat-mesh-normals-array">-1 -0 -0 1 0 0 -0 -1 -0 0 1 0 -0 -0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor count="6" source="#Solid_wooden_seat-mesh-normals-array" stride="3">
+              <param type="float" name="X" />
+              <param type="float" name="Y" />
+              <param type="float" name="Z" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Solid_wooden_seat-mesh-positions-vertices">
+          <input semantic="POSITION" source="#Solid_wooden_seat-mesh-positions" />
+        </vertices>
+        <triangles count="12" material="walnut_light-material">
+          <input offset="0" semantic="VERTEX" source="#Solid_wooden_seat-mesh-positions-vertices" />
+          <input offset="1" semantic="NORMAL" source="#Solid_wooden_seat-mesh-normals" />
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+      <extra>
+        <technique profile="BLENDER028">
+          <layer_names />
+        </technique>
+      </extra>
+    </geometry>
+  </library_geometries>
+  <library_lights>
+    <light id="Light-light" name="Light-light">
+      <technique_common>
+        <point>
+          <color>1.0 1.0 1.0 1</color>
+        </point>
+      </technique_common>
+      <extra>
+        <technique profile="BLENDER028">
+          <power>1000.0</power>
+          <shadow_soft_size>0.10000000149011612</shadow_soft_size>
+        </technique>
+      </extra>
+    </light>
+  </library_lights>
+  <library_materials>
+    <material id="walnut-material" name="walnut">
+      <instance_effect url="#walnut-effect" />
+    </material>
+    <material id="walnut_light-material" name="walnut_light">
+      <instance_effect url="#walnut_light-effect" />
+    </material>
+    <material id="dark_walnut-material" name="dark_walnut">
+      <instance_effect url="#dark_walnut-effect" />
+    </material>
+  </library_materials>
+  <library_visual_scenes>
+    <visual_scene id="Scene">
+      <node id="Back_slat_center" name="Back slat center">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Back_slat_center-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="walnut-material" target="#walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Back_slat_left" name="Back slat left">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Back_slat_left-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="walnut-material" target="#walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Back_slat_right" name="Back slat right">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Back_slat_right-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="walnut-material" target="#walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Camera" name="Camera">
+        <matrix sid="transform">0.68592066 -0.32401347 0.6515582 7.3588915 0.72767633 0.30542085 -0.6141704 -6.925791 0.0 0.89539564 0.4452714 4.958309 0.0 0.0 0.0 1.0</matrix>
+        <instance_camera url="#Camera-camera" />
+      </node>
+      <node id="Curved-look_top_back_rail" name="Curved-look top back rail">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Curved-look_top_back_rail-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="walnut_light-material" target="#walnut_light-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Front_apron" name="Front apron">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Front_apron-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="walnut-material" target="#walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Front_left_leg" name="Front left leg">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Front_left_leg-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="walnut-material" target="#walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Front_lower_stretcher" name="Front lower stretcher">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.017680071 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Front_lower_stretcher-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="dark_walnut-material" target="#dark_walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Front_right_leg" name="Front right leg">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Front_right_leg-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="walnut-material" target="#walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Left_back_upright" name="Left back upright">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Left_back_upright-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="walnut-material" target="#walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Left_lower_stretcher" name="Left lower stretcher">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Left_lower_stretcher-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="dark_walnut-material" target="#dark_walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Left_side_apron" name="Left side apron">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Left_side_apron-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="walnut-material" target="#walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Light" name="Light">
+        <matrix sid="transform">-0.29086465 -0.7711008 0.5663932 4.0762453 0.95517117 -0.19988336 0.2183912 1.005454 -0.05518906 0.60452473 0.79467225 5.903862 0.0 0.0 0.0 1.0</matrix>
+        <instance_light url="#Light-light" />
+      </node>
+      <node id="Rear_apron" name="Rear apron">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Rear_apron-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="walnut-material" target="#walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Rear_left_leg" name="Rear left leg">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Rear_left_leg-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="walnut-material" target="#walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Rear_lower_stretcher" name="Rear lower stretcher">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Rear_lower_stretcher-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="dark_walnut-material" target="#dark_walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Rear_right_leg" name="Rear right leg">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Rear_right_leg-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="walnut-material" target="#walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Right_back_upright" name="Right back upright">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Right_back_upright-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="walnut-material" target="#walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Right_lower_stretcher" name="Right lower stretcher">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Right_lower_stretcher-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="dark_walnut-material" target="#dark_walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Right_side_apron" name="Right side apron">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Right_side_apron-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="walnut-material" target="#walnut-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Solid_wooden_seat" name="Solid wooden seat">
+        <matrix sid="transform">1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0</matrix>
+        <instance_geometry url="#Solid_wooden_seat-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="walnut_light-material" target="#walnut_light-material" />
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#Scene" />
+  </scene>
+  <extra>
+    <technique profile="BLENDER028">
+      <id_prefixes>
+        <prefix name="ARMATURE" value="AR-" />
+        <prefix name="CAMERA" value="CA-" />
+        <prefix name="EMPTY" value="EM-" />
+        <prefix name="LAMP" value="LA-" />
+        <prefix name="MATERIAL" value="MA-" />
+        <prefix name="MESH" value="ME-" />
+        <prefix name="OBJECT" value="OB-" />
+        <prefix name="SCENE" value="SCE-" />
+      </id_prefixes>
+    </technique>
+  </extra>
+</COLLADA>

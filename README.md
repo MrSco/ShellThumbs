@@ -2,10 +2,14 @@
   <img src="src/assets/logo_150x150.png" alt="ShellThumbs Logo" width="96" height="96">
 </p>
 
-**Native File Explorer thumbnails and interactive previews for 171+ formats.**  
-Zero background services, hardware-accelerated DirectX rendering, one lightweight app.
+<h1 align="center">ShellThumbs</h1>
 
-<p>
+<p align="center">
+  <strong>Native File Explorer thumbnails and interactive previews for 171+ formats.</strong><br>
+  Zero background services, hardware-accelerated DirectX rendering, one lightweight app.
+</p>
+
+<p align="center">
   <a href="https://github.com/jishnu-kv/ShellThumbs/releases"><img src="https://img.shields.io/github/v/release/jishnu-kv/ShellThumbs?label=version&color=46ab8b" alt="Latest Release"></a>
   <a href="https://github.com/jishnu-kv/ShellThumbs/stargazers"><img src="https://img.shields.io/github/stars/jishnu-kv/ShellThumbs?style=flat&label=stars&color=46ab8b" alt="GitHub Stars"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011_(x64)-0078D6.svg?style=flat" alt="Platform">
@@ -16,6 +20,12 @@ Zero background services, hardware-accelerated DirectX rendering, one lightweigh
   <img src="src/assets/main_ui.png" alt="ShellThumbs Management App UI" width="860">
 </p>
 
+<p align="center">
+  <video src="src/assets/preview/ShellThumbs_Promo.mp4" controls width="860">
+    <a href="src/assets/preview/ShellThumbs_Promo.mp4">Watch ShellThumbs Promo Video</a>
+  </video>
+</p>
+
 ### Download
 
 | | x64 |
@@ -23,7 +33,7 @@ Zero background services, hardware-accelerated DirectX rendering, one lightweigh
 | **Installer** | [ShellThumbsSetup.exe](https://github.com/jishnu-kv/ShellThumbs/releases/latest/download/ShellThumbsSetup.exe) |
 | **Portable** | [ShellThumbs.exe](https://github.com/jishnu-kv/ShellThumbs/releases/latest/download/ShellThumbs.exe) |
 
-[All releases](https://github.com/jishnu-kv/ShellThumbs/releases) · [WinGet](#option-1-windows-installer--winget-free--open-source) · [Supported Formats](docs/FORMATS.md)
+[Website](https://shellthumbs.github.io/) · [All releases](https://github.com/jishnu-kv/ShellThumbs/releases) · [WinGet](#option-1-windows-installer--winget-free--open-source) · [Supported Formats](docs/FORMATS.md)
 
 <table>
   <tr>

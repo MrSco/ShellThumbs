@@ -17,7 +17,7 @@ This guide documents the requirements and commands for building ShellThumbs.
 Clone the repository recursively to initialize its submodules:
 
 ```powershell
-git clone --recurse-submodules https://github.com/jishnu-kv/ShellThumbs.git
+git clone --recurse-submodules https://github.com/MrSco/ShellThumbs.git
 Set-Location ShellThumbs
 ```
 
@@ -49,7 +49,7 @@ Close ShellThumbs before starting a build. A running instance prevents the execu
 
 | Argument | Values / Default | Description |
 | :--- | :--- | :--- |
-| `-Target` | `github` (default), `store`, `all` | Selects GitHub/WinGet release, Microsoft Store MSIX, or both. |
+| `-Target` | `github` (default), `store`, `all` | Selects GitHub release, Microsoft Store MSIX, or both. |
 | `-Version` | `"1.0.0.0"` | Package/binary version for Store MSIX builds. |
 | `-Fast` | Switch | Disables LTCG (`/p:WholeProgramOptimization=false`) and uses `/Od` for fast dev iteration. |
 | `-SkipDll` | Switch | Skips `ShellThumbs.dll` when only `src/app/` or `src/ui/` changed. |
@@ -57,8 +57,8 @@ Close ShellThumbs before starting a build. A running instance prevents the execu
 | `-PurgeAndRestart` | Switch | After a successful build, closes/restarts Explorer and clears its thumbnail/icon caches. |
 | `-Sign` | Switch | Signs `release\ShellThumbs.msix` with `release\ShellThumbs_Test.pfx` for local sideloading. |
 
-### 1. GitHub / WinGet Release (Default)
-Builds `ShellThumbs.dll`, `release\ShellThumbs.exe` (with all 171 primary formats and 636 code extensions unlocked and GitHub Releases SHA-256 auto-updating), and compiles `release\ShellThumbsSetup.exe` via Inno Setup 6 when `ISCC.exe` is installed:
+### 1. GitHub Release (Default)
+Builds `ShellThumbs.dll`, `release\ShellThumbs.exe` (with all 172 primary formats and 636 code extensions unlocked and GitHub Releases SHA-256 auto-updating), and compiles `release\ShellThumbsSetup.exe` via Inno Setup 6 when `ISCC.exe` is installed:
 ```powershell
 .\build.ps1 -Target github
 ```

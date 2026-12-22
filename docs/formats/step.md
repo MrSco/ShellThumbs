@@ -1,21 +1,16 @@
 # STEP / IGES (`.step`, `.stp`, `.igs`, `.iges`)
 
-Header: [`src/formats/step/StepRender.h`](../../src/formats/step/StepRender.h)  
-Implementation: [`src/formats/step/StepRender.cpp`](../../src/formats/step/StepRender.cpp), [`earcut.hpp`](../../src/formats/step/earcut.hpp)
+Source: [`StepRender.cpp`](../../src/formats/step/StepRender.cpp), [`StepRender.h`](../../src/formats/step/StepRender.h), [`earcut.hpp`](../../src/formats/step/earcut.hpp)
 
-Parses ISO-10303-21 `.step`/`.stp` and `.igs`/`.iges` CAD B-Rep/curve entities and renders them as 3D meshes via Direct3D 11.
+## STEP
 
-## Parsing & Rendering Logic
+1. **Read**: `StepTess::build` finds where each `#n = ...` statement starts. Statements are only parsed when something needs them.
+2. **Put together**: `StepTess::assemble` follows the assembly (`SHAPE_REPRESENTATION_RELATIONSHIP`, with or without a transformation, and `MAPPED_ITEM`), converts each part's unit to millimetres and finds colours (`STYLED_ITEM`).
+3. **Triangles**: `tessFace` handles planes, cylinders, cones, spheres, tori, B-splines, extruded, revolved and offset surfaces. `earcut` fills the outline, `roundOut` swaps long triangles for rounder ones, and curved faces are split until they follow the surface.
+4. **Drawn** by [`src/formats/model`](model.md). A file with edges but no faces is drawn as lines.
 
-1. **Entity & Face Triangulation**:
-   - Parses `CARTESIAN_POINT`, `VERTEX_POINT`, `EDGE_CURVE`, `ORIENTED_EDGE`, `FACE_BOUND`, and `ADVANCED_FACE` entities.
-   - Triangulates planar/polygonal face loops using `earcut.hpp` into `MeshData`.
-2. **3D Rendering**:
-   - Delegates `MeshData` to `Model3DRender` for Direct3D 11 thumbnail rasterization and interactive orbit/pan/zoom preview windows.
+Limits: 2 million triangles, 200,000 placed parts, 32 levels of assembly, 8 seconds. A pane cut short says "only partly shown".
 
-## Entry Points
+## IGES
 
-| Function | Purpose |
-| --- | --- |
-| `RenderStepStreamToBitmap` / `RenderStepToBitmap` | Parses STEP/IGES and renders a 3D thumbnail `HBITMAP`. |
-| `RenderStepStreamToWindow` / `RenderStepToWindow` | Hosts an interactive 3D preview in `hwnd`. |
+Read into a mesh, or lines when there are no solids, and drawn by `Model3DRender`. Assemblies and colours are not read.

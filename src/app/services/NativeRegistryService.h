@@ -102,6 +102,8 @@ class NativeRegistryService {
                              const std::wstring& value);
     /// Writes a `REG_DWORD` value to `root\subkey`, creating the key if needed.
     static bool SetRegDword(HKEY root, const std::wstring& subkey, const wchar_t* valueName, DWORD value);
+    /// Points a preview handler's CLSID key at our own host, which keeps Windows' sandbox on.
+    static void UseOwnPreviewHost(const std::wstring& clsidKey);
     /// Reads a `REG_SZ` value from `root\subkey`, returning an empty string if missing.
     static std::wstring GetRegString(HKEY root, const std::wstring& subkey, const wchar_t* valueName = nullptr);
     /// Returns true if `clsid` belongs to any format or code handler in `FormatRegistry`.

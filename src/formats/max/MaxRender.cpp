@@ -221,7 +221,8 @@ bool ExtractMaxPreview(const uint8_t* p, size_t size, UINT reqW, UINT reqH, HBIT
             // Read directory stream
             std::vector<uint8_t> dirData;
             uint32_t curDirSec = firstDirSector;
-            while (curDirSec != 0xFFFFFFFE && curDirSec != 0xFFFFFFFF && curDirSec < fat.size()) {
+            while (curDirSec != 0xFFFFFFFE && curDirSec != 0xFFFFFFFF && curDirSec < fat.size() &&
+                   dirData.size() < 4 * 1024 * 1024) {
                 size_t secOffset = (size_t)(curDirSec + 1) * sectorSize;
                 if (secOffset + sectorSize > size) break;
                 dirData.insert(dirData.end(), p + secOffset, p + secOffset + sectorSize);
@@ -236,7 +237,7 @@ bool ExtractMaxPreview(const uint8_t* p, size_t size, UINT reqW, UINT reqH, HBIT
                 uint32_t startSec = *(const uint32_t*)(entry + 116);
                 uint64_t streamSize = *(const uint64_t*)(entry + 120);
 
-                if (nameLen > 2 && entryType == 2 && streamSize > 48 && streamSize < 50 * 1024 * 1024) {
+                if (nameLen > 2 && nameLen <= 64 && entryType == 2 && streamSize > 48 && streamSize < 50 * 1024 * 1024) {
                     std::wstring name((const wchar_t*)entry, nameLen / 2);
                     if (name.find(L"SummaryInformation") != std::wstring::npos) {
                         // Read SummaryInformation stream
@@ -255,11 +256,11 @@ bool ExtractMaxPreview(const uint8_t* p, size_t size, UINT reqW, UINT reqH, HBIT
 
                         // Parse OLE Property Set
                         if (summaryData.size() >= 48) {
-                            uint32_t secOffset = *(const uint32_t*)(summaryData.data() + 44);
+                            size_t secOffset = *(const uint32_t*)(summaryData.data() + 44);
                             if (secOffset + 8 <= summaryData.size()) {
                                 uint32_t numProps = *(const uint32_t*)(summaryData.data() + secOffset + 4);
                                 for (uint32_t pi = 0;
-                                     pi < numProps && secOffset + 8 + (pi + 1) * 8 <= summaryData.size(); ++pi) {
+                                     pi < numProps && secOffset + 8 + ((size_t)pi + 1) * 8 <= summaryData.size(); ++pi) {
                                     uint32_t propId = *(const uint32_t*)(summaryData.data() + secOffset + 8 + pi * 8);
                                     uint32_t propOffset =
                                         *(const uint32_t*)(summaryData.data() + secOffset + 12 + pi * 8);

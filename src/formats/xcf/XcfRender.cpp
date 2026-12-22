@@ -65,13 +65,14 @@ HRESULT DecodeXcfToBitmapInternal(const uint8_t* data, size_t size, UINT reqW, U
     // uint32_t baseType = ReadBe32(data + 22);
 
     if (canvasW == 0 || canvasH == 0 || canvasW > 32768 || canvasH > 32768) return E_FAIL;
+    if ((uint64_t)canvasW * canvasH > 200'000'000) return E_FAIL;
 
     // Skip image properties
     size_t cur = 26;
     while (cur + 8 <= size) {
         uint32_t propType = ReadBe32(data + cur);
         uint32_t propLen = ReadBe32(data + cur + 4);
-        cur += 8 + propLen;
+        cur += 8 + (size_t)propLen;
         if (propType == 0) break; // PROP_END
     }
 
@@ -90,6 +91,8 @@ HRESULT DecodeXcfToBitmapInternal(const uint8_t* data, size_t size, UINT reqW, U
     // GIMP documents with transparent background layers (e.g. diagrams/lineart)
     // composite onto white so black lines/text remain sharp and visible.
     std::vector<uint32_t> canvas(canvasW * canvasH, 0xFFFFFFFF);
+
+    uint64_t layerPixels = 0; // all layers together: many can point at the same data
 
     // Composite layers bottom to top (layerOffsets are ordered top-to-bottom)
     for (int lIdx = (int)layerOffsets.size() - 1; lIdx >= 0; --lIdx) {
@@ -110,7 +113,8 @@ HRESULT DecodeXcfToBitmapInternal(const uint8_t* data, size_t size, UINT reqW, U
             uint32_t pType = ReadBe32(data + lCur);
             uint32_t pLen = ReadBe32(data + lCur + 4);
             const uint8_t* pPayload = data + lCur + 8;
-            lCur += 8 + pLen;
+            if (lCur + 8 + (size_t)pLen > size) break;
+            lCur += 8 + (size_t)pLen;
             if (pType == 0) break;         // PROP_END
             if (pType == 6 && pLen >= 4) { // PROP_VISIBLE
                 visible = (ReadBe32(pPayload) != 0);
@@ -123,14 +127,14 @@ HRESULT DecodeXcfToBitmapInternal(const uint8_t* data, size_t size, UINT reqW, U
         if (!visible || lw == 0 || lh == 0 || lCur + 8 > size) continue;
 
         uint32_t hierOff = ReadBe32(data + lCur);
-        if (hierOff + 16 > size) continue;
+        if ((uint64_t)hierOff + 16 > size) continue;
 
         uint32_t bpp = ReadBe32(data + hierOff + 8);
         uint32_t level0Off = ReadBe32(data + hierOff + 12);
-        if (level0Off + 8 > size || bpp == 0 || bpp > 4) continue;
+        if ((uint64_t)level0Off + 8 > size || bpp == 0 || bpp > 4) continue;
 
         // Read tile offsets from level 0
-        size_t tp = level0Off + 8;
+        size_t tp = (size_t)level0Off + 8;
         std::vector<uint32_t> tiles;
         while (tp + 4 <= size) {
             uint32_t toff = ReadBe32(data + tp);
@@ -139,13 +143,16 @@ HRESULT DecodeXcfToBitmapInternal(const uint8_t* data, size_t size, UINT reqW, U
             tiles.push_back(toff);
         }
 
+        if (lw > 262144 || lh > 262144 || (uint64_t)lw * lh > 200'000'000) continue;
+        layerPixels += (uint64_t)lw * lh;
+        if (layerPixels > 1'000'000'000) break;
         uint32_t cols = (lw + 63) / 64;
         uint32_t rows = (lh + 63) / 64;
         if (tiles.size() < (size_t)(cols * rows)) continue;
 
         std::vector<uint32_t> layerBits(lw * lh, 0);
 
-        for (uint32_t tIdx = 0; tIdx < tiles.size(); ++tIdx) {
+        for (uint32_t tIdx = 0; tIdx < cols * rows; ++tIdx) {
             uint32_t row = tIdx / cols;
             uint32_t col = tIdx % cols;
             uint32_t tw = (std::min)(64U, lw - col * 64);

@@ -2,6 +2,8 @@
 // SbsarRender.cpp: Thumbnail and interactive preview renderer for Adobe Substance 3D (.sbsar) 7z archives.
 #include "SbsarRender.h"
 #include <gdiplus.h>
+#include <knownfolders.h>
+#include <shlobj.h>
 #include <shlwapi.h>
 #include <algorithm>
 #include <cstring>
@@ -491,7 +493,16 @@ std::wstring WriteStreamToTempFile(IStream* stream) {
     wchar_t tmpDir[MAX_PATH]{};
     wchar_t tmpFile[MAX_PATH]{};
     GetTempPathW(MAX_PATH, tmpDir);
-    if (!GetTempFileNameW(tmpDir, L"sbs", 0, tmpFile)) return L"";
+    if (!GetTempFileNameW(tmpDir, L"sbs", 0, tmpFile)) {
+        // The sandboxed preview host can only write in LocalLow.
+        PWSTR low = nullptr;
+        std::wstring dir;
+        if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_LocalAppDataLow, 0, nullptr, &low))) dir = low;
+        CoTaskMemFree(low);
+        dir += L"\\Temp";
+        CreateDirectoryW(dir.c_str(), nullptr);
+        if (!GetTempFileNameW(dir.c_str(), L"sbs", 0, tmpFile)) return L"";
+    }
     HANDLE hFile = CreateFileW(tmpFile, GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_TEMPORARY, nullptr);
     if (hFile == INVALID_HANDLE_VALUE) {
         DeleteFileW(tmpFile);

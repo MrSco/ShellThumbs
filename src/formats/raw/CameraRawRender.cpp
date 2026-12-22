@@ -282,12 +282,12 @@ bool ExtractTiffRgbPreview(const uint8_t* data, size_t size, UINT reqWidth, UINT
     while (!queue.empty() && visited.size() < 64) {
         uint32_t off = queue.back();
         queue.pop_back();
-        if (off == 0 || off + 2 > size) continue;
+        if (off == 0 || (uint64_t)off + 2 > size) continue;
         if (std::find(visited.begin(), visited.end(), off) != visited.end()) continue;
         visited.push_back(off);
 
         uint16_t n = readU16(data + off);
-        if (off + 2 + (size_t)n * 12 + 4 > size) continue;
+        if ((size_t)off + 2 + (size_t)n * 12 + 4 > size) continue;
 
         uint32_t w = 0, h = 0, comp = 0, photo = 0, spp = 0, bpsVal = 0, bpsCnt = 0;
         uint32_t stripOffCnt = 0, stripOffVal = 0, stripBcCnt = 0, stripBcVal = 0;
@@ -339,7 +339,7 @@ bool ExtractTiffRgbPreview(const uint8_t* data, size_t size, UINT reqWidth, UINT
         if (nextIfd) queue.push_back(nextIfd);
 
         bool bpsOk = (bpsCnt == 1 && bpsVal == 8);
-        if (bpsCnt == 3 && bpsVal + 6 <= size) {
+        if (bpsCnt == 3 && (uint64_t)bpsVal + 6 <= size) {
             bpsOk = (readU16(data + bpsVal) == 8 && readU16(data + bpsVal + 2) == 8 && readU16(data + bpsVal + 4) == 8);
         }
         if (comp == 1 && photo == 2 && spp == 3 && bpsOk && w > 0 && h > 0 && w <= 8192 && h <= 8192 &&
@@ -538,9 +538,9 @@ bool ExtractGprVc5Preview(const uint8_t* data, size_t size, UINT reqWidth, UINT 
     };
 
     uint32_t ifdOff = readU32(data + 4);
-    if (ifdOff == 0 || ifdOff + 2 > size) return false;
+    if (ifdOff == 0 || (uint64_t)ifdOff + 2 > size) return false;
     uint16_t n = readU16(data + ifdOff);
-    if (ifdOff + 2 + static_cast<size_t>(n) * 12 + 4 > size) return false;
+    if (static_cast<size_t>(ifdOff) + 2 + static_cast<size_t>(n) * 12 + 4 > size) return false;
 
     uint32_t comp = 0, photo = 0;
     uint32_t stripOffCnt = 0, stripOffVal = 0, stripBcCnt = 0, stripBcVal = 0;
@@ -758,9 +758,9 @@ bool ExtractGprVc5Preview(const uint8_t* data, size_t size, UINT reqWidth, UINT 
     };
 
     uint32_t ifdOff = readU32(data + 4);
-    if (ifdOff == 0 || ifdOff + 2 > size) return false;
+    if (ifdOff == 0 || (uint64_t)ifdOff + 2 > size) return false;
     uint16_t n = readU16(data + ifdOff);
-    if (ifdOff + 2 + static_cast<size_t>(n) * 12 + 4 > size) return false;
+    if (static_cast<size_t>(ifdOff) + 2 + static_cast<size_t>(n) * 12 + 4 > size) return false;
 
     uint32_t comp = 0, photo = 0;
     uint32_t stripOffCnt = 0, stripOffVal = 0, stripBcCnt = 0, stripBcVal = 0;

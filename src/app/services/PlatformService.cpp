@@ -35,13 +35,14 @@ std::string GetComputerNameUtf8() {
     return "This PC";
 }
 
-/// Resolves `%LOCALAPPDATA%\ShellThumbs\diagnostics.log` if `CSIDL_LOCAL_APPDATA` is available.
+/// Resolves `%USERPROFILE%\AppData\LocalLow\ShellThumbs\diagnostics.log`, where the sandboxed preview host can write.
 std::optional<std::filesystem::path> GetDiagnosticsLogPath() {
-    wchar_t localApp[MAX_PATH]{};
-    if (FAILED(SHGetFolderPathW(nullptr, CSIDL_LOCAL_APPDATA, nullptr, 0, localApp))) {
-        return std::nullopt;
-    }
-    return std::filesystem::path(localApp) / L"ShellThumbs" / L"diagnostics.log";
+    PWSTR base = nullptr;
+    std::filesystem::path dir;
+    if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_LocalAppDataLow, 0, nullptr, &base))) dir = base;
+    CoTaskMemFree(base);
+    if (dir.empty()) return std::nullopt;
+    return dir / L"ShellThumbs" / L"diagnostics.log";
 }
 
 } // namespace

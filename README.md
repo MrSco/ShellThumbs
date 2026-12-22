@@ -5,13 +5,16 @@
 <h1 align="center">ShellThumbs</h1>
 
 <p align="center">
-  <strong>Native File Explorer thumbnails and interactive previews for 171+ formats.</strong><br>
+  <strong>Native File Explorer thumbnails and interactive previews for 172 formats.</strong><br>
   Zero background services, hardware-accelerated DirectX rendering, one lightweight app.
 </p>
 
 <p align="center">
-  <a href="https://github.com/jishnu-kv/ShellThumbs/releases"><img src="https://img.shields.io/github/v/release/jishnu-kv/ShellThumbs?label=version&color=46ab8b" alt="Latest Release"></a>
-  <a href="https://github.com/jishnu-kv/ShellThumbs/stargazers"><img src="https://img.shields.io/github/stars/jishnu-kv/ShellThumbs?style=flat&label=stars&color=46ab8b" alt="GitHub Stars"></a>
+  An enhanced fork of <a href="https://github.com/jishnu-kv/ShellThumbs"><b>jishnu-kv/ShellThumbs</b></a> by Jishnu Jithu, who made the app and nearly all of its formats.<br>
+  <a href="#what-this-fork-changes">What this fork changes</a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011_(x64)-0078D6.svg?style=flat" alt="Platform">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg?style=flat" alt="License"></a>
 </p>
@@ -26,18 +29,26 @@
   </video>
 </p>
 
-### Download
+## What this fork changes
 
-| | x64 |
-| --- | --- |
-| **Installer** | [ShellThumbsSetup.exe](https://github.com/jishnu-kv/ShellThumbs/releases/latest/download/ShellThumbsSetup.exe) |
-| **Portable** | [ShellThumbs.exe](https://github.com/jishnu-kv/ShellThumbs/releases/latest/download/ShellThumbs.exe) |
+![Thumbnails from the original and from this fork](src/assets/preview/enhanced.png)
 
-[Website](https://shellthumbs.github.io/) · [All releases](https://github.com/jishnu-kv/ShellThumbs/releases) · [WinGet](#option-1-windows-installer--winget-free--open-source) · [Supported Formats](docs/FORMATS.md)
+| | Original 1.0 | This fork |
+| --- | --- | --- |
+| **3MF** (Bambu Studio, OrcaSlicer, PrusaSlicer) | Not supported | Thumbnails and turnable previews, with part colours, plates and beam lattices |
+| **GLB, glTF, FBX** | Plain grey shapes | With their colours and pictures |
+| **PLY, OBJ, 3MF** | Plain grey shapes | With their colours |
+| **STEP assemblies** | Every part drawn at its own origin, in grey | Every part in its place, in its own colour and unit; extruded, revolved and offset surfaces |
+| **STL, 3MF, GLB, glTF, FBX, OBJ, PLY, STEP pane** | Turn, pan, zoom | The same, plus size in mm and triangle count, and it loads without holding up the window |
+| **Preview sandbox** | Whatever the file manager gives it: File Explorer's low-integrity host, none in some others | Always low integrity, in a preview host of its own |
+| **Damaged and hostile files** | Several readers could be made to read or write outside their memory, hang, or use up all memory | Fixed; every one has a test. See [SECURITY.md](SECURITY.md) |
+| **Markdown previews** | Could load pictures from any path or address | Pictures by relative path only: no servers, drives or web addresses |
+
+Everything else is the original's: the app, the other formats, the settings.
 
 <table>
   <tr>
-    <td width="25%"><h3>171</h3>primary formats<br><sub>3D, CAD, RAW, Vector, CNC &amp; Docs</sub></td>
+    <td width="25%"><h3>172</h3>primary formats<br><sub>3D, CAD, RAW, Vector, CNC &amp; Docs</sub></td>
     <td width="25%"><h3>636</h3>code extensions<br><sub>syntax-highlighted previews</sub></td>
     <td width="25%"><h3>DirectX</h3>GPU rendering<br><sub>Direct3D 11 &amp; Direct2D / DirectWrite</sub></td>
     <td width="25%"><h3>0</h3>background services<br><sub>or telemetry — 100% open source</sub></td>
@@ -57,10 +68,10 @@
 
 ## Supported Formats
 
-ShellThumbs supports **171 primary formats** and **636 programming language code & script extensions** (see [docs/FORMATS.md](docs/FORMATS.md) for the complete coverage matrix):
+ShellThumbs supports **172 primary formats** and **636 programming language code & script extensions** (see [docs/FORMATS.md](docs/FORMATS.md) for the complete coverage matrix):
 
 ### 1. 3D Meshes & Scene Formats
-- `.obj`, `.fbx`, `.glb`, `.gltf`, `.stl`, `.ply`, `.dae`, `.usd`, `.usdz`, `.3ds`, `.skp`, `.max`, `.blend`, `.c4d`, `.3dm`, `.amf`, `.flt`, `.ms3d`, `.wrl`
+- `.obj`, `.fbx`, `.glb`, `.gltf`, `.stl`, `.3mf`, `.ply`, `.dae`, `.usd`, `.usdz`, `.3ds`, `.skp`, `.max`, `.blend`, `.c4d`, `.3dm`, `.amf`, `.flt`, `.ms3d`, `.wrl`
 
 ### 2. CAD & Engineering Formats
 - `.step`, `.stp`, `.iges`, `.igs`, `.dwg`, `.dxf`, `.dwf`, `.dwt`, `.sldprt`, `.sldasm`, `.slddrw`, `.sldlfp`, `.ipt`, `.iam`, `.idw`, `.ipn`, `.par`, `.psm`, `.asm`, `.dft`, `.catpart`, `.catproduct`, `.catdrawing`, `.f3d`, `.fcstd`, `.rvt`, `.rfa`, `.rte`, `.rft`
@@ -81,22 +92,14 @@ ShellThumbs supports **171 primary formats** and **636 programming language code
 
 ## Installation
 
-Both downloads include the full feature set and built-in SHA-256 verified updates:
+There is no download of this fork yet. [Build it](docs/BUILD_GUIDE.md) with Visual Studio 2022 or newer (the Build Tools are enough):
 
-### Option 1: Windows Installer / WinGet (Free & Open Source)
-- **Installer (`ShellThumbsSetup.exe`)**: Adds Start Menu & Settings › Apps entries, lets you choose **Install for me only** (no admin required) or **All users**, and supports custom install paths.
-- **Portable (`ShellThumbs.exe`)**: Single standalone executable that runs from any folder.
-
-Or install via WinGet:
-```cmd
-winget install JishnuJithu.ShellThumbs
+```powershell
+git submodule update --init --recursive
+.\build.ps1 -Target portable      # release\ShellThumbs.exe
 ```
 
-### Option 2: Supporter Edition (Polar.sh)
-- **Polar.sh Supporter Edition**: Support ongoing development via [Polar.sh Checkout](https://buy.polar.sh/polar_cl_j7TlSVBLPiAIuE7qIjNquNUqzLUtsw6nAe4tp2HxrMk) (`$9.99` one-time, identical feature set; manage downloads in the [Customer Portal](https://polar.sh/shellthumbs/portal)).
-
-### Option 3: Build from Source
-See the [Build Guide](docs/BUILD_GUIDE.md) and [Contributing Guide](CONTRIBUTING.md).
+Start `release\ShellThumbs.exe` and switch on the formats you want. It installs for you only, without administrator rights. The original's installers, its WinGet package and its website are at [jishnu-kv/ShellThumbs](https://github.com/jishnu-kv/ShellThumbs); they do not contain these changes. Both use the same registration, so use one or the other.
 
 ---
 
@@ -148,6 +151,6 @@ tests\run_tests.bat
 ## License & Community
 
 - **License**: MIT License. See [LICENSE](LICENSE) for details.
-- **Issue Tracker**: [GitHub Issues](https://github.com/jishnu-kv/ShellThumbs/issues)
+- **Original project**: [jishnu-kv/ShellThumbs](https://github.com/jishnu-kv/ShellThumbs), where you can also [support its author](https://ko-fi.com/jishnu_jithu)
+- **3D module**: based on [LuckyBelly/model-preview](https://github.com/LuckyBelly/model-preview) (MIT), with cgltf and ufbx. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 - **Architecture**: See [Architecture Overview](docs/ARCHITECTURE.md)
-- **WinGet Guide**: See [WinGet Guide](docs/WINGET_GUIDE.md)

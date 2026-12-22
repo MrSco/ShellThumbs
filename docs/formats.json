@@ -1,5 +1,5 @@
 {
-  "primaryCount": 171,
+  "primaryCount": 172,
   "codeCount": 636,
   "formats": [
     {
@@ -131,6 +131,19 @@
       "description": "OpenType Font (Font Waterfall)",
       "thumbImg": "/assets/renders/.otf_thumb.png",
       "previewImg": "/assets/previews/.otf_preview.png"
+    },
+    {
+      "ext": ".3mf",
+      "name": "3D Manufacturing Format",
+      "badge": ".3MF",
+      "category": "3d",
+      "categoryName": "3D Models & Meshes",
+      "thumbnail": true,
+      "preview": true,
+      "engine": "Interactive 3D",
+      "description": "3D Manufacturing Format (Interactive 3D)",
+      "thumbImg": "/assets/renders/.3mf_thumb.png",
+      "previewImg": "/assets/previews/.3mf_preview.png"
     },
     {
       "ext": ".stl",

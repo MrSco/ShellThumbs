@@ -1,5 +1,9 @@
 # AGENTS.md - ShellThumbs Project Guide
 
+> **This is MrSco's fork** of [jishnu-kv/ShellThumbs](https://github.com/jishnu-kv/ShellThumbs) (MIT: keep `LICENSE` and its notice). `upstream` is fetch-only. Push, tag or release only when asked to.
+> Follow the rules at the top of [SECURITY.md](SECURITY.md). Every fix to a reader gets a broken file: models in `tests/hostile_models.cpp`, everything else in `tests/broken/`.
+> Test in RustyFiles as well as File Explorer: it starts previewers with a plain `CoCreateInstance`.
+
 ## 1. Project Overview & Philosophy
 
 `ShellThumbs` is an open-source Windows Shell extension suite with a native C++23 Win32 management application. It provides thumbnail providers (`IThumbnailProvider`) and preview handlers (`IPreviewHandler`) for Windows File Explorer.
@@ -8,7 +12,7 @@
 - **Binary Architecture**:
   - **Native Engine (`ShellThumbs.dll`)**: Native C++23 COM in-process server using Direct2D, DirectWrite, Direct3D 11, GDI+, and format-specific parsers.
   - **Management Frontend (`release/ShellThumbs.exe`)**: Native C++23 Win32 desktop application using `libwinui` (`third_party/libwinui`), Fluent UI controls (`src/ui/`), Direct2D/DirectWrite, Per-Monitor V2 DPI awareness, embedded `ShellThumbs.dll` (`app.rc` `RCDATA 100`), and native Win32 registry management (`NativeRegistryService.h/.cpp`).
-- **Process Isolation**: Preview handlers run safely inside Windows' surrogate process (`prevhost.exe` via AppID `{6d2b5079-2f0b-48dd-ab7f-97cec514d30b}`).
+- **Process Isolation**: Preview handlers run safely inside Windows' surrogate process (`prevhost.exe` via AppID `{7e3405d6-e76f-4876-a92f-fc40111e9e3c}`).
 
 ---
 
@@ -30,7 +34,7 @@ ShellThumbs/
 │   │   ├── controls/             <- Reusable generic Fluent controls (`FluentControls.hpp` umbrella + `SettingsCard.hpp`, `SettingsExpander.hpp`, `Segmented.hpp`, `FluentContentDialog.hpp`)
 │   │   └── pages/                <- App screens (`FormatsPage`, `CustomizationsPage`, `FileSizePage`, `DiagnosticsPage`, `SettingsPage`)
 │   ├── common/                   <- Shared definitions across DLL and App
-│   │   ├── FormatRegistry.h/.cpp <- Central registry of 171 primary formats, `FormatCategory` tags, CLSIDs, and dispatchers
+│   │   ├── FormatRegistry.h/.cpp <- Central registry of 172 primary formats, `FormatCategory` tags, CLSIDs, and dispatchers
 │   │   ├── Guids.h               <- CLSID / IID definitions for all thumbnail providers and preview handlers
 │   │   ├── CodeExtensions.h      <- Registry of 636 code and script extensions (split into 3 CodeGroup buckets)
 │   │   └── ShellPreviewHost.h/.cpp <- Double-buffered preview canvas host with aspect-fit rendering
@@ -46,7 +50,6 @@ ShellThumbs/
 ├── docs/                         <- Architecture, build, format, and release documentation
 ├── scratch/                      <- Temporary scratch tools and registry diagnostic utilities
 ├── release/                      <- Build outputs (`ShellThumbs.dll`, `ShellThumbs.exe`, `ShellThumbsSetup.exe`)
-├── winget/                       <- WinGet release manifests
 ├── ShellThumbs.sln               <- Visual Studio solution for the ShellThumbs.dll project
 ├── ShellThumbs.vcxproj           <- Native ShellThumbs.dll MSBuild project
 ├── build.ps1                     <- Unified build & packaging script (`-Target portable | installer | all`)
@@ -85,9 +88,9 @@ ShellThumbs/
 
 ## 5. Supported Formats Architecture
 
-ShellThumbs supports **171 primary formats** plus **636 developer code & script extensions** (see [docs/FORMATS.md](file:///i:/ShellThumbs/docs/FORMATS.md) for the full matrix and verification status):
+ShellThumbs supports **172 primary formats** plus **636 developer code & script extensions** (see [docs/FORMATS.md](file:///i:/ShellThumbs/docs/FORMATS.md) for the full matrix and verification status):
 
-- **3D Models & Meshes** (`formats/model3d/`, `c4d/`, `rhino3dm/`, `amf/`, `blend/`, `wrl/`): Direct3D 11 interactive orbit/pan/zoom & embedded frame extractors (`.obj`, `.fbx`, `.glb`, `.gltf`, `.stl`, `.ply`, `.dae`, `.3ds`, `.usd`, `.usdz`, `.amf`, `.ms3d`, `.flt`, `.blend`, `.c4d`, `.3dm`, `.skp`, `.max`).
+- **3D Models & Meshes** (`formats/model/` for STL, 3MF, GLB, glTF, FBX, OBJ, PLY and drawing STEP; `formats/model3d/`, `c4d/`, `rhino3dm/`, `amf/`, `blend/`, `wrl/`): Direct3D 11 interactive orbit/pan/zoom & embedded frame extractors (`.obj`, `.fbx`, `.glb`, `.gltf`, `.stl`, `.3mf`, `.ply`, `.dae`, `.3ds`, `.usd`, `.usdz`, `.amf`, `.ms3d`, `.flt`, `.blend`, `.c4d`, `.3dm`, `.skp`, `.max`).
 - **CAD & Engineering** (`formats/step/`, `dxf/`, `dwg/`, `solidworks/`, `ipt/`, `f3d/`, `fcstd/`, `artmisc/`, `zipdoc/`): `.step`, `.stp`, `.igs`, `.iges`, `.dwg`, `.dxf`, `.dwf`, `.dwt`, `.sldprt`, `.sldasm`, `.slddrw`, `.sldlfp`, `.ipt`, `.iam`, `.idw`, `.ipn`, `.par`, `.psm`, `.asm`, `.dft`, `.catpart`, `.catproduct`, `.catdrawing`, `.f3d`, `.fcstd`, `.rvt`, `.rfa`, `.rte`, `.rft`.
 - **Vectors & Publishing** (`formats/svg/`, `vector/`, `indd/`, `cdr/`, `pdf/`): `.svg`, `.ai`, `.eps`, `.cdr`, `.indd`, `.idml`, `.pdf`.
 - **Raster, Animation & Art** (`formats/psd/`, `qoi/`, `pcx/`, `wbmp/`, `gif/`, `apng/`, `kra/`, `xcf/`, `procreate/`, `heic/`, `texture/`, `artmisc/`, `sbsar/`): `.psd`, `.psb`, `.qoi`, `.pcx`, `.wbmp`, `.gif`, `.apng`, `.kra`, `.xcf`, `.procreate`, `.heic`, `.heif`, `.cur`, `.tga`, `.dds`, `.hdr`, `.exr`, `.afdesign`, `.afphoto`, `.afpub`, `.clip`, `.pdn`, `.sbsar`.
@@ -128,7 +131,7 @@ To add or remove a format, update **all** of these references in sync:
 ## 6. Coding Standards & Critical Guardrails
 
 - **C++ Standards & COM Safety**: Compile the DLL as C++23. Use MSVC's `/std:c++latest` mode for the management app and tests to meet `libwinui`'s public C++23 requirement. Use `HRESULT` error codes and `Microsoft::WRL::ComPtr` / RAII wrappers; do not throw exceptions across COM boundaries.
-- **Preview Isolation**: Support `prevhost.exe` surrogate hosting (`AppID = "{6d2b5079-2f0b-48dd-ab7f-97cec514d30b}"`).
+- **Preview Isolation**: Support `prevhost.exe` surrogate hosting (`AppID = "{7e3405d6-e76f-4876-a92f-fc40111e9e3c}"`).
 - **Never Register `ShellEx` Under `UserChoice` ProgIDs**: Windows 10/11 UWP apps (e.g., Windows Photos) share a single `AppX...` ProgID across unrelated extensions (`.svg`, `.jpg`, `.png`, `.webp`). Writing `ShellEx\{E357FCCD-...}` or `{8895B1C6-...}` under `HKCU\Software\Classes\<UserChoice ProgId>` hijacks thumbnails for all formats using that app. Register Shell extensions strictly under `HKCU\Software\Classes\<ext>\ShellEx` and `HKCU\Software\Classes\SystemFileAssociations\<ext>\ShellEx`. Use `scripts/Reset-ThumbnailRegistry.ps1` to purge corrupted ProgID `ShellEx` keys and `thumbcache_*.db`.
 - **Dynamic CLSID Lookup (`NativeRegistryService`)**: `IsOurClsid()` must query `FormatRegistry::GetAllFormats()` dynamically rather than maintaining a separate hardcoded CLSID list.
 - **Native Process Termination**: Use `CreateToolhelp32Snapshot` + `TerminateProcess` (`TerminateProcessesByName`) instead of `system("taskkill ...")`.
@@ -158,15 +161,15 @@ To add or remove a format, update **all** of these references in sync:
   - When format decoders, `FormatRegistry`, or `src/app/services/` changed, run `tests\run_tests.bat [ext...]` (which includes `test_helpers.exe`, `test_app.exe`, `test_thumbnails.exe`, and `test_previews.exe`).
   - Report honestly what was built and verified vs. what was not run.
 - **Per-Module Architecture Invariants**:
-  - `src/shell/`: Never throw across COM boundaries; always pin `ShellThumbs.dll` via `GetModuleHandleExW` in background threads and exit with `FreeLibraryAndExitThread`; isolate preview handlers in `prevhost.exe` (`AppID = {6d2b5079-2f0b-48dd-ab7f-97cec514d30b}`).
+  - `src/shell/`: Never throw across COM boundaries; always pin `ShellThumbs.dll` via `GetModuleHandleExW` in background threads and exit with `FreeLibraryAndExitThread`; isolate preview handlers in `prevhost.exe` (`AppID = {7e3405d6-e76f-4876-a92f-fc40111e9e3c}`).
   - `src/formats/`: Respect configured max file-size limits, skip network/cloud placeholders when enabled, and never mutate global process state.
   - `src/app/state/`: Own reactive `Property<T>` UI state and category indices (`FormatCategory` in `FormatRegistry.h`) inside `AppState`; keep `MainWindow.cpp` strictly as window shell + navigation routing.
   - `src/app/services/`: Own all `HKCU` registry writes (`NativeRegistryService`), Win32 dialogs/filesystem/URL side effects (`PlatformService`), and WinHTTP update checks (`UpdateChecker`).
   - `src/ui/`: Keep controls (`src/ui/controls/`) and pages (`src/ui/pages/`) as declarative view builders over `AppState` and service calls.
 - **Branching & Consolidated Release Runbook**:
   - Keep `master` linear and releasable.
-  - Before cutting a release, follow [docs/WINGET_GUIDE.md](file:///i:/ShellThumbs/docs/WINGET_GUIDE.md):
+  - Before cutting a release:
     1. Run `python scripts/check_repo_hygiene.py` and `python scripts/check_format_sync.py --strict-docs`.
     2. Build clean release binaries via `.\build.ps1 -Target all -Version <X.Y.Z.0>`.
     3. Run `tests\run_tests.bat` and verify zero blank outputs or unit-test failures.
-    4. Tag `v<X.Y.Z>` on `main` (triggers GitHub release `ShellThumbsSetup.exe` + `ShellThumbs.exe` + `SHA256SUMS.txt` and WinGet PR).
+    4. Tag `v<X.Y.Z>` on `main` (triggers GitHub release `ShellThumbsSetup.exe` + `ShellThumbs.exe` + `SHA256SUMS.txt`).

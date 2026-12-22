@@ -34,6 +34,7 @@ HRESULT DecodePcxToBitmapInternal(const uint8_t* data, size_t size, UINT reqW, U
     uint32_t width = (uint32_t)(hdr->xMax - hdr->xMin + 1);
     uint32_t height = (uint32_t)(hdr->yMax - hdr->yMin + 1);
     if (width == 0 || height == 0 || width > 32768 || height > 32768) return E_FAIL;
+    if ((uint64_t)width * height > 200'000'000) return E_FAIL;
 
     uint32_t bytesPerLine = hdr->bytesPerLine;
     uint32_t numPlanes = hdr->numPlanes;
@@ -66,7 +67,8 @@ HRESULT DecodePcxToBitmapInternal(const uint8_t* data, size_t size, UINT reqW, U
     }
 
     // Decode scanlines
-    std::vector<uint8_t> scanline(scanlineBytes, 0);
+    // The picture may be wider than its lines have data for: room for that, left black.
+    std::vector<uint8_t> scanline(scanlineBytes + width + 1, 0);
     size_t offset = 128; // Data starts after header
 
     for (uint32_t y = 0; y < height; ++y) {

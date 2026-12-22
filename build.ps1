@@ -119,8 +119,13 @@ function Build-ShellDll {
         "/p:AppVerBld=$vBld",
         "/p:AppVerRev=$vRev",
         "/p:AppVersionStr=$verStr",
+        "/m",
         "/v:m"
     )
+    # The project asks for Visual Studio 2026 (v145). Visual Studio 2022's newest tools build it too.
+    if ("$env:VCToolsVersion" -like "14.4*") {
+        $msbArgs += @("/p:PlatformToolset=v143", "/p:LanguageStandard=stdcpplatest")
+    }
     if ($Fast) {
         $msbArgs += "/p:WholeProgramOptimization=false"
     }

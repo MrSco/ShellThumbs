@@ -43,9 +43,9 @@ class PlatformService {
     /// Imports settings from `ShellThumbs-settings.json` inside `backup_dir_u8`.
     static bool ImportBackupFromDir(const std::string& backup_dir_u8);
 
-    /// Reads `%LOCALAPPDATA%\ShellThumbs\diagnostics.log` and returns its contents.
+    /// Reads `LocalLow\ShellThumbs\diagnostics.log` and returns its contents.
     static DiagnosticsLogReadResult ReadDiagnosticsLog();
-    /// Deletes `%LOCALAPPDATA%\ShellThumbs\diagnostics.log` if it exists.
+    /// Deletes `LocalLow\ShellThumbs\diagnostics.log` if it exists.
     static void ClearDiagnosticsLog();
     /// Copies UTF-8 text to the Windows clipboard as `CF_UNICODETEXT`.
     static bool CopyTextToClipboard(HWND owner, const std::string& text_u8);

@@ -50,11 +50,12 @@ static bool ParseOpenTypeNames(const uint8_t* data, size_t size, FontInfo& info)
         }
     }
 
-    if (!nameTableOffset || nameTableOffset + nameTableLength > size) return false;
+    if (!nameTableOffset || nameTableLength < 6 || (uint64_t)nameTableOffset + nameTableLength > size) return false;
 
     const uint8_t* nt = data + nameTableOffset;
     uint16_t count = ReadBE16(nt + 2);
     uint16_t stringOffset = ReadBE16(nt + 4);
+    if (6 + (size_t)count * 12 > nameTableLength || stringOffset > nameTableLength) return false;
     const uint8_t* strStorage = nt + stringOffset;
 
     for (uint16_t i = 0; i < count; ++i) {
@@ -65,11 +66,11 @@ static bool ParseOpenTypeNames(const uint8_t* data, size_t size, FontInfo& info)
         uint16_t len = ReadBE16(nr + 8);
         uint16_t off = ReadBE16(nr + 10);
 
-        if (strStorage + off + len > nt + nameTableLength) continue;
+        if ((size_t)stringOffset + off + len > nameTableLength) continue;
 
         if ((platformId == 3 && (encodingId == 1 || encodingId == 10)) || platformId == 0) {
             std::wstring s;
-            for (uint16_t c = 0; c < len; c += 2) {
+            for (uint32_t c = 0; c + 1 < len; c += 2) {
                 s.push_back((wchar_t)ReadBE16(strStorage + off + c));
             }
             if (nameId == 1 && info.familyName.empty())

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// FormatRegistry.cpp: Central registry of 171 primary formats and CLSID/extension lookup dispatchers.
+// FormatRegistry.cpp: Central registry of 172 primary formats and CLSID/extension lookup dispatchers.
 #include "FormatRegistry.h"
 #include "Guids.h"
 #include "CodeExtensions.h"
@@ -11,6 +11,7 @@
 #include "../formats/sbsar/SbsarRender.h"
 #include "../formats/psd/PsdRender.h"
 #include "../formats/dxf/DxfRender.h"
+#include "../formats/model/ModelRender.h"
 #include "../formats/model3d/Model3DRender.h"
 #include "../formats/vector/VectorRender.h"
 #include "../formats/font/FontRender.h"
@@ -120,25 +121,6 @@ HRESULT SvgPrev(LPCWSTR path, IStream* stream, HWND hwnd) {
     return E_FAIL;
 }
 
-// GLTF (tries path, falls back to stream with stream rewind)
-HRESULT GltfThumb(LPCWSTR path, IStream* stream, UINT width, UINT height, HBITMAP* outBmp) {
-    if (path && *path) {
-        HRESULT hr = RenderGltfToBitmap(path, width, height, outBmp);
-        if (SUCCEEDED(hr) && *outBmp) return hr;
-    }
-    if (stream) {
-        LARGE_INTEGER zero{};
-        stream->Seek(zero, STREAM_SEEK_SET, nullptr);
-        return RenderGltfStreamToBitmap(stream, width, height, outBmp);
-    }
-    return E_FAIL;
-}
-HRESULT GltfPrev(LPCWSTR path, IStream* stream, HWND hwnd) {
-    if (path && *path) return RenderGltfToWindow(path, hwnd);
-    if (stream) return RenderGltfStreamToWindow(stream, hwnd);
-    return E_FAIL;
-}
-
 // PDF (unified signature)
 HRESULT PdfThumb(LPCWSTR path, IStream* stream, UINT width, UINT height, HBITMAP* outBmp) {
     return RenderPdfToBitmap(path, stream, width, height, outBmp);
@@ -195,19 +177,13 @@ HRESULT MarkdownPrev(LPCWSTR path, IStream* stream, HWND hwnd) {
 
 // Standard Dispatch Handlers: Path-First Formats
 DEFINE_FORMAT_HANDLERS_PATH_FIRST(Sbsar, Sbsar)
-DEFINE_FORMAT_HANDLERS_PATH_FIRST(Obj, Obj)
-DEFINE_FORMAT_HANDLERS_PATH_FIRST(Fbx, Fbx)
-DEFINE_FORMAT_HANDLERS_PATH_FIRST(Glb, Glb)
 DEFINE_FORMAT_HANDLERS_PATH_FIRST(Ttf, Ttf)
 DEFINE_FORMAT_HANDLERS_PATH_FIRST(Otf, Otf)
-DEFINE_FORMAT_HANDLERS_PATH_FIRST(Stl, Stl)
 DEFINE_FORMAT_HANDLERS_PATH_FIRST(Gcode, Gcode)
 DEFINE_FORMAT_HANDLERS_PATH_FIRST(Bgcode, Bgcode)
 DEFINE_FORMAT_HANDLERS_PATH_FIRST(Cdr, Cdr)
 DEFINE_FORMAT_HANDLERS_PATH_FIRST(Dwg, Dwg)
 DEFINE_FORMAT_HANDLERS_PATH_FIRST(Rhino3dm, 3dm)
-DEFINE_FORMAT_HANDLERS_PATH_FIRST(Step, Step)
-DEFINE_FORMAT_HANDLERS_PATH_FIRST(Ply, Ply)
 DEFINE_FORMAT_HANDLERS_PATH_FIRST(Dae, Dae)
 DEFINE_FORMAT_HANDLERS_PATH_FIRST(Usdz, Usdz)
 DEFINE_FORMAT_HANDLERS_PATH_FIRST(C4d, C4d)
@@ -280,11 +256,11 @@ const std::vector<FormatDescriptor>& FormatRegistry::GetAllFormats() {
         {L".dxf", L"AutoCAD Drawing", L".DXF", L"AutoCAD DXF Preview Handler", CLSID_DxfThumbnailProvider,
          CLSID_DxfPreviewHandler, ST_HANDLERS(DxfThumb, DxfPrev), false, FormatCategory::Cad},
         {L".obj", L"Wavefront 3D", L".OBJ", L"Wavefront OBJ 3D Preview Handler", CLSID_ObjThumbnailProvider,
-         CLSID_ObjPreviewHandler, ST_HANDLERS(ObjThumb, ObjPrev), false, FormatCategory::Mesh3D},
+         CLSID_ObjPreviewHandler, ST_HANDLERS(RenderModelThumbnail, RenderModelPreview), false, FormatCategory::Mesh3D},
         {L".fbx", L"Autodesk 3D", L".FBX", L"Autodesk FBX 3D Preview Handler", CLSID_FbxThumbnailProvider,
-         CLSID_FbxPreviewHandler, ST_HANDLERS(FbxThumb, FbxPrev), false, FormatCategory::Mesh3D},
+         CLSID_FbxPreviewHandler, ST_HANDLERS(RenderModelThumbnail, RenderModelPreview), false, FormatCategory::Mesh3D},
         {L".glb", L"glTF 2.0 Binary 3D", L".GLB", L"glTF Binary 3D Preview Handler", CLSID_GlbThumbnailProvider,
-         CLSID_GlbPreviewHandler, ST_HANDLERS(GlbThumb, GlbPrev), false, FormatCategory::Mesh3D},
+         CLSID_GlbPreviewHandler, ST_HANDLERS(RenderModelThumbnail, RenderModelPreview), false, FormatCategory::Mesh3D},
         {L".eps", L"Encapsulated PostScript", L".EPS", L"Encapsulated PostScript Preview Handler",
          CLSID_EpsThumbnailProvider, CLSID_EpsPreviewHandler, ST_HANDLERS(EpsThumb, EpsPrev), false,
          FormatCategory::Vector},
@@ -295,7 +271,10 @@ const std::vector<FormatDescriptor>& FormatRegistry::GetAllFormats() {
         {L".otf", L"OpenType Font", L".OTF", L"OpenType Font Preview Handler", CLSID_OtfThumbnailProvider,
          CLSID_OtfPreviewHandler, ST_HANDLERS(OtfThumb, OtfPrev), false, FormatCategory::Font},
         {L".stl", L"3D Stereolithography", L".STL", L"3D STL Preview Handler", CLSID_StlThumbnailProvider,
-         CLSID_StlPreviewHandler, ST_HANDLERS(StlThumb, StlPrev), false, FormatCategory::Mesh3D},
+         CLSID_StlPreviewHandler, ST_HANDLERS(RenderModelThumbnail, RenderModelPreview), false, FormatCategory::Mesh3D},
+        {L".3mf", L"3D Manufacturing Format", L".3MF", L"3MF Preview Handler", CLSID_ThreeMfThumbnailProvider,
+         CLSID_ThreeMfPreviewHandler, ST_HANDLERS(RenderModelThumbnail, RenderModelPreview), false,
+         FormatCategory::Mesh3D},
         {L".gcode", L"G-code Toolpath", L".GCODE", L"G-code Preview Handler", CLSID_GcodeThumbnailProvider,
          CLSID_GcodePreviewHandler, ST_HANDLERS(GcodeThumb, GcodePrev), false, FormatCategory::Cnc},
         {L".dwg", L"AutoCAD Drawing", L".DWG", L"AutoCAD DWG Preview Handler", CLSID_DwgThumbnailProvider,
@@ -303,17 +282,17 @@ const std::vector<FormatDescriptor>& FormatRegistry::GetAllFormats() {
         {L".3dm", L"Rhino 3D Model", L".3DM", L"Rhino 3DM Preview Handler", CLSID_3dmThumbnailProvider,
          CLSID_3dmPreviewHandler, ST_HANDLERS(Rhino3dmThumb, Rhino3dmPrev), false, FormatCategory::Mesh3D},
         {L".stp", L"STEP 3D CAD", L".STP", L"STEP 3D CAD Preview Handler", CLSID_StpThumbnailProvider,
-         CLSID_StpPreviewHandler, ST_HANDLERS(StepThumb, StepPrev), false, FormatCategory::Cad},
+         CLSID_StpPreviewHandler, ST_HANDLERS(RenderModelThumbnail, RenderModelPreview), false, FormatCategory::Cad},
         {L".step", L"STEP 3D CAD", L".STEP", L"STEP 3D CAD Preview Handler", CLSID_StpThumbnailProvider,
-         CLSID_StpPreviewHandler, ST_HANDLERS(StepThumb, StepPrev), false, FormatCategory::Cad},
+         CLSID_StpPreviewHandler, ST_HANDLERS(RenderModelThumbnail, RenderModelPreview), false, FormatCategory::Cad},
         {L".ply", L"Stanford Triangle 3D", L".PLY", L"Stanford PLY 3D Preview Handler", CLSID_PlyThumbnailProvider,
-         CLSID_PlyPreviewHandler, ST_HANDLERS(PlyThumb, PlyPrev), false, FormatCategory::Mesh3D},
+         CLSID_PlyPreviewHandler, ST_HANDLERS(RenderModelThumbnail, RenderModelPreview), false, FormatCategory::Mesh3D},
         {L".dae", L"COLLADA 3D Asset", L".DAE", L"COLLADA 3D Preview Handler", CLSID_DaeThumbnailProvider,
          CLSID_DaePreviewHandler, ST_HANDLERS(DaeThumb, DaePrev), false, FormatCategory::Mesh3D},
         {L".usdz", L"Universal Scene Description", L".USDZ", L"USDZ 3D Preview Handler", CLSID_UsdzThumbnailProvider,
          CLSID_UsdzPreviewHandler, ST_HANDLERS(UsdzThumb, UsdzPrev), false, FormatCategory::Mesh3D},
         {L".gltf", L"glTF 2.0 3D Model", L".GLTF", L"glTF 3D Preview Handler", CLSID_GltfThumbnailProvider,
-         CLSID_GltfPreviewHandler, ST_HANDLERS(GltfThumb, GltfPrev), true /* preferFilePath for companion bin */,
+         CLSID_GltfPreviewHandler, ST_HANDLERS(RenderModelThumbnail, RenderModelPreview), true /* preferFilePath for companion bin */,
          FormatCategory::Mesh3D},
         {L".c4d", L"Cinema 4D Project", L".C4D", L"Cinema 4D Preview Handler", CLSID_C4dThumbnailProvider,
          CLSID_C4dPreviewHandler, ST_HANDLERS(C4dThumb, C4dPrev), false, FormatCategory::Mesh3D},
@@ -530,7 +509,7 @@ const std::vector<FormatDescriptor>& FormatRegistry::GetAllFormats() {
         {L".tilt", L"Tilt Brush Artwork", L".TILT", L"Tilt Brush Preview Handler", CLSID_ZipDocThumbnailProvider,
          CLSID_ZipDocPreviewHandler, ST_HANDLERS(ZipDocThumb, ZipDocPrev), false, FormatCategory::Mesh3D},
         {L".sbsar", L"Substance Archive", L".SBSAR", L"Substance Material Preview Handler",
-         CLSID_SbsarThumbnailProvider, CLSID_SbsarPreviewHandler, ST_HANDLERS(SbsarThumb, SbsarPrev), true,
+         CLSID_SbsarThumbnailProvider, CLSID_SbsarPreviewHandler, ST_HANDLERS(SbsarThumb, SbsarPrev), false,
          FormatCategory::Mesh3D},
         {L".ufp", L"Ultimaker Format Package", L".UFP", L"Ultimaker Package Preview Handler",
          CLSID_ZipDocThumbnailProvider, CLSID_ZipDocPreviewHandler, ST_HANDLERS(ZipDocThumb, ZipDocPrev), false,

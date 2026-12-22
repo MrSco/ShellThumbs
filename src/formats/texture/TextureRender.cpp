@@ -184,6 +184,8 @@ bool DecodeTga(const uint8_t* data, size_t size, std::vector<uint32_t>& outBgra,
     outW = hdr->width;
     outH = hdr->height;
     if (outW == 0 || outH == 0 || outW > 16384 || outH > 16384) return false;
+    // Two bytes are at most 128 pixels: a small file can't hold a big picture, whatever it says.
+    if ((size_t)outW * outH / 128 > size) return false;
 
     size_t offset = sizeof(TgaHeader) + hdr->idLength;
     if (hdr->colorMapType != 0) {
@@ -366,6 +368,7 @@ bool DecodeDds(const uint8_t* data, size_t size, std::vector<uint32_t>& outBgra,
     outW = hdr->dwWidth;
     outH = hdr->dwHeight;
     if (outW == 0 || outH == 0 || outW > 16384 || outH > 16384) return false;
+    if ((size_t)outW * outH / 2 > size) return false; // the tightest format has two pixels in a byte
 
     const uint8_t* src = data + sizeof(DdsHeader);
     size_t srcRemaining = size - sizeof(DdsHeader);

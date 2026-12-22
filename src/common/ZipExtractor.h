@@ -191,7 +191,7 @@ inline bool ReadZipCentralDirectory(const uint8_t* p, size_t size, std::vector<Z
 /// Decompresses a single `ZipEntry` (Stored=0, Deflate=8 via puff, Zstd=93) into `out`.
 /// Returns false on bounds/header mismatch or decompression failure.
 inline bool ExtractZipFileData(const uint8_t* p, size_t size, const ZipEntry& entry, std::vector<uint8_t>& out) {
-    if (entry.localOffset + 30 > size) return false;
+    if (size < 30 || entry.localOffset > size - 30) return false;
     const uint8_t* loc = &p[entry.localOffset];
     if (loc[0] != 'P' || loc[1] != 'K' || loc[2] != 0x03 || loc[3] != 0x04) return false;
 

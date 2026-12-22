@@ -3,6 +3,7 @@
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.System.h>
 #pragma comment(lib, "windowsapp.lib")
+#include "layout/LocalImagePath.hpp" // first: MarkdownLayout.hpp leaves a namespace open
 #include "MarkdownLayout.hpp"
 #include <commctrl.h>
 #pragma comment(lib, "comctl32.lib")
@@ -88,108 +89,25 @@ static void RenderDocumentViewport(MarkdownPreviewData* data, int viewTop, int v
 // Window Procedure & Interaction Handling
 // ─────────────────────────────────────────────────────────────────────────────
 
-static void OpenUrlExternal(HWND hwnd, const std::wstring& url) {
-    if (url.empty()) return;
-
-    auto* data = reinterpret_cast<MarkdownPreviewData*>(GetWindowLongPtrW(hwnd, GWLP_USERDATA));
-    std::wstring target = url;
-    bool isWeb = (_wcsnicmp(target.c_str(), L"http://", 7) == 0 || _wcsnicmp(target.c_str(), L"https://", 8) == 0 ||
-                  _wcsnicmp(target.c_str(), L"mailto:", 7) == 0);
-    if (!isWeb && data && !data->baseDir.empty()) {
-        target = ResolveLocalImagePath(data->baseDir, target);
+// Opens web and mail links in the user's browser. Links to files are not followed: a document could point one at
+// a program, or at a server that asks for the user's Windows sign-in.
+static void OpenUrlExternal(HWND, const std::wstring& url) {
+    if (_wcsnicmp(url.c_str(), L"http://", 7) != 0 && _wcsnicmp(url.c_str(), L"https://", 8) != 0 &&
+        _wcsnicmp(url.c_str(), L"mailto:", 7) != 0) {
+        return;
     }
-
-    // Inside prevhost.exe (Low-IL surrogate), ShellExecuteExW / CreateProcessW runs restricted.
-    // For web/mailto URIs, use WinRT Launcher::LaunchUriAsync which routes through the Windows
-    // Shell broker (RuntimeBroker) and works reliably from Low-IL prevhost.exe.
+    // LaunchUriAsync goes through the Windows shell broker, which works from the low-integrity preview host.
     const HRESULT hrCo = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     bool launched = false;
-    if (isWeb) {
-        try {
-            winrt::Windows::Foundation::Uri uri(target);
-            auto op = winrt::Windows::System::Launcher::LaunchUriAsync(uri);
-            op.Completed([](auto const&, winrt::Windows::Foundation::AsyncStatus) {});
-            launched = true;
-        } catch (...) {
-            launched = false;
-        }
+    try {
+        winrt::Windows::Foundation::Uri uri(url);
+        auto op = winrt::Windows::System::Launcher::LaunchUriAsync(uri);
+        op.Completed([](auto const&, winrt::Windows::Foundation::AsyncStatus) {});
+        launched = true;
+    } catch (...) {
     }
-
-    // Fallback for local files or if WinRT Launcher fails: delegate to the running desktop
-    // Explorer shell via IShellWindows -> IShellDispatch2::ShellExecute.
-    ComPtr<IShellWindows> shellWindows;
-    if (!launched &&
-        SUCCEEDED(CoCreateInstance(CLSID_ShellWindows, nullptr, CLSCTX_ALL, IID_PPV_ARGS(&shellWindows))) &&
-        shellWindows) {
-        VARIANT vtLoc{};
-        vtLoc.vt = VT_I4;
-        vtLoc.lVal = 0;
-        VARIANT vtEmpty{};
-        vtEmpty.vt = VT_EMPTY;
-        long lhwnd = 0;
-        ComPtr<IDispatch> disp;
-        if (SUCCEEDED(shellWindows->FindWindowSW(&vtLoc, &vtEmpty, SWC_DESKTOP, &lhwnd, SWFO_NEEDDISPATCH, &disp)) &&
-            disp) {
-            ComPtr<IShellBrowser> sb;
-            if (SUCCEEDED(IUnknown_QueryService(disp.Get(), SID_STopLevelBrowser, IID_PPV_ARGS(&sb))) && sb) {
-                ComPtr<IShellView> sv;
-                if (SUCCEEDED(sb->QueryActiveShellView(&sv)) && sv) {
-                    ComPtr<IDispatch> bgDisp;
-                    if (SUCCEEDED(sv->GetItemObject(SVGIO_BACKGROUND, IID_PPV_ARGS(&bgDisp))) && bgDisp) {
-                        ComPtr<IShellFolderViewDual> sfv;
-                        if (SUCCEEDED(bgDisp.As(&sfv)) && sfv) {
-                            ComPtr<IDispatch> appDisp;
-                            if (SUCCEEDED(sfv->get_Application(&appDisp)) && appDisp) {
-                                ComPtr<IShellDispatch2> sd;
-                                if (SUCCEEDED(appDisp.As(&sd)) && sd) {
-                                    BSTR bFile = SysAllocString(target.c_str());
-                                    VARIANT vArgs{};
-                                    vArgs.vt = VT_EMPTY;
-                                    VARIANT vDir{};
-                                    vDir.vt = VT_EMPTY;
-                                    VARIANT vOp{};
-                                    vOp.vt = VT_BSTR;
-                                    vOp.bstrVal = SysAllocString(L"open");
-                                    VARIANT vShow{};
-                                    vShow.vt = VT_I4;
-                                    vShow.lVal = SW_SHOWNORMAL;
-                                    if (SUCCEEDED(sd->ShellExecute(bFile, vArgs, vDir, vOp, vShow))) {
-                                        launched = true;
-                                    }
-                                    SysFreeString(bFile);
-                                    SysFreeString(vOp.bstrVal);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
     if (SUCCEEDED(hrCo)) CoUninitialize();
-
-    if (!launched) {
-        if (reinterpret_cast<INT_PTR>(
-                ShellExecuteW(nullptr, L"open", target.c_str(), nullptr, nullptr, SW_SHOWNORMAL)) <= 32) {
-            SHELLEXECUTEINFOW sei{sizeof(sei)};
-            sei.fMask = SEE_MASK_NOZONECHECKS | SEE_MASK_NOASYNC;
-            sei.hwnd = hwnd;
-            sei.lpVerb = L"open";
-            sei.lpFile = target.c_str();
-            sei.nShow = SW_SHOWNORMAL;
-            if (!ShellExecuteExW(&sei)) {
-                // Low-IL prevhost.exe fallback: launch via explorer.exe which delegates to the default browser.
-                std::wstring cmd = L"explorer.exe \"" + target + L"\"";
-                STARTUPINFOW si{sizeof(si)};
-                PROCESS_INFORMATION pi{};
-                if (CreateProcessW(nullptr, cmd.data(), nullptr, nullptr, FALSE, 0, nullptr, nullptr, &si, &pi)) {
-                    CloseHandle(pi.hThread);
-                    CloseHandle(pi.hProcess);
-                }
-            }
-        }
-    }
+    if (!launched) ShellExecuteW(nullptr, L"open", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 }
 
 static LRESULT CALLBACK MarkdownPreviewWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {

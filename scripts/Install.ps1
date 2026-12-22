@@ -36,7 +36,11 @@ try {
 
 $ITHUMB = "{E357FCCD-A995-4576-B01F-234630154E96}"
 $IPREV  = "{8895B1C6-B41F-4C1C-A562-0D564250836F}"
-$APPID  = "{6d2b5079-2f0b-48dd-ab7f-97cec514d30b}"
+$APPID  = "{7e3405d6-e76f-4876-a92f-fc40111e9e3c}"
+# Our own preview host: see UseOwnPreviewHost in NativeRegistryService.cpp.
+$appKey = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey("Software\Classes\AppID\$APPID")
+$appKey.SetValue("DllSurrogate", "$env:SystemRoot\System32\prevhost.exe")
+$appKey.Close()
 
 $cu = [Microsoft.Win32.Registry]::CurrentUser
 $phKey = $cu.CreateSubKey("Software\Microsoft\Windows\CurrentVersion\PreviewHandlers")
@@ -137,8 +141,6 @@ foreach ($f in $formats) {
         $cKey.SetValue("", $prevTitle)
         $cKey.SetValue("DisplayName", $prevTitle)
         $cKey.SetValue("AppID", $APPID)
-        $cKey.SetValue("DisableLowILProcessIsolation", 1, [Microsoft.Win32.RegistryValueKind]::DWord)
-        $cKey.SetValue("AutomaticallyPreviewUntrustedFiles", 1, [Microsoft.Win32.RegistryValueKind]::DWord)
 
         $inproc = $cKey.CreateSubKey("InprocServer32")
         $inproc.SetValue("", $DllPath)
@@ -170,8 +172,6 @@ $codeKey = $cu.CreateSubKey("Software\Classes\CLSID\$codeClsid")
 $codeKey.SetValue("", $codePrevTitle)
 $codeKey.SetValue("DisplayName", $codePrevTitle)
 $codeKey.SetValue("AppID", $APPID)
-$codeKey.SetValue("DisableLowILProcessIsolation", 1, [Microsoft.Win32.RegistryValueKind]::DWord)
-$codeKey.SetValue("AutomaticallyPreviewUntrustedFiles", 1, [Microsoft.Win32.RegistryValueKind]::DWord)
 
 $inproc = $codeKey.CreateSubKey("InprocServer32")
 $inproc.SetValue("", $DllPath)

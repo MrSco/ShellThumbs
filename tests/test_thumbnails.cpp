@@ -69,6 +69,26 @@ static std::wstring FindSampleFile(const std::wstring& ext) {
 
 enum class ThumbTestResult { Pass, Fail, Skip };
 
+// tests\samples\assembly.step uses one part twice, in inches inside an assembly in millimetres: blue with one orange
+// face. The second one stands to the right, on its side, with its orange face turned away.
+static bool CheckStepAssembly(const std::wstring& png) {
+    Bitmap b(png.c_str());
+    const int w = static_cast<int>(b.GetWidth()), h = static_cast<int>(b.GetHeight());
+    int blue[2]{}, orange[2]{};
+    for (int y = 0; y < h; ++y)
+        for (int x = 0; x < w; ++x) {
+            Color c;
+            b.GetPixel(x, y, &c);
+            if (c.GetA() < 200) continue;
+            if (c.GetB() > c.GetR() + 60) ++blue[x >= w / 2];
+            if (c.GetR() > c.GetB() + 100) ++orange[x >= w / 2];
+        }
+    const bool ok = w > 0 && blue[0] > w * h / 40 && blue[1] > w * h / 40 && orange[0] > w * h / 100 && !orange[1];
+    std::wcout << (ok ? L"  [PASS]" : L"  [FAIL]") << L" STEP assembly: blue " << blue[0] << L" + " << blue[1]
+               << L", orange " << orange[0] << L" + " << orange[1] << std::endl;
+    return ok;
+}
+
 static bool IsCiEnvironment() {
     return GetEnvironmentVariableW(L"GITHUB_ACTIONS", nullptr, 0) > 0 || GetEnvironmentVariableW(L"CI", nullptr, 0) > 0;
 }
@@ -256,6 +276,16 @@ int main(int argc, char** argv) {
         } else {
             failed++;
         }
+    }
+
+    if (filterExts.empty()) {
+        const auto* step = ShellThumbs::FormatRegistry::FindByExtension(L".step");
+        const std::wstring png = L"tests/output/thumbnails/step_assembly.png";
+        const bool ok = step &&
+                        TestThumbnail(step->clsidThumbnail, L"tests\\samples\\assembly.step", png, false) ==
+                            ThumbTestResult::Pass &&
+                        CheckStepAssembly(png);
+        ok ? passed++ : failed++;
     }
 
     std::wcout << L"------------------------------------------" << std::endl;

@@ -1,0 +1,2 @@
+#usda 1.0
+upAxis = "Y" points = [(0,0,0),(1,0,0),(0,1,0)] faceVertexCounts = [3] faceVertexIndices = [0,1,2

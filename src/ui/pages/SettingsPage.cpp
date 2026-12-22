@@ -548,7 +548,7 @@ Spec BuildSettingsPage(AppState& state) {
                 .size = 14.0f,
                 .foreground = [](const Theme& t) { return t.colors().text_secondary; },
             },
-        .on_click = [] { PlatformService::OpenExternalUrl(L"https://github.com/jishnu-kv/ShellThumbs"); },
+        .on_click = [] { PlatformService::OpenExternalUrl(L"https://github.com/MrSco/ShellThumbs"); },
     });
     about_items.push_back(SettingsExpanderItem{
         .header = Loc::Tr("settings.about.bug", "File a bug or report an issue"),
@@ -558,7 +558,7 @@ Spec BuildSettingsPage(AppState& state) {
                 .size = 14.0f,
                 .foreground = [](const Theme& t) { return t.colors().text_secondary; },
             },
-        .on_click = [] { PlatformService::OpenExternalUrl(L"https://github.com/jishnu-kv/ShellThumbs/issues"); },
+        .on_click = [] { PlatformService::OpenExternalUrl(L"https://github.com/MrSco/ShellThumbs/issues"); },
     });
     about_items.push_back(SettingsExpanderItem{
         .header = "",
@@ -858,7 +858,7 @@ Spec BuildSettingsPage(AppState& state) {
                                     [](DialogResult r) {
                                         if (r == DialogResult::Primary) {
                                             PlatformService::OpenExternalUrl(
-                                                L"https://github.com/jishnu-kv/ShellThumbs/releases");
+                                                L"https://github.com/MrSco/ShellThumbs/releases");
                                         }
                                     },
                                 .content =

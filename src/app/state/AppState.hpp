@@ -64,8 +64,8 @@ struct AppState {
     ui::Property<int> raw_max_size{3};
     ui::Property<int> markdown_theme{0};
     ui::Property<int> markdown_font_size{1};
-    ui::Property<bool> markdown_load_github_assets{true};
-    ui::Property<bool> markdown_video_player{true};
+    ui::Property<bool> markdown_load_web_images{false};
+    ui::Property<bool> markdown_video_player{false};
     ui::Property<int> doc_max_size{3};
     ui::Property<int> table_theme{0};
     ui::Property<int> table_max_rows{1};

@@ -166,21 +166,22 @@ bool ReadZipCentralDirectory(const uint8_t* p, size_t size, std::vector<ZipEntry
 }
 
 bool ExtractZipEntry(const uint8_t* p, size_t size, const ZipEntry& entry, std::vector<uint8_t>& out) {
-    if (entry.localOffset + 30 > size) return false;
+    if (size < 30 || entry.localOffset > size - 30) return false;
     const uint8_t* loc = p + entry.localOffset;
     if (loc[0] != 'P' || loc[1] != 'K' || loc[2] != 0x03 || loc[3] != 0x04) return false;
 
     uint16_t nLen = *(const uint16_t*)(loc + 26);
     uint16_t eLen = *(const uint16_t*)(loc + 28);
-    size_t dataOffset = entry.localOffset + 30 + nLen + eLen;
+    size_t dataOffset = (size_t)entry.localOffset + 30 + nLen + eLen;
     if (dataOffset + entry.compSize > size) return false;
 
     const uint8_t* compData = p + dataOffset;
 
     if (entry.method == 0) { // Stored
-        out.assign(compData, compData + entry.uncompSize);
+        out.assign(compData, compData + entry.compSize);
         return true;
     } else if (entry.method == 8) { // Deflate
+        if (entry.uncompSize > 128 * 1024 * 1024) return false;
         out.resize(entry.uncompSize);
         unsigned long destLen = entry.uncompSize;
         unsigned long srcLen = entry.compSize;

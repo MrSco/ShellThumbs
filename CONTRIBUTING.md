@@ -18,7 +18,7 @@ This guide documents the repository structure, build process, and test workflow.
 The libwinui dependency is a Git submodule. Clone the repository recursively to initialize it:
 
 ```powershell
-git clone --recurse-submodules https://github.com/jishnu-kv/ShellThumbs.git
+git clone --recurse-submodules https://github.com/MrSco/ShellThumbs.git
 Set-Location ShellThumbs
 ```
 

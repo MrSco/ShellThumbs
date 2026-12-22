@@ -3,6 +3,9 @@
 ShellThumbs incorporates or tests against the following third-party open-source components and sample assets:
 
 ## Libraries & Decoders
+- **Model Preview** (parts of `src/formats/model`): MIT, Copyright (c) 2026 Chainreactor. https://github.com/LuckyBelly/model-preview
+- **cgltf** (`third_party/cgltf`): MIT, Copyright (c) 2018-2021 Johannes Kuhlmann.
+- **ufbx** (`third_party/ufbx`): MIT, Copyright (c) 2020 Samuli Raivio.
 - **libwinui** (`third_party/libwinui`): Fluent UI Win32 library.
 - **Zstandard (`zstddeclib.c`)** (`src/formats/blend/zstddeclib.c`): BSD-3-Clause / GPL-2.0 dual-licensed (used under BSD-3-Clause).
 - **tinyexr** (`src/formats/hdr/tinyexr.h`): BSD-3-Clause.

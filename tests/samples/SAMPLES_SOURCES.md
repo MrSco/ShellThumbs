@@ -89,3 +89,7 @@ pending in `format.md`:
 - `.psm` (Solid Edge sheet metal) — proprietary, only produced by Solid Edge.
 - `.crv3d` (Vectric Aspire) — proprietary, only produced by Vectric Aspire.
 - `.makerbot` (MakerBot Print) — not published in any public repository found.
+
+## Made for this repository
+
+- `assembly.step`: written by hand for the STEP assembly test (MIT)

@@ -294,14 +294,14 @@ bool ExtractDwgPreview(const uint8_t* p, size_t size, UINT reqW, UINT reqH, HBIT
 
     // Method 1: Check header pointer at offset 0x0D
     uint32_t previewOffset = *(uint32_t*)&p[0x0D];
-    if (previewOffset > 0 && previewOffset + 24 <= size) {
+    if (previewOffset > 0 && (uint64_t)previewOffset + 24 <= size) {
         const uint8_t* rec = &p[previewOffset];
         // Check 16-byte ODA sentinel: 1F 25 6D 07 D4 36 28 28 9D 57 CA 3F 9D 44 10 2B
         static const uint8_t sentinel[16] = {0x1F, 0x25, 0x6D, 0x07, 0xD4, 0x36, 0x28, 0x28,
                                              0x9D, 0x57, 0xCA, 0x3F, 0x9D, 0x44, 0x10, 0x2B};
         if (memcmp(rec, sentinel, 16) == 0) {
             uint8_t imgCount = rec[20];
-            size_t entryPos = previewOffset + 21;
+            size_t entryPos = (size_t)previewOffset + 21;
             for (uint8_t idx = 0; idx < imgCount && entryPos + 9 <= size; ++idx) {
                 uint8_t typeCode = p[entryPos];
                 (void)typeCode;
@@ -309,7 +309,7 @@ bool ExtractDwgPreview(const uint8_t* p, size_t size, UINT reqW, UINT reqH, HBIT
                 uint32_t imgLength = *(uint32_t*)&p[entryPos + 5];
                 entryPos += 9;
 
-                if (imgOffset + imgLength <= size && imgLength > 16) {
+                if ((uint64_t)imgOffset + imgLength <= size && imgLength > 16) {
                     // Try decoding the image (PNG or BMP)
                     if (SUCCEEDED(DecodeWicImage(&p[imgOffset], imgLength, reqW, reqH, outBitmap))) {
                         return true;

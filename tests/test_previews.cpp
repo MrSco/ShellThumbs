@@ -281,6 +281,24 @@ int main(int argc, char** argv) {
             Sleep(5);
         }
 
+        // 3D panes read the model in the background and say so with a window property.
+        auto loading = [&] {
+            bool busy = false;
+            EnumChildWindows(
+                parent,
+                [](HWND h, LPARAM p) -> BOOL {
+                    if (GetPropW(h, L"ShellThumbs.Loading")) *reinterpret_cast<bool*>(p) = true;
+                    return TRUE;
+                },
+                reinterpret_cast<LPARAM>(&busy));
+            return busy;
+        };
+        while (loading() && GetTickCount() - t0 < 30000) {
+            while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
+                DispatchMessageW(&msg);
+            Sleep(5);
+        }
+
         std::wstring outPng = L"tests/output/previews/";
         outPng += (ext.c_str() + 1);
         outPng += L"_preview.png";

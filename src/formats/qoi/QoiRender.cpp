@@ -20,6 +20,8 @@ static bool DecodeQoiBuffer(const uint8_t* bytes, size_t size, UINT& outW, UINT&
     if (outW == 0 || outH == 0 || (channels != 3 && channels != 4)) return false;
 
     size_t totalPixels = (size_t)outW * outH;
+    // One byte is at most a run of 62 pixels, so a small file can't hold a big picture whatever it says.
+    if (outW > 65535 || outH > 65535 || totalPixels > 200'000'000 || totalPixels / 62 > size) return false;
     outPixels.resize(totalPixels);
 
     uint32_t index[64] = {0};

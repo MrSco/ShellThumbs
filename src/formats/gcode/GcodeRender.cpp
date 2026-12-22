@@ -64,6 +64,7 @@ bool DecodeQoi(const uint8_t* bytes, size_t size, UINT& outW, UINT& outH, std::v
     if (outW == 0 || outH == 0 || (channels != 3 && channels != 4)) return false;
 
     size_t totalPixels = (size_t)outW * outH;
+    if (outW > 65535 || outH > 65535 || totalPixels > 200'000'000 || totalPixels / 62 > size) return false;
     outPixels.resize(totalPixels);
 
     uint32_t index[64] = {0};
@@ -737,6 +738,8 @@ bool ReadGcodeSource(LPCWSTR filePath, IStream* stream, std::vector<char>& outBu
             ULONG bytesRead = 0;
             if (SUCCEEDED(stream->Read(outBuf.data(), (ULONG)readLen, &bytesRead)) && bytesRead > 0) {
                 outBuf.resize(bytesRead);
+                outBuf.push_back(0); // strtof must find an end
+                outBuf.pop_back();
                 return true;
             }
         }
@@ -755,6 +758,8 @@ bool ReadGcodeSource(LPCWSTR filePath, IStream* stream, std::vector<char>& outBu
                 CloseHandle(hFile);
                 if (bytesRead > 0) {
                     outBuf.resize(bytesRead);
+                    outBuf.push_back(0);
+                    outBuf.pop_back();
                     return true;
                 }
             } else {
@@ -928,7 +933,7 @@ static bool ExtractBgcodeThumbnail(const uint8_t* bytes, size_t size, UINT reqW,
     size_t rawLen = best.dataSize;
 
     std::vector<uint8_t> decompressed;
-    if (best.compType == 1 && best.uncompSize > 0) { // Deflate
+    if (best.compType == 1 && best.uncompSize > 0 && best.uncompSize <= 128 * 1024 * 1024) { // Deflate
         decompressed.resize(best.uncompSize);
         unsigned long destLen = best.uncompSize;
         unsigned long srcLen = (unsigned long)rawLen;

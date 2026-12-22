@@ -93,20 +93,3 @@ jobs:
             release\ShellThumbsSetup.exe
             release\ShellThumbs.exe
             release\SHA256SUMS.txt
-
-  winget:
-    needs: release
-    if: ${{ needs.release.outputs.is_prerelease != 'true' }}
-    runs-on: windows-latest
-    env:
-      WINGET_CI_TOKEN: ${{ secrets.WINGET_CI_TOKEN }}
-    steps:
-      - name: Submit WinGet Manifest Update
-        if: ${{ env.WINGET_CI_TOKEN != '' }}
-        shell: pwsh
-        run: |
-          $tag = "${{ needs.release.outputs.tag }}"
-          $ver = $tag.TrimStart('v', 'V')
-          $url = "https://github.com/${{ github.repository }}/releases/download/$tag/ShellThumbsSetup.exe"
-          Invoke-WebRequest -Uri "https://aka.ms/wingetcreate/latest" -OutFile "$env:TEMP\wingetcreate.exe"
-          & "$env:TEMP\wingetcreate.exe" update JishnuJithu.ShellThumbs -v $ver -u $url --token "${{ secrets.WINGET_CI_TOKEN }}" --submit

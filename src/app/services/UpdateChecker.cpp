@@ -191,11 +191,11 @@ std::string ParseSha256SumsForFile(const std::string& sumsText, std::string_view
 } // namespace
 
 bool IsSafeGitHubReleaseUrl(std::string_view url) {
-    return url.rfind("https://github.com/jishnu-kv/ShellThumbs/", 0) == 0;
+    return url.rfind("https://github.com/MrSco/ShellThumbs/", 0) == 0;
 }
 
 bool IsSafeGitHubDownloadUrl(std::string_view url) {
-    return url.rfind("https://github.com/jishnu-kv/ShellThumbs/releases/download/", 0) == 0 ||
+    return url.rfind("https://github.com/MrSco/ShellThumbs/releases/download/", 0) == 0 ||
            url.rfind("https://objects.githubusercontent.com/", 0) == 0 ||
            url.rfind("https://release-assets.githubusercontent.com/", 0) == 0;
 }
@@ -297,11 +297,11 @@ void CheckGitHubUpdateDetailedAsync(std::function<void(GitHubUpdateInfo)> callba
         } reset{s_inFlight};
 
         GitHubUpdateInfo info{};
-        info.releaseUrl = "https://github.com/jishnu-kv/ShellThumbs/releases/latest";
+        info.releaseUrl = "https://github.com/MrSco/ShellThumbs/releases/latest";
 
         try {
             std::string body;
-            if (HttpGetSmallText(L"https://api.github.com/repos/jishnu-kv/ShellThumbs/releases/latest",
+            if (HttpGetSmallText(L"https://api.github.com/repos/MrSco/ShellThumbs/releases/latest",
                                  L"Accept: application/vnd.github+json\r\n", 512 * 1024, info.httpStatus, body)) {
                 winrt::Windows::Data::Json::JsonObject jsonObj;
                 if (winrt::Windows::Data::Json::JsonObject::TryParse(winrt::to_hstring(body), jsonObj)) {
@@ -397,7 +397,7 @@ void FetchGitHubReleaseNotesAsync(
 
         try {
             const std::wstring url =
-                std::format(L"https://api.github.com/repos/jishnu-kv/ShellThumbs/releases?per_page={}", clampedCount);
+                std::format(L"https://api.github.com/repos/MrSco/ShellThumbs/releases?per_page={}", clampedCount);
             std::string body;
             if (HttpGetSmallText(url, L"Accept: application/vnd.github+json\r\n", 1024 * 1024, statusCode, body)) {
                 winrt::Windows::Data::Json::JsonArray arr;

@@ -2,7 +2,7 @@
 
 This document provides a comprehensive reference of all file formats supported by **ShellThumbs**, including Shell Thumbnail Provider (`IThumbnailProvider`), Shell Preview Handler (`IPreviewHandler`), and engine capabilities.
 
-> **Format Statistics**: **171** primary formats | **636** developer code & script extensions.
+> **Format Statistics**: **172** primary formats | **636** developer code & script extensions.
 
 ## 3D Models & Mesh Formats
 
@@ -15,6 +15,7 @@ Hardware-accelerated Direct3D 11 viewport, real-time lighting, bounding-box cent
 | **`.gltf`** | glTF 2.0 3D Model | ✅ Yes | Interactive 3D |
 | **`.fbx`** | Autodesk 3D | ✅ Yes | Interactive 3D |
 | **`.stl`** | 3D Stereolithography | ✅ Yes | Interactive 3D |
+| **`.3mf`** | 3D Manufacturing Format | ✅ Yes | Interactive 3D |
 | **`.ply`** | Stanford Triangle 3D | ✅ Yes | Interactive 3D |
 | **`.dae`** | COLLADA 3D Asset | ✅ Yes | Interactive 3D |
 | **`.3ds`** | Autodesk 3D Studio | ✅ Yes | Interactive 3D |
@@ -36,8 +37,8 @@ Boundary representation, parametric entity wireframes, drawing previews, and com
 
 | Extension | Format Display Name | Thumbnail | Preview Mode |
 | :--- | :--- | :---: | :--- |
-| **`.step`** | STEP 3D CAD | ✅ Yes | 3D Wireframe |
-| **`.stp`** | STEP 3D CAD | ✅ Yes | 3D Wireframe |
+| **`.step`** | STEP 3D CAD | ✅ Yes | Interactive 3D |
+| **`.stp`** | STEP 3D CAD | ✅ Yes | Interactive 3D |
 | **`.igs`** | Initial Graphics Exchange (IGES) | ✅ Yes | 3D Wireframe |
 | **`.iges`** | Initial Graphics Exchange (IGES) | ✅ Yes | 3D Wireframe |
 | **`.dwg`** | AutoCAD Drawing | ✅ Yes | Static Preview |

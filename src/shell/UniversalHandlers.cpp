@@ -249,9 +249,13 @@ static void LogDiagnosticEvent(const wchar_t* kind, const wchar_t* ext, const wc
     static std::mutex s_logMtx;
     std::lock_guard<std::mutex> lock(s_logMtx);
 
-    wchar_t localApp[MAX_PATH]{};
-    if (FAILED(SHGetFolderPathW(nullptr, CSIDL_LOCAL_APPDATA, nullptr, 0, localApp))) return;
-    std::wstring dir = std::wstring(localApp) + L"\\ShellThumbs";
+    // LocalLow, because the preview host can't write anywhere else.
+    PWSTR base = nullptr;
+    std::wstring dir;
+    if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_LocalAppDataLow, 0, nullptr, &base))) dir = base;
+    CoTaskMemFree(base);
+    if (dir.empty()) return;
+    dir += L"\\ShellThumbs";
     CreateDirectoryW(dir.c_str(), nullptr);
     std::wstring logPath = dir + L"\\diagnostics.log";
 
@@ -529,6 +533,40 @@ static HRESULT SafeInvokePreviewRenderer(HRESULT (*pfn)(LPCWSTR, IStream*, HWND)
     }
 }
 
+// Explorer starts prevhost.exe with low integrity, but other file managers (RustyFiles, for one) start it with a plain
+// CoCreateInstance, which gives it all of the user's rights. So take those away ourselves before looking at a file: a
+// low-integrity process can't write to the user's files or settings. It can't be undone, and only applies to the preview
+// host, never to a program that loaded us into itself. False = we are in the host and couldn't.
+static bool EnterSandbox() {
+    wchar_t exe[MAX_PATH];
+    const DWORD len = GetModuleFileNameW(nullptr, exe, ARRAYSIZE(exe));
+    const wchar_t* name = wcsrchr(exe, L'\\');
+    if (!len || len >= ARRAYSIZE(exe) || !name || _wcsicmp(name + 1, L"prevhost.exe") != 0) return true;
+
+    HANDLE token = nullptr;
+    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &token)) return false;
+    alignas(TOKEN_MANDATORY_LABEL) BYTE buf[sizeof(TOKEN_MANDATORY_LABEL) + SECURITY_MAX_SID_SIZE];
+    DWORD n = 0;
+    bool ok = false;
+    if (GetTokenInformation(token, TokenIntegrityLevel, buf, sizeof(buf), &n)) {
+        PSID have = reinterpret_cast<TOKEN_MANDATORY_LABEL*>(buf)->Label.Sid;
+        ok = *GetSidSubAuthority(have, *GetSidSubAuthorityCount(have) - 1u) <= SECURITY_MANDATORY_LOW_RID;
+    }
+    CloseHandle(token);
+    // Only ask to change it when it needs changing: once it is low, Windows refuses even the asking
+    if (!ok && OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY | TOKEN_ADJUST_DEFAULT, &token)) {
+        BYTE sid[SECURITY_MAX_SID_SIZE];
+        DWORD size = sizeof(sid);
+        TOKEN_MANDATORY_LABEL low{};
+        low.Label.Attributes = SE_GROUP_INTEGRITY;
+        low.Label.Sid = sid;
+        ok = CreateWellKnownSid(WinLowLabelSid, nullptr, sid, &size) &&
+             SetTokenInformation(token, TokenIntegrityLevel, &low, sizeof(low) + size);
+        CloseHandle(token);
+    }
+    return ok;
+}
+
 static HRESULT InitializeFromStream(IStream* stream, Microsoft::WRL::ComPtr<IStream>& outStream,
                                     std::wstring& outPath) {
     if (!stream) return E_INVALIDARG;
@@ -537,7 +575,8 @@ static HRESULT InitializeFromStream(IStream* stream, Microsoft::WRL::ComPtr<IStr
 
     STATSTG stat{};
     if (SUCCEEDED(stream->Stat(&stat, STATFLAG_DEFAULT)) && stat.pwcsName) {
-        if (PathFileExistsW(stat.pwcsName)) {
+        // Usually only a file name. Never look for that in whatever folder this process happens to be in.
+        if (!PathIsRelativeW(stat.pwcsName) && PathFileExistsW(stat.pwcsName)) {
             outPath = stat.pwcsName;
         }
         CoTaskMemFree(stat.pwcsName);
@@ -929,6 +968,7 @@ HRESULT UniversalPreviewHandler::SetRect(const RECT* rect) {
 
 HRESULT UniversalPreviewHandler::DoPreview() {
     if (!parent_ || (filePath_.empty() && !stream_) || !desc_) return E_UNEXPECTED;
+    if (!EnterSandbox()) return E_ACCESSDENIED;
 
     if (!host_.GetHwnd()) {
         HRESULT hr = host_.Create(parent_, rect_);

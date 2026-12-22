@@ -27,6 +27,7 @@ FormatMeta GetFormatMeta(const std::wstring& ext, const std::wstring& defaultNam
         {L".fbx", {"Autodesk FBX 3D", ".fbx", U'\uF158'}},
         {L".glb", {"glTF 2.0 3D Model", nullptr, U'\uF158'}},
         {L".gltf", {"glTF 2.0 3D Model", nullptr, U'\uF158'}},
+        {L".3mf", {"3D Manufacturing Format", ".3mf", U'\uF158'}},
         {L".stl", {"3D Stereolithography", ".stl", U'\uF158'}},
         {L".dxf", {"AutoCAD Drawing Exchange", ".dxf", U'\uE8B9'}},
         {L".dwg", {"AutoCAD Drawing Database", ".dwg", U'\uE8B9'}},

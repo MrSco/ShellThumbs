@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: MIT
 // StepRender.cpp: ShellThumbs thumbnail and preview renderer for step formats.
 #include "StepRender.h"
+#include "../model/mesh.h"
 #include "../model3d/Model3DRender.h"
 #include "earcut.hpp"
 #include <shlwapi.h>
 #include <wrl/client.h>
 #include <vector>
 #include <string>
+#include <string_view>
+#include <utility>
 #include <array>
 #include <unordered_map>
 #include <algorithm>
@@ -110,7 +113,7 @@ static bool StParseVal(const char*& p, const char* e, StVal& v, int depth);
 static void StParseList(const char*& p, const char* e, std::vector<StVal>& out, int depth) {
     while (p < e) {
         StSkipWs(p, e);
-        if (p >= e) return;
+        if (p >= e || *p == ';') return; // the statement ends here, even with a bracket left open
         if (*p == ')') {
             ++p;
             return;
@@ -127,6 +130,12 @@ static void StParseList(const char*& p, const char* e, std::vector<StVal>& out, 
         out.push_back(std::move(v));
     }
 }
+// A number from the file that arithmetic can be done with: NaN, infinity and absurd sizes read as 0
+static double FiniteNumber(const char* s, char** end) {
+    const double v = strtod(s, end);
+    return std::fabs(v) < 1e30 ? v : 0.0;
+}
+
 static bool StParseVal(const char*& p, const char* e, StVal& v, int depth) {
     StSkipWs(p, e);
     if (p >= e || depth > 12) return false;
@@ -178,7 +187,7 @@ static bool StParseVal(const char*& p, const char* e, StVal& v, int depth) {
     if ((c >= '0' && c <= '9') || c == '-' || c == '+') {
         char* nx = nullptr;
         v.k = StVal::Num;
-        v.n = strtod(p, &nx);
+        v.n = FiniteNumber(p, &nx);
         if (!nx || nx == p) return false;
         p = nx;
         return true;
@@ -216,7 +225,7 @@ static int StFindSpan(int n, int p, double u, const std::vector<double>& U) {
     if (u >= U[n + 1]) return n;
     if (u <= U[p]) return p;
     int lo = p, hi = n + 1, mid = (lo + hi) / 2;
-    while (u < U[mid] || u >= U[mid + 1]) {
+    while (hi - lo > 1 && (u < U[mid] || u >= U[mid + 1])) { // the first test ends it when knots are out of order
         if (u < U[mid])
             hi = mid;
         else
@@ -258,7 +267,7 @@ static SV3 StEvalBSplineCurve(const StCurve& c, double t) {
 }
 
 struct StSurf {
-    enum T { Unknown, Plane, Cyl, Cone, Sphere, Torus, BSpl } t = Unknown;
+    enum T { Unknown, Plane, Cyl, Cone, Sphere, Torus, BSpl, Extr, Rev } t = Unknown;
     StFrame f;
     double r = 0, r2 = 0, tanA = 0, cosA = 1, sinA = 0;
     int pu = 0, pv = 0, nu = 0, nv = 0;
@@ -267,12 +276,88 @@ struct StSurf {
     double u0 = 0, u1 = 1, v0 = 0, v1 = 1;
     std::vector<SV3> grid;
     std::vector<std::array<double, 2>> gridUV; // bspline lookup
-    bool perU() const { return t == Cyl || t == Cone || t == Sphere || t == Torus; }
-    bool perV() const { return t == Torus; }
+    double offset = 0; // OFFSET_SURFACE: this far along the normal
 
-    SV3 eval(double u, double v) const {
+    // Extr, Rev: a curve moved along f.z or turned around it. The curve is kept as short straight pieces, in the axes
+    // of f; for Rev as distance from the axis, height, and angle. at: how far along, the whole being 2 pi.
+    struct Knot {
+        SV3 p;
+        double at;
+    };
+    std::vector<Knot> profile;
+    bool profileClosed = false;
+
+    bool perU() const {
+        return t == Cyl || t == Cone || t == Sphere || t == Torus || t == Rev || (t == Extr && profileClosed);
+    }
+    bool perV() const { return t == Torus || (t == Rev && profileClosed); }
+
+    bool setProfile(const std::vector<SV3>& points, bool closed) {
+        profile.clear();
+        profileClosed = closed;
+        double sum = 0;
+        if (t == Rev)
+            for (auto& p : points) // measure angles from the first point off the axis
+                if (SV3 d = p - f.o, flat = d - f.z * sdot(d, f.z); slen(flat) > 1e-9 * (1 + slen(d))) {
+                    f.x = snorm(flat);
+                    f.y = scross(f.z, f.x);
+                    break;
+                }
+        for (auto& p : points) {
+            const SV3 d = p - f.o;
+            SV3 q{sdot(d, f.x), sdot(d, f.y), sdot(d, f.z)};
+            if (t == Rev) q = {std::hypot(q.x, q.y), q.z, std::hypot(q.x, q.y) > 1e-9 ? std::atan2(q.y, q.x) : 0.0};
+            if (!profile.empty()) {
+                const double step = std::hypot(q.x - profile.back().p.x, q.y - profile.back().p.y);
+                if (step < 1e-12) continue;
+                sum += step;
+            }
+            profile.push_back({q, sum});
+        }
+        if (profile.size() < 2 || !(sum > 0)) return false;
+        for (auto& k : profile)
+            k.at *= 2 * ST_PI / sum;
+        return true;
+    }
+    SV3 profileAt(double a) const {
+        if (profileClosed) {
+            a = std::fmod(a, 2 * ST_PI);
+            if (a < 0) a += 2 * ST_PI;
+        }
+        auto hi = std::upper_bound(profile.begin(), profile.end(), a, [](double x, const Knot& k) { return x < k.at; });
+        size_t i = (size_t)(hi - profile.begin());
+        i = (std::min)((std::max)(i, (size_t)1), profile.size() - 1);
+        const Knot &p = profile[i - 1], &q = profile[i];
+        return p.p + (q.p - p.p) * ((a - p.at) / (q.at - p.at));
+    }
+    double nearestOnProfile(double x, double y) const {
+        double best = 1e300, at = 0;
+        for (size_t i = 1; i < profile.size(); ++i) {
+            const Knot &p = profile[i - 1], &q = profile[i];
+            const double dx = q.p.x - p.p.x, dy = q.p.y - p.p.y;
+            const double k =
+                (std::min)(1.0, (std::max)(0.0, ((x - p.p.x) * dx + (y - p.p.y) * dy) / (dx * dx + dy * dy)));
+            const double ex = p.p.x + dx * k - x, ey = p.p.y + dy * k - y, d = ex * ex + ey * ey;
+            if (d < best) {
+                best = d;
+                at = p.at + (q.at - p.at) * k;
+            }
+        }
+        return at;
+    }
+
+    SV3 eval(double u, double v) const { return offset == 0 ? evalBase(u, v) : evalBase(u, v) + normal(u, v) * offset; }
+    SV3 evalBase(double u, double v) const {
         double cu = std::cos(u), su = std::sin(u);
         switch (t) {
+        case Extr: {
+            const SV3 p = profileAt(u);
+            return f.o + f.x * p.x + f.y * p.y + f.z * (p.z + v);
+        }
+        case Rev: {
+            const SV3 p = profileAt(v);
+            return f.o + (f.x * std::cos(u + p.z) + f.y * std::sin(u + p.z)) * p.x + f.z * p.y;
+        }
         case Plane:
             return f.o + f.x * u + f.y * v;
         case Cyl:
@@ -330,9 +415,14 @@ struct StSurf {
         }
         case BSpl: {
             double hu = (u1 - u0) * 1e-4, hv = (v1 - v0) * 1e-4;
-            SV3 a = eval(u + hu, v) - eval(u - hu, v), b = eval(u, v + hv) - eval(u, v - hv);
+            SV3 a = evalBase(u + hu, v) - evalBase(u - hu, v), b = evalBase(u, v + hv) - evalBase(u, v - hv);
             return snorm(scross(a, b));
         }
+        case Extr:
+            return snorm(scross(evalBase(u + 1e-3, v) - evalBase(u - 1e-3, v), f.z));
+        case Rev:
+            return snorm(scross(evalBase(u + 1e-3, v) - evalBase(u - 1e-3, v),
+                                evalBase(u, v + 1e-3) - evalBase(u, v - 1e-3)));
         default:
             return {0, 0, 1};
         }
@@ -342,6 +432,14 @@ struct StSurf {
         SV3 d = p - f.o;
         double dx = sdot(d, f.x), dy = sdot(d, f.y), dz = sdot(d, f.z);
         switch (t) {
+        case Extr:
+            u = nearestOnProfile(dx, dy);
+            v = dz - profileAt(u).z;
+            return true;
+        case Rev:
+            v = nearestOnProfile(std::hypot(dx, dy), dz);
+            u = std::atan2(dy, dx) - profileAt(v).z;
+            return std::hypot(dx, dy) > 1e-9;
         case Plane:
             u = dx;
             v = dy;
@@ -423,6 +521,8 @@ class StepTess {
     StepTess(const char* data, size_t size) : base(data), end(data + size) { build(); }
 
     bool tessellate(StMeshOut& out);
+    // Every part where the assembly puts it, in colour. False when there is nothing to draw.
+    bool assemble(mp::Mesh& out, bool& partly);
     // Edge polylines (for wireframe fallback)
     void allEdgeSegments(std::vector<std::pair<SV3, SV3>>& segs, size_t cap);
 
@@ -431,6 +531,7 @@ class StepTess {
     const char* end;
     std::unordered_map<int, const char*> idx;
     std::vector<int> faces, edgeIds;
+    std::vector<int> reps, links, placedLinks, styled, shapeDefs; // for assemble()
     bool degrees = false;
     mutable std::unordered_map<int, SV3> ptCache;
     std::unordered_map<int, std::vector<SV3>> edgeCache;
@@ -487,6 +588,8 @@ class StepTess {
                         faces.push_back((int)id);
                     else if (IsName(p, end, "EDGE_CURVE"))
                         edgeIds.push_back((int)id);
+                    else
+                        noteStructure((int)id, p);
                 }
             } else if (*p == '/' && p + 1 < end && p[1] == '*') {
                 p += 2;
@@ -505,6 +608,31 @@ class StepTess {
                 break;
             }
         }
+    }
+    // Remembers the statements that say how the parts go together.
+    void noteStructure(int id, const char* p) {
+        if (*p == '(') { // several types in one: only the links with a transformation matter here
+            const char* e = p;
+            skipStmt(e);
+            const std::string_view all(p, (size_t)(e - p));
+            if (all.find("REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION") != std::string_view::npos)
+                placedLinks.push_back(id);
+            else if (all.find("STYLED_ITEM") != std::string_view::npos)
+                styled.push_back(id);
+            return;
+        }
+        const char* e = p;
+        while (e < end && (isalnum((unsigned char)*e) || *e == '_'))
+            ++e;
+        const std::string_view name(p, (size_t)(e - p));
+        if (name == "SHAPE_REPRESENTATION_RELATIONSHIP")
+            links.push_back(id);
+        else if (name.ends_with("SHAPE_REPRESENTATION"))
+            reps.push_back(id);
+        else if (name == "STYLED_ITEM" || name == "OVER_RIDING_STYLED_ITEM")
+            styled.push_back(id);
+        else if (name == "SHAPE_DEFINITION_REPRESENTATION")
+            shapeDefs.push_back(id);
     }
     bool get(int id, StEnt& e) const {
         auto it = idx.find(id);
@@ -528,9 +656,9 @@ class StepTess {
             while (p < end) {
                 StSkipWs(p, end);
                 if (p >= end || *p == ')' || *p == ';') break;
-                size_t before = e.parts.size();
+                const char* before = p;
                 readPart();
-                if (e.parts.size() == before) break;
+                if (p == before) break; // not a part: stop instead of adding empty ones for ever
             }
         } else
             readPart();
@@ -586,8 +714,10 @@ class StepTess {
     static void expandKnots(const StVal& mult, const StVal& kn, std::vector<double>& out) {
         out.clear();
         for (size_t i = 0; i < kn.l.size() && i < mult.l.size(); ++i)
-            for (int m = 0; m < (int)mult.l[i].n; ++m)
+            for (int m = 0; m < mult.l[i].n; ++m) {
+                if (out.size() >= 1000000) return; // too many to match any list of points, so the curve is refused
                 out.push_back(kn.l[i].n);
+            }
     }
     const StCurve& curve(int id, int depth = 0) {
         auto it = curveCache.find(id);
@@ -596,8 +726,12 @@ class StepTess {
         StEnt e;
         if (depth < 4 && get(id, e)) {
             const StPart& a = e.parts[0];
-            if (a.name == "LINE")
+            if (a.name == "LINE") {
                 c.t = StCurve::Line;
+                StEnt v;
+                if (a.a.size() >= 3 && point(a.a[1].ref, c.f.o) && get(a.a[2].ref, v) && v.parts[0].a.size() >= 2)
+                    dirv(v.parts[0].a[1].ref, c.f.z);
+            }
             else if (a.name == "CIRCLE" && a.a.size() >= 3 && frame(a.a[1].ref, c.f)) {
                 c.t = StCurve::Circle;
                 c.r1 = a.a[2].n;
@@ -649,11 +783,8 @@ class StepTess {
         return curveCache.emplace(id, std::move(c)).first->second;
     }
     static double wrap2pi(double a) {
-        while (a < 0)
-            a += 2 * ST_PI;
-        while (a >= 2 * ST_PI)
-            a -= 2 * ST_PI;
-        return a;
+        a = std::fmod(a, 2 * ST_PI);
+        return a < 0 ? a + 2 * ST_PI : a;
     }
 
     // polyline from vertex1 to vertex2 following the edge's own direction
@@ -715,7 +846,7 @@ class StepTess {
                     bool closedLike = c.closed || slen(S[0] - S[n]) < 1e-7 * (1.0 + slen(S[0]));
                     if (!closedLike || (!coincide && ((same && i1 < i2) || (!same && i1 > i2)))) {
                         int step = (i2 >= i1) ? 1 : -1;
-                        for (int k = i1 + step; k != i2; k += step)
+                        for (int k = i1 + step; i1 != i2 && k != i2; k += step)
                             out.push_back(S[k]);
                     } else {
                         int step = same ? 1 : -1;
@@ -761,7 +892,27 @@ class StepTess {
     }
 
     // ------------------------------------------------------------ surfaces
-    StSurf* surface(int id) {
+    // The curve that a surface is swept from
+    std::vector<SV3> sampleCurve(int id, bool& closed) {
+        std::vector<SV3> out;
+        const StCurve c = curve(id);
+        closed = c.t == StCurve::Circle || c.t == StCurve::Ellipse;
+        if (closed) {
+            const double r2 = c.t == StCurve::Circle ? c.r1 : c.r2;
+            for (int k = 0; k <= 96; ++k)
+                out.push_back(c.f.o + c.f.x * (c.r1 * std::cos(k * ST_PI / 48)) + c.f.y * (r2 * std::sin(k * ST_PI / 48)));
+        } else if (c.t == StCurve::BSpline) {
+            const int n = (std::max)(24, (std::min)(400, (int)c.cp.size() * 8));
+            const double t0 = c.knots[c.deg], t1 = c.knots[c.cp.size()];
+            for (int k = 0; k <= n; ++k)
+                out.push_back(StEvalBSplineCurve(c, t0 + (t1 - t0) * k / n));
+            closed = c.closed || slen(out.front() - out.back()) < 1e-7 * (1.0 + slen(out.front()));
+        } else if (c.t == StCurve::Line) { // it has no ends: long enough for any part
+            out = {c.f.o - c.f.z * 1e5, c.f.o + c.f.z * 1e5};
+        }
+        return out;
+    }
+    StSurf* surface(int id, int depth = 0) {
         auto it = surfCache.find(id);
         if (it != surfCache.end()) return &it->second;
         StSurf s;
@@ -788,6 +939,25 @@ class StepTess {
                 s.t = StSurf::Torus;
                 s.r = a.a[2].n;
                 s.r2 = a.a[3].n;
+            } else if ((a.name == "SURFACE_OF_LINEAR_EXTRUSION" || a.name == "SURFACE_OF_REVOLUTION") && a.a.size() >= 3) {
+                const bool turned = a.name == "SURFACE_OF_REVOLUTION";
+                StEnt axis; // VECTOR(name, direction, length) or AXIS1_PLACEMENT(name, point, direction)
+                bool closed = false;
+                const std::vector<SV3> points = sampleCurve(a.a[1].ref, closed);
+                if (!points.empty() && get(a.a[2].ref, axis) && axis.parts[0].a.size() >= 3 &&
+                    dirv(axis.parts[0].a[turned ? 2 : 1].ref, s.f.z) && slen(s.f.z) > 0.5 &&
+                    (!turned || point(axis.parts[0].a[1].ref, s.f.o))) {
+                    if (!turned) s.f.o = points[0];
+                    const SV3 side = std::fabs(s.f.z.x) < 0.9 ? SV3{1, 0, 0} : SV3{0, 1, 0};
+                    s.f.x = snorm(side - s.f.z * sdot(side, s.f.z));
+                    s.f.y = scross(s.f.z, s.f.x);
+                    s.t = turned ? StSurf::Rev : StSurf::Extr;
+                    if (!s.setProfile(points, closed)) s.t = StSurf::Unknown;
+                }
+            } else if (a.name == "OFFSET_SURFACE" && a.a.size() >= 3 && depth < 4) {
+                const StSurf base_ = *surface(a.a[1].ref, depth + 1);
+                s = base_;
+                s.offset += a.a[2].n;
             } else {
                 const StPart* bs = e.find("B_SPLINE_SURFACE_WITH_KNOTS");
                 const StPart* base_ = e.find("B_SPLINE_SURFACE");
@@ -919,14 +1089,75 @@ class StepTess {
             emitTri(m, base_ + tri[i], base_ + tri[i + 1], base_ + tri[i + 2]);
     }
 
+    // earcut fills the outline with any triangles that fit, often long ones that cut straight across a curve. Swapping
+    // the shared side of two neighbours until every triangle is as round as it can be (Delaunay) keeps them short.
+    static void roundOut(std::vector<std::array<uint32_t, 3>>& T, const std::vector<std::array<double, 2>>& uv, double su,
+                         double sv) {
+        auto area = [&](uint32_t a, uint32_t b, uint32_t c) {
+            return ((uv[b][0] - uv[a][0]) * (uv[c][1] - uv[a][1]) - (uv[b][1] - uv[a][1]) * (uv[c][0] - uv[a][0])) * su *
+                   sv;
+        };
+        auto side = [](uint32_t a, uint32_t b) { return a < b ? ((uint64_t)a << 32) | b : ((uint64_t)b << 32) | a; };
+        std::unordered_map<uint64_t, std::array<int, 2>> at; // side -> its triangles, -1 = none, -2 = more than two
+        for (size_t i = 0; i < T.size(); ++i) {
+            if (area(T[i][0], T[i][1], T[i][2]) < 0) std::swap(T[i][1], T[i][2]);
+            for (int e = 0; e < 3; ++e) {
+                auto [it, isNew] = at.try_emplace(side(T[i][e], T[i][(e + 1) % 3]), std::array<int, 2>{(int)i, -1});
+                if (!isNew) it->second[1] = it->second[1] == -1 ? (int)i : -2;
+            }
+        }
+        std::vector<uint64_t> todo;
+        for (auto& t : T)
+            for (int e = 0; e < 3; ++e)
+                todo.push_back(side(t[e], t[(e + 1) % 3]));
+        auto third = [&](const std::array<uint32_t, 3>& t, uint32_t a, uint32_t b) {
+            for (uint32_t v : t)
+                if (v != a && v != b) return v;
+            return a;
+        };
+        auto cotangent = [&](uint32_t at_, uint32_t a, uint32_t b) { // of the angle at at_
+            const double ax = (uv[a][0] - uv[at_][0]) * su, ay = (uv[a][1] - uv[at_][1]) * sv;
+            const double bx = (uv[b][0] - uv[at_][0]) * su, by = (uv[b][1] - uv[at_][1]) * sv;
+            const double cross = std::fabs(ax * by - ay * bx), dot = ax * bx + ay * by;
+            return cross > 1e-300 ? dot / cross : (dot > 0 ? 1e300 : -1e300);
+        };
+        // Always ends in exact arithmetic; the limit is for rounding
+        for (size_t steps = 0, limit = T.size() * 200; !todo.empty() && steps < limit; ++steps) {
+            const uint64_t s = todo.back();
+            todo.pop_back();
+            auto it = at.find(s);
+            if (it == at.end() || it->second[0] < 0 || it->second[1] < 0) continue;
+            const int i = it->second[0], j = it->second[1];
+            uint32_t a = (uint32_t)(s >> 32), b = (uint32_t)s;
+            const uint32_t c = third(T[i], a, b), d = third(T[j], a, b);
+            if (c == d || c == a || d == a) continue;
+            if (!(cotangent(c, a, b) + cotangent(d, a, b) < -1e-9)) continue; // the angles add up to 180 or less
+            if (area(a, b, c) < 0) std::swap(a, b);                           // now a, d, b, c goes round the four
+            const double one = area(a, d, c), two = area(d, b, c);
+            if (!(one > 0 && two > 0) || at.contains(side(c, d))) continue;
+            at.erase(it);
+            T[i] = {a, d, c};
+            T[j] = {d, b, c};
+            at[side(c, d)] = {i, j};
+            auto move = [&](uint32_t p, uint32_t q, int from, int to) {
+                auto& two_ = at[side(p, q)];
+                for (int& t : two_)
+                    if (t == from) {
+                        t = to;
+                        break;
+                    }
+            };
+            move(a, d, j, i);
+            move(b, c, i, j);
+            for (uint64_t k : {side(a, d), side(d, b), side(b, c), side(c, a)})
+                todo.push_back(k);
+        }
+    }
+
     void tessParam(StMeshOut& m, StSurf& S, const std::vector<std::vector<SV3>>& rings, int outerIdx, bool sameSense) {
         const double sgn = sameSense ? 1.0 : -1.0;
         auto wrapPi = [](double d) {
-            while (d > ST_PI)
-                d -= 2 * ST_PI;
-            while (d < -ST_PI)
-                d += 2 * ST_PI;
-            return d;
+            return std::remainder(d, 2 * ST_PI);
         };
         std::vector<std::vector<std::array<double, 2>>> uvr(rings.size());
         std::vector<int> windU(rings.size(), 0), windV(rings.size(), 0);
@@ -960,7 +1191,11 @@ class StepTess {
         double target = diag / 28.0;
         if (anyWind) {
             // Full-revolution band/cap (no seam edge in the loops): build a regular grid
-            if (!(S.t == StSurf::Cyl || S.t == StSurf::Cone || S.t == StSurf::Sphere)) {
+            int around = 0;
+            for (size_t r = 0; r < rings.size(); ++r)
+                if (windU[r]) ++around;
+            const bool swept = (S.t == StSurf::Extr || S.t == StSurf::Rev) && around > 1;
+            if (!(S.t == StSurf::Cyl || S.t == StSurf::Cone || S.t == StSurf::Sphere || swept)) {
                 tessFlat(m, rings, outerIdx, nullptr);
                 return;
             }
@@ -992,11 +1227,16 @@ class StepTess {
             int nu = 48, nv = 1;
             double ext = std::fabs(slen(S.eval(0, vmax) - S.eval(0, vmin)));
             nv = (std::max)(1, (std::min)(48, (int)std::ceil(ext / target)));
-            if (S.t == StSurf::Sphere) nv = (std::max)(nv, 12);
+            if (S.t == StSurf::Sphere || S.t == StSurf::Rev) nv = (std::max)(nv, 12);
+            if (S.t == StSurf::Extr) nu = 96;
+            // Start where the edge's own points start, so that the two meet
+            double u0 = 0;
+            for (size_t r = 0; r < rings.size(); ++r)
+                if (windU[r]) u0 = uvr[r][0][0];
             uint32_t b0 = (uint32_t)m.P.size();
             for (int j = 0; j <= nv; ++j)
                 for (int i = 0; i <= nu; ++i) {
-                    double u = 2 * ST_PI * i / nu, v = vmin + (vmax - vmin) * j / nv;
+                    double u = u0 + 2 * ST_PI * i / nu, v = vmin + (vmax - vmin) * j / nv;
                     SV3 n = S.normal(u, v) * sgn;
                     if (slen(n) < 1e-9) n = S.f.z * sgn;
                     addVert(m, S.eval(u, v), n);
@@ -1084,6 +1324,9 @@ class StepTess {
             if (a > b) std::swap(a, b);
             return ((uint64_t)a << 32) | b;
         };
+        // Straight along the axis, curved around it: only the distance around matters much
+        const bool ruled = S.t == StSurf::Cyl || S.t == StSurf::Cone || S.t == StSurf::Extr;
+        roundOut(T, uvAll, su, ruled ? sv * 0.1 : sv);
         std::unordered_map<uint64_t, int> use;
         for (auto& t : T)
             for (int e = 0; e < 3; ++e)
@@ -1091,16 +1334,22 @@ class StepTess {
         std::unordered_set<uint64_t> bnd;
         for (auto& kv : use)
             if (kv.second == 1) bnd.insert(kv.first);
-        double maxEdge = 0;
-        for (auto& t : T)
-            for (int e = 0; e < 3; ++e)
-                maxEdge = (std::max)(maxEdge, slen(W[t[e]].p - W[t[(e + 1) % 3]].p));
-        int L = 0;
-        while (L < 6 && maxEdge / (double)(1 << L) > target && T.size() * (size_t)std::pow(4, L + 1) < 3000)
-            ++L;
-        // curved surfaces: always refine a little so chords do not cut through the surface
-        if (S.t != StSurf::Plane && L < 2 && T.size() * 16 < 3000) L = 2;
-        for (int lev = 0; lev < L; ++lev) {
+        // Split every triangle in four until none of the inside edges cuts across the surface by more than can be seen.
+        // The outline stays as it is: the face next to this one uses the same points.
+        const double tolerance = diag * 5e-4;
+        auto cutsAcross = [&] {
+            for (auto& t : T)
+                for (int e = 0; e < 3; ++e) {
+                    const uint32_t a = t[e], b = t[(e + 1) % 3];
+                    if (a > b || bnd.contains(key(a, b))) continue;
+                    for (double k : {0.25, 0.5, 0.75}) {
+                        const SV3 on = S.eval(W[a].u + (W[b].u - W[a].u) * k, W[a].v + (W[b].v - W[a].v) * k);
+                        if (slen(on - (W[a].p + (W[b].p - W[a].p) * k)) > tolerance) return true;
+                    }
+                }
+            return false;
+        };
+        for (int lev = 0; lev < 6 && T.size() * 4 < 30000 && cutsAcross(); ++lev) {
             std::unordered_map<uint64_t, uint32_t> mid;
             std::vector<std::array<uint32_t, 3>> NT;
             NT.reserve(T.size() * 4);
@@ -1166,6 +1415,7 @@ class StepTess {
         }
         if (rings.empty()) return;
         if (outerIdx < 0) { // pick the ring with the largest extent
+            outerIdx = 0; // stays when no size can be compared (not a number)
             for (size_t r = 0; r < rings.size(); ++r) {
                 SV3 lo = rings[r][0], hi = rings[r][0];
                 for (auto& p : rings[r]) {
@@ -1214,6 +1464,353 @@ bool StepTess::tessellate(StMeshOut& out) {
     }
     return !out.I.empty();
 }
+namespace {
+
+// A position and turn: p -> x * p.x + y * p.y + z * p.z + o
+struct StPlace {
+    SV3 x{1, 0, 0}, y{0, 1, 0}, z{0, 0, 1}, o;
+    SV3 turn(const SV3& p) const { return x * p.x + y * p.y + z * p.z; }
+    SV3 at(const SV3& p) const { return turn(p) + o; }
+    StPlace after(const StPlace& b) const { return {turn(b.x), turn(b.y), turn(b.z), at(b.o)}; } // b first, then this
+    StPlace inverse() const { // the axes are at right angles and of length one
+        StPlace r;
+        r.x = {x.x, y.x, z.x};
+        r.y = {x.y, y.y, z.y};
+        r.z = {x.z, y.z, z.z};
+        r.o = r.turn(o) * -1.0;
+        return r;
+    }
+};
+
+StPlace PlaceOf(const StFrame& f, double mm) {
+    return {f.x, f.y, f.z, f.o * mm};
+}
+
+} // namespace
+
+// How a STEP assembly hangs together: a representation holds solids. SHAPE_REPRESENTATION_RELATIONSHIP says two of
+// them are the same part. The same with a transformation, or a MAPPED_ITEM, puts one inside another. A part can be
+// used many times. The file is untrusted, so what is followed is limited in depth, number and time.
+bool StepTess::assemble(mp::Mesh& out, bool& partly) {
+    partly = false;
+    if (faces.empty()) return false;
+    const ULONGLONG started = GetTickCount64();
+    constexpr ULONGLONG MAX_MS = 8000;
+    constexpr size_t MAX_TRIANGLES = 2000000, MAX_PLACED = 200000;
+    constexpr int MAX_DEPTH = 32;
+    auto late = [&] { return GetTickCount64() - started > MAX_MS; };
+
+    // ---- colours: 0 = none
+    std::unordered_map<int, uint32_t> colourMemo, colourOf;
+    auto styleColour = [&](auto&& self, int id, int depth) -> uint32_t {
+        auto known = colourMemo.find(id);
+        if (known != colourMemo.end()) return known->second;
+        colourMemo[id] = 0; // also ends a circle
+        StEnt e;
+        if (depth > 10 || !get(id, e)) return 0;
+        const StPart& a = e.parts[0];
+        uint32_t c = 0;
+        if (a.name == "COLOUR_RGB" && a.a.size() >= 4) {
+            auto ch = [&](size_t i) { return (uint32_t)std::lround((std::min)(1.0, (std::max)(0.0, a.a[i].n)) * 255); };
+            c = 0xFF000000u | (ch(1) << 16) | (ch(2) << 8) | ch(3);
+        } else if (a.name == "DRAUGHTING_PRE_DEFINED_COLOUR" && !a.a.empty()) {
+            static const std::pair<const char*, uint32_t> named[] = {
+                {"red", 0xFFFF0000},    {"green", 0xFF00FF00},   {"blue", 0xFF0000FF},  {"yellow", 0xFFFFFF00},
+                {"magenta", 0xFFFF00FF}, {"cyan", 0xFF00FFFF},   {"black", 0xFF000000}, {"white", 0xFFFFFFFF}};
+            for (auto& n : named)
+                if (a.a[0].s == n.first) c = n.second;
+        } else if (a.name == "PRESENTATION_STYLE_ASSIGNMENT" || a.name.starts_with("SURFACE_") ||
+                   a.name.starts_with("FILL_AREA_STYLE")) {
+            for (const StVal& v : a.a) {
+                if (v.k == StVal::Ref) c = self(self, v.ref, depth + 1);
+                for (size_t i = 0; !c && i < v.l.size(); ++i)
+                    if (v.l[i].k == StVal::Ref) c = self(self, v.l[i].ref, depth + 1);
+                if (c) break;
+            }
+        }
+        return colourMemo[id] = c;
+    };
+    for (int id : styled) {
+        StEnt e;
+        if (!get(id, e)) continue;
+        const StPart* s = nullptr;
+        for (auto& p : e.parts)
+            if (p.name.ends_with("STYLED_ITEM") && p.a.size() >= 2) s = &p;
+        if (!s) continue;
+        const size_t at = s->a.size() >= 3 ? 1 : 0; // the name is left out in the form with several types
+        if (s->a[at + 1].k != StVal::Ref) continue;
+        for (const StVal& v : s->a[at].l)
+            if (uint32_t c = v.k == StVal::Ref ? styleColour(styleColour, v.ref, 0) : 0) {
+                // An overriding style is about the same item more precisely, so it wins
+                if (s->name == "OVER_RIDING_STYLED_ITEM")
+                    colourOf[s->a[at + 1].ref] = c;
+                else
+                    colourOf.emplace(s->a[at + 1].ref, c);
+                break;
+            }
+    }
+
+    // ---- parts
+    struct Child {
+        int rep;
+        StPlace place;
+    };
+    struct Part {
+        std::vector<int> items;
+        std::vector<Child> children;
+        double mm = 1;
+        bool inside = false; // used by another part
+    };
+    std::unordered_map<int, int> same; // union-find over representation ids
+    auto root = [&](int id) {
+        int r = id;
+        for (auto it = same.find(r); it != same.end() && it->second != r; it = same.find(r))
+            r = it->second;
+        while (id != r) {
+            int& up = same[id];
+            id = std::exchange(up, r);
+        }
+        return r;
+    };
+    for (int id : links) {
+        StEnt e;
+        if (!get(id, e) || e.parts[0].a.size() < 4) continue;
+        const int a = root(e.parts[0].a[2].ref), b = root(e.parts[0].a[3].ref);
+        if (a != b && a && b) same[a] = b;
+    }
+
+    std::unordered_map<int, double> unitMemo; // context -> millimetres per unit
+    auto unitOf = [&](int context) {
+        auto known = unitMemo.find(context);
+        if (known != unitMemo.end()) return known->second;
+        auto prefix = [](const StVal& v) {
+            static const std::pair<const char*, double> p[] = {{"MILLI", 1},  {"CENTI", 10},    {"DECI", 100},
+                                                               {"KILO", 1e6}, {"MICRO", 0.001}, {"NANO", 1e-6}};
+            for (auto& n : p)
+                if (v.k == StVal::Enum && v.s == n.first) return n.second;
+            return 1000.0;
+        };
+        double mm = 1;
+        StEnt c;
+        if (get(context, c))
+            if (const StPart* u = c.find("GLOBAL_UNIT_ASSIGNED_CONTEXT"); u && !u->a.empty())
+                for (const StVal& v : u->a[0].l) {
+                    StEnt e, m, base_;
+                    if (v.k != StVal::Ref || !get(v.ref, e) || !e.find("LENGTH_UNIT")) continue;
+                    if (const StPart* si = e.find("SI_UNIT"); si && si->a.size() >= 2) {
+                        mm = prefix(si->a[0]);
+                    } else if (const StPart* by = e.find("CONVERSION_BASED_UNIT"); by && by->a.size() >= 2) {
+                        // 'INCH' = so many of another unit
+                        if (get(by->a[1].ref, m) && m.parts[0].a.size() >= 2) {
+                            const StVal& n = m.parts[0].a[0];
+                            mm = n.k == StVal::List && !n.l.empty() ? n.l[0].n : n.n;
+                            const StPart* si2 = get(m.parts[0].a[1].ref, base_) ? base_.find("SI_UNIT") : nullptr;
+                            mm *= si2 && si2->a.size() >= 2 ? prefix(si2->a[0]) : 1;
+                        }
+                    }
+                    break;
+                }
+        if (!(mm > 1e-9 && mm < 1e9)) mm = 1;
+        return unitMemo[context] = mm;
+    };
+
+    std::unordered_map<int, Part> parts;
+    std::vector<int> order; // file order, so that the same file always gives the same mesh
+    std::unordered_map<int, double> repUnit;
+    std::vector<std::pair<int, StVal>> mapped; // part, MAPPED_ITEM arguments
+    for (int id : reps) {
+        StEnt e;
+        if (!get(id, e) || e.parts[0].a.size() < 2) continue;
+        const StPart& a = e.parts[0];
+        const int r = root(id);
+        auto [it, added] = parts.try_emplace(r);
+        if (added) order.push_back(r);
+        const double mm = a.a.size() >= 3 ? unitOf(a.a[2].ref) : 1;
+        repUnit[id] = mm;
+        if (added || !a.a[1].l.empty()) it->second.mm = mm;
+        for (const StVal& v : a.a[1].l)
+            if (v.k == StVal::Ref) it->second.items.push_back(v.ref);
+    }
+    auto mmOf = [&](int rep) {
+        auto it = repUnit.find(rep);
+        return it != repUnit.end() ? it->second : 1.0;
+    };
+    auto addChild = [&](int parent, int child, const StPlace& place) {
+        auto p = parts.find(root(parent)), c = parts.find(root(child));
+        if (p == parts.end() || c == parts.end() || p == c) return;
+        p->second.children.push_back({c->first, place});
+        c->second.inside = true;
+    };
+
+    // Which product a representation shows, to tell the part from the assembly in a link
+    std::unordered_map<int, int> productOf;
+    for (int id : shapeDefs) {
+        StEnt e, d;
+        if (get(id, e) && e.parts[0].a.size() >= 2 && get(e.parts[0].a[0].ref, d) && d.parts[0].a.size() >= 3)
+            productOf[root(e.parts[0].a[1].ref)] = d.parts[0].a[2].ref;
+    }
+    std::unordered_map<int, std::pair<int, int>> usage; // link -> assembly's product, part's product
+    if (!placedLinks.empty())
+        for (const auto& [id, text] : idx) {
+            if (!IsName(text, end, "CONTEXT_DEPENDENT_SHAPE_REPRESENTATION")) continue;
+            StEnt e, d, u;
+            if (get(id, e) && e.parts[0].a.size() >= 2 && get(e.parts[0].a[1].ref, d) && d.parts[0].a.size() >= 3 &&
+                get(d.parts[0].a[2].ref, u) && u.parts[0].name == "NEXT_ASSEMBLY_USAGE_OCCURRENCE" &&
+                u.parts[0].a.size() >= 5)
+                usage[e.parts[0].a[0].ref] = {u.parts[0].a[3].ref, u.parts[0].a[4].ref};
+        }
+    for (int id : placedLinks) {
+        StEnt e, t;
+        if (!get(id, e)) continue;
+        const StPart *rel = e.find("REPRESENTATION_RELATIONSHIP"),
+                     *with = e.find("REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION");
+        if (!rel || !with || rel->a.size() < 4 || with->a.empty() || !get(with->a[0].ref, t)) continue;
+        if (t.parts[0].name != "ITEM_DEFINED_TRANSFORMATION" || t.parts[0].a.size() < 4) continue;
+        const int r1 = rel->a[2].ref, r2 = rel->a[3].ref;
+        StFrame f1, f2;
+        if (!frame(t.parts[0].a[2].ref, f1) || !frame(t.parts[0].a[3].ref, f2)) continue;
+        const StPlace p1 = PlaceOf(f1, mmOf(r1)), p2 = PlaceOf(f2, mmOf(r2));
+        // The first is the part and the second the assembly, but some programs write them the other way round
+        bool swapped = false;
+        if (auto u = usage.find(id); u != usage.end()) {
+            auto a = productOf.find(root(r1)), b = productOf.find(root(r2));
+            swapped = a != productOf.end() && b != productOf.end() && a->second == u->second.first &&
+                      b->second == u->second.second && u->second.first != u->second.second;
+        }
+        if (swapped)
+            addChild(r1, r2, p1.after(p2.inverse()));
+        else
+            addChild(r2, r1, p2.after(p1.inverse()));
+    }
+
+    // ---- what each part's items are: faces, or another part put here by a MAPPED_ITEM
+    struct Face {
+        int id;
+        uint32_t colour;
+    };
+    std::unordered_map<int, std::vector<Face>> partFaces;
+    std::unordered_set<int> owned;
+    auto shellFaces = [&](int shell, uint32_t colour, std::vector<Face>& to) {
+        StEnt e;
+        if (!get(shell, e)) return;
+        if (e.parts[0].name == "ORIENTED_CLOSED_SHELL" && e.parts[0].a.size() >= 3) {
+            shell = e.parts[0].a[2].ref;
+            if (!get(shell, e)) return;
+        }
+        if (e.parts[0].a.size() < 2) return;
+        if (auto c = colourOf.find(shell); c != colourOf.end()) colour = c->second;
+        for (const StVal& v : e.parts[0].a[1].l) {
+            if (v.k != StVal::Ref) continue;
+            auto c = colourOf.find(v.ref);
+            to.push_back({v.ref, c != colourOf.end() ? c->second : colour});
+            owned.insert(v.ref);
+        }
+    };
+    size_t links2 = 0;
+    for (int r : order) {
+        const std::vector<int> items = parts[r].items;
+        std::vector<Face>& to = partFaces[r];
+        for (int item : items) {
+            StEnt e;
+            if (!get(item, e) || e.parts[0].a.size() < 2) continue;
+            const StPart& a = e.parts[0];
+            auto c = colourOf.find(item);
+            const uint32_t colour = c != colourOf.end() ? c->second : 0;
+            if (a.name == "MANIFOLD_SOLID_BREP" || a.name == "FACETED_BREP") {
+                shellFaces(a.a[1].ref, colour, to);
+            } else if (a.name == "BREP_WITH_VOIDS" && a.a.size() >= 3) {
+                shellFaces(a.a[1].ref, colour, to);
+                for (const StVal& v : a.a[2].l)
+                    if (v.k == StVal::Ref) shellFaces(v.ref, colour, to);
+            } else if (a.name == "SHELL_BASED_SURFACE_MODEL") {
+                for (const StVal& v : a.a[1].l)
+                    if (v.k == StVal::Ref) shellFaces(v.ref, colour, to);
+            } else if (a.name == "MAPPED_ITEM" && a.a.size() >= 3 && ++links2 < MAX_PLACED) {
+                StEnt m;
+                StFrame from, onto;
+                if (!get(a.a[1].ref, m) || m.parts[0].a.size() < 2) continue;
+                const int rep = m.parts[0].a[1].ref;
+                if (frame(m.parts[0].a[0].ref, from) && frame(a.a[2].ref, onto))
+                    addChild(r, rep, PlaceOf(onto, parts[r].mm).after(PlaceOf(from, mmOf(rep)).inverse()));
+            }
+            if (late()) break;
+        }
+    }
+
+    // ---- tessellate each face once, then copy it to every place
+    SV3 lo{1e300, 1e300, 1e300}, hi{-1e300, -1e300, -1e300};
+    for (int id : edgeIds) {
+        for (auto& p : sampleEdge(id)) {
+            lo = {(std::min)(lo.x, p.x), (std::min)(lo.y, p.y), (std::min)(lo.z, p.z)};
+            hi = {(std::max)(hi.x, p.x), (std::max)(hi.y, p.y), (std::max)(hi.z, p.z)};
+        }
+        if (late()) break;
+    }
+    if (hi.x < lo.x) return false;
+    diag = (std::max)(1e-9, slen(hi - lo));
+
+    struct Range {
+        size_t v0 = 0, v1 = 0, i0 = 0, i1 = 0;
+    };
+    StMeshOut all;
+    std::unordered_map<int, Range> done;
+    bool coloured = false;
+    auto put = [&](const Face& f, const StPlace& at, double mm) {
+        if (late() || out.idx.size() / 3 > MAX_TRIANGLES || all.I.size() / 3 > MAX_TRIANGLES) {
+            partly = true;
+            return false;
+        }
+        auto [it, isNew] = done.try_emplace(f.id);
+        Range& r = it->second;
+        if (isNew) {
+            r.v0 = all.P.size();
+            r.i0 = all.I.size();
+            tessFace(all, f.id);
+            r.v1 = all.P.size();
+            r.i1 = all.I.size();
+        }
+        const uint32_t base_ = (uint32_t)out.verts.size();
+        for (size_t v = r.v0; v < r.v1; ++v) {
+            const SV3 p = at.at(all.P[v] * mm);
+            out.verts.push_back({(float)p.x, (float)p.y, (float)p.z});
+        }
+        for (size_t i = r.i0; i < r.i1; ++i)
+            out.idx.push_back(base_ + (all.I[i] - (uint32_t)r.v0));
+        out.triColor.insert(out.triColor.end(), (r.i1 - r.i0) / 3, f.colour ? f.colour : 0xFF8FA8C4);
+        coloured |= f.colour != 0;
+        return true;
+    };
+
+    size_t placed = 0;
+    auto place = [&](auto&& self, int part, const StPlace& at, int depth) -> bool {
+        if (depth > MAX_DEPTH || ++placed > MAX_PLACED) {
+            partly = true;
+            return depth > MAX_DEPTH;
+        }
+        const Part& p = parts[part];
+        for (const Face& f : partFaces[part])
+            if (!put(f, at, p.mm)) return false;
+        for (const Child& c : p.children)
+            if (!self(self, c.rep, at.after(c.place), depth + 1)) return false;
+        return true;
+    };
+    bool going = true;
+    for (int r : order)
+        if (going && !parts[r].inside) going = place(place, r, StPlace{}, 0);
+    // Faces no part claims, and everything when the parts only point at each other
+    if (going) {
+        const double mm = order.empty() ? 1 : parts[order[0]].mm;
+        const bool nothing = out.idx.empty();
+        for (int f : faces) {
+            if (!nothing && owned.contains(f)) continue;
+            auto c = colourOf.find(f);
+            if (!put({f, c != colourOf.end() ? c->second : 0}, StPlace{}, mm)) break;
+        }
+    }
+    if (!coloured) out.triColor.clear();
+    return !out.idx.empty();
+}
+
 void StepTess::allEdgeSegments(std::vector<std::pair<SV3, SV3>>& segs, size_t cap) {
     for (int id : edgeIds) {
         auto& poly = sampleEdge(id);
@@ -1519,7 +2116,7 @@ bool ParseIgesToMesh(const char* data, size_t size, MeshData& outMesh) {
         for (char& c : s) {
             if (c == 'D' || c == 'd') c = 'E';
         }
-        return strtod(s.c_str(), nullptr);
+        return FiniteNumber(s.c_str(), nullptr);
     };
 
     if (de144.empty()) {
@@ -1532,7 +2129,7 @@ bool ParseIgesToMesh(const char* data, size_t size, MeshData& outMesh) {
                 if (pit != pStmts.end()) {
                     auto parts = IgesSplitComma(pit->second);
                     if (parts.size() >= 2) {
-                        int numV = (int)strtol(parts[1].c_str(), nullptr, 10);
+                        int numV = std::clamp((int)strtol(parts[1].c_str(), nullptr, 10), 0, (int)(parts.size() / 3));
                         std::vector<SV3> coords;
                         coords.reserve(numV);
                         for (int v = 0; v < numV; ++v) {
@@ -1563,7 +2160,7 @@ bool ParseIgesToMesh(const char* data, size_t size, MeshData& outMesh) {
                 if (pit != pStmts.end()) {
                     auto parts = IgesSplitComma(pit->second);
                     if (parts.size() >= 2) {
-                        int numE = (int)strtol(parts[1].c_str(), nullptr, 10);
+                        int numE = std::clamp((int)strtol(parts[1].c_str(), nullptr, 10), 0, (int)(parts.size() / 5));
                         std::vector<IgesEdge> edges;
                         edges.reserve(numE);
                         for (int e = 0; e < numE; ++e) {
@@ -1590,7 +2187,7 @@ bool ParseIgesToMesh(const char* data, size_t size, MeshData& outMesh) {
                 if (pit != pStmts.end()) {
                     auto parts = IgesSplitComma(pit->second);
                     if (parts.size() >= 2) {
-                        int numItems = (int)strtol(parts[1].c_str(), nullptr, 10);
+                        int numItems = std::clamp((int)strtol(parts[1].c_str(), nullptr, 10), 0, (int)parts.size());
                         std::vector<SV3> loopPts;
                         for (int item = 0; item < numItems; ++item) {
                             size_t idx = 2 + (size_t)item * 5;
@@ -1655,6 +2252,11 @@ bool ParseIgesToMesh(const char* data, size_t size, MeshData& outMesh) {
                             int k2 = (int)strtol(parts[2].c_str(), nullptr, 10);
                             int m1 = (int)strtol(parts[3].c_str(), nullptr, 10);
                             int m2 = (int)strtol(parts[4].c_str(), nullptr, 10);
+                            // Never more points than the record has numbers for.
+                            const int most = (int)parts.size();
+                            if (k1 < 0 || k2 < 0 || m1 < 0 || m2 < 0 || k1 >= most || k2 >= most || m1 >= most ||
+                                m2 >= most || ((int64_t)k1 + 1) * ((int64_t)k2 + 1) > most)
+                                continue;
                             int numU = k1 + 1;
                             int numV = k2 + 1;
                             int numUKnots = k1 + m1 + 2;
@@ -1699,7 +2301,7 @@ bool ParseIgesToMesh(const char* data, size_t size, MeshData& outMesh) {
                 if (parts.size() >= 13) {
                     std::array<double, 12> m{};
                     for (int i = 0; i < 12; ++i) {
-                        m[i] = strtod(parts[i + 1].c_str(), nullptr);
+                        m[i] = FiniteNumber(parts[i + 1].c_str(), nullptr);
                     }
                     matrices[dSeq] = m;
                 }
@@ -1723,13 +2325,13 @@ bool ParseIgesToMesh(const char* data, size_t size, MeshData& outMesh) {
         auto parts = IgesSplitComma(pit->second);
         if (parts.size() < 8) return;
 
-        double zt = strtod(parts[1].c_str(), nullptr);
-        double xc = strtod(parts[2].c_str(), nullptr);
-        double yc = strtod(parts[3].c_str(), nullptr);
-        double xs = strtod(parts[4].c_str(), nullptr);
-        double ys = strtod(parts[5].c_str(), nullptr);
-        double xe = strtod(parts[6].c_str(), nullptr);
-        double ye = strtod(parts[7].c_str(), nullptr);
+        double zt = FiniteNumber(parts[1].c_str(), nullptr);
+        double xc = FiniteNumber(parts[2].c_str(), nullptr);
+        double yc = FiniteNumber(parts[3].c_str(), nullptr);
+        double xs = FiniteNumber(parts[4].c_str(), nullptr);
+        double ys = FiniteNumber(parts[5].c_str(), nullptr);
+        double xe = FiniteNumber(parts[6].c_str(), nullptr);
+        double ye = FiniteNumber(parts[7].c_str(), nullptr);
 
         double r = std::hypot(xs - xc, ys - yc);
         double a1 = std::atan2(ys - yc, xs - xc);
@@ -1744,7 +2346,17 @@ bool ParseIgesToMesh(const char* data, size_t size, MeshData& outMesh) {
         }
     };
 
+    // Curves are made of curves, and a damaged file can have one that contains itself.
+    std::vector<int> curvesOpen;
+    int curvesLeft = 200000, faceCurvesLeft = 0;
     auto SampleCurve = [&](auto self, int dSeq, int numPts, std::vector<SV3>& out) -> void {
+        if (curvesOpen.size() > 16 || --curvesLeft < 0 || --faceCurvesLeft < 0) return;
+        if (std::find(curvesOpen.begin(), curvesOpen.end(), dSeq) != curvesOpen.end()) return;
+        curvesOpen.push_back(dSeq);
+        struct Leave {
+            std::vector<int>& open;
+            ~Leave() { open.pop_back(); }
+        } leave{curvesOpen};
         auto it = deMap.find(dSeq);
         if (it == deMap.end()) return;
         const auto& de = it->second;
@@ -1753,23 +2365,24 @@ bool ParseIgesToMesh(const char* data, size_t size, MeshData& outMesh) {
         auto parts = IgesSplitComma(pit->second);
 
         if (de.type == 110 && parts.size() >= 7) {
-            SV3 p1{strtod(parts[1].c_str(), nullptr), strtod(parts[2].c_str(), nullptr),
-                   strtod(parts[3].c_str(), nullptr)};
-            SV3 p2{strtod(parts[4].c_str(), nullptr), strtod(parts[5].c_str(), nullptr),
-                   strtod(parts[6].c_str(), nullptr)};
+            SV3 p1{FiniteNumber(parts[1].c_str(), nullptr), FiniteNumber(parts[2].c_str(), nullptr),
+                   FiniteNumber(parts[3].c_str(), nullptr)};
+            SV3 p2{FiniteNumber(parts[4].c_str(), nullptr), FiniteNumber(parts[5].c_str(), nullptr),
+                   FiniteNumber(parts[6].c_str(), nullptr)};
             out.push_back(ApplyTransform(p1, de.trans_ptr));
             out.push_back(ApplyTransform(p2, de.trans_ptr));
         } else if (de.type == 126 && parts.size() >= 10) {
             int k = (int)strtol(parts[1].c_str(), nullptr, 10);
             int m = (int)strtol(parts[2].c_str(), nullptr, 10);
+            if (k < 0 || m < 0 || k >= (int)parts.size() || m >= (int)parts.size()) return;
             int numUKnots = k + m + 2;
             int numCtrl = k + 1;
             size_t ctrlStart = 7 + numUKnots + numCtrl;
             for (int i = 0; i < numCtrl; ++i) {
                 size_t idx = ctrlStart + (size_t)i * 3;
                 if (idx + 2 < parts.size()) {
-                    SV3 cp{strtod(parts[idx].c_str(), nullptr), strtod(parts[idx + 1].c_str(), nullptr),
-                           strtod(parts[idx + 2].c_str(), nullptr)};
+                    SV3 cp{FiniteNumber(parts[idx].c_str(), nullptr), FiniteNumber(parts[idx + 1].c_str(), nullptr),
+                           FiniteNumber(parts[idx + 2].c_str(), nullptr)};
                     out.push_back(ApplyTransform(cp, de.trans_ptr));
                 }
             }
@@ -1797,6 +2410,7 @@ bool ParseIgesToMesh(const char* data, size_t size, MeshData& outMesh) {
     };
 
     for (int dSeq : de144) {
+        faceCurvesLeft = 5000;
         const auto& de = deMap[dSeq];
         auto pit = pStmts.find(de.p_ptr);
         if (pit == pStmts.end()) continue;
@@ -2009,6 +2623,8 @@ bool ParseIges(const char* data, size_t size, UINT width, UINT height, HBITMAP* 
                     sp = (*nextN == ',') ? nextN + 1 : nextN;
                     long M = strtol(sp, &nextN, 10);
                     sp = (*nextN == ',') ? nextN + 1 : nextN;
+                    K = std::clamp(K, 0L, (long)stmt.size());
+                    M = std::clamp(M, 0L, (long)stmt.size());
                     long numKnots = K + M + 2;
                     long numWeights = K + 1;
                     long skipCount = 4 + numKnots + numWeights;
@@ -2111,6 +2727,24 @@ bool ReadSourceText(LPCWSTR filePath, IStream* stream, std::vector<char>& outBuf
 }
 
 } // namespace
+
+bool StepHasFaces(const char* data, size_t size) {
+    const std::string_view all(data, size);
+    return all.find("ADVANCED_FACE") != std::string_view::npos || all.find("FACE_SURFACE") != std::string_view::npos;
+}
+
+bool ReadStepModel(const char* data, size_t size, mp::LoadedModel& out) {
+    if (!data || size < 32 || std::string_view(data, size).find("ISO-10303") == std::string_view::npos) return false;
+    // The reader's number functions need the text to end in a zero
+    const std::string text(data, size);
+    StepTess tess(text.data(), text.size());
+    bool partly = false;
+    if (!tess.assemble(out.mesh, partly)) return false;
+    out.format = "STEP";
+    out.note = partly ? "only partly shown" : "";
+    out.error.clear();
+    return true;
+}
 
 HRESULT RenderStepStreamToBitmap(IStream* stream, UINT width, UINT height, HBITMAP* outBitmap) {
     if (!stream || !outBitmap) return E_INVALIDARG;

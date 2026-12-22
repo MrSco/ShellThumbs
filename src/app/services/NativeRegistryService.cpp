@@ -28,7 +28,9 @@ namespace ShellThumbs {
 namespace {
 const wchar_t* const ITHUMB = L"{E357FCCD-A995-4576-B01F-234630154E96}";
 const wchar_t* const IPREV = L"{8895B1C6-B41F-4C1C-A562-0D564250836F}";
-const wchar_t* const APPID = L"{6d2b5079-2f0b-48dd-ab7f-97cec514d30b}";
+// A preview host process of our own. The one Windows shares out (6d2b5079-...) also runs other programs' previewers,
+// which might not work once ours has given up its rights (see EnterSandbox in UniversalHandlers.cpp).
+const wchar_t* const APPID = L"{7e3405d6-e76f-4876-a92f-fc40111e9e3c}";
 const wchar_t* const IEXTRACT = L"{BB2E617C-0920-11D1-9A0B-00C04FC2D6C1}";
 const wchar_t* const CODE_CLSID = L"{643A221C-644D-4318-8703-0671D4D47C8F}";
 const wchar_t* const MD_CLSID = L"{73EE184C-5E9C-409E-A2EB-574B44B31FD6}";
@@ -291,6 +293,25 @@ bool NativeRegistryService::SetRegDword(HKEY root, const std::wstring& subkey, c
     return false;
 }
 
+namespace {
+void DeleteRegValue(const std::wstring& subkey, const wchar_t* valueName) {
+    RegDeleteKeyValueW(HKEY_CURRENT_USER, subkey.c_str(), valueName);
+}
+} // namespace
+
+// Points a preview handler at our host, with Windows' protections on: the low-integrity sandbox, and the question it
+// asks before previewing a downloaded file. The original ShellThumbs switched both off for code and Markdown.
+void NativeRegistryService::UseOwnPreviewHost(const std::wstring& clsidKey) {
+    const std::wstring appKey = L"Software\\Classes\\AppID\\" + std::wstring(APPID);
+    wchar_t sys[MAX_PATH]{};
+    GetSystemDirectoryW(sys, MAX_PATH);
+    SetRegString(HKEY_CURRENT_USER, appKey, nullptr, L"ShellThumbs Preview Host");
+    SetRegString(HKEY_CURRENT_USER, appKey, L"DllSurrogate", std::wstring(sys) + L"\\prevhost.exe");
+    SetRegString(HKEY_CURRENT_USER, clsidKey, L"AppID", APPID);
+    DeleteRegValue(clsidKey, L"DisableLowILProcessIsolation");
+    DeleteRegValue(clsidKey, L"AutomaticallyPreviewUntrustedFiles");
+}
+
 std::wstring NativeRegistryService::GetRegString(HKEY root, const std::wstring& subkey, const wchar_t* valueName) {
     HKEY hKey = NULL;
     std::wstring result;
@@ -509,9 +530,7 @@ void NativeRegistryService::SetCodeFormatsEnabled(bool enable) {
         std::wstring cKey = L"Software\\Classes\\CLSID\\" + std::wstring(CODE_CLSID);
         SetRegString(HKEY_CURRENT_USER, cKey, nullptr, L"ShellThumbs Code Preview Handler");
         SetRegString(HKEY_CURRENT_USER, cKey, L"DisplayName", L"ShellThumbs Code Preview Handler");
-        SetRegString(HKEY_CURRENT_USER, cKey, L"AppID", APPID);
-        SetRegDword(HKEY_CURRENT_USER, cKey, L"DisableLowILProcessIsolation", 1);
-        SetRegDword(HKEY_CURRENT_USER, cKey, L"AutomaticallyPreviewUntrustedFiles", 1);
+        UseOwnPreviewHost(cKey);
         SetRegString(HKEY_CURRENT_USER, cKey + L"\\InprocServer32", nullptr, targetDll);
         SetRegString(HKEY_CURRENT_USER, cKey + L"\\InprocServer32", L"ThreadingModel", L"Both");
         SetRegString(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\PreviewHandlers", CODE_CLSID,
@@ -520,9 +539,7 @@ void NativeRegistryService::SetCodeFormatsEnabled(bool enable) {
         std::wstring mKey = L"Software\\Classes\\CLSID\\" + std::wstring(MD_CLSID);
         SetRegString(HKEY_CURRENT_USER, mKey, nullptr, L"ShellThumbs Markdown Preview Handler");
         SetRegString(HKEY_CURRENT_USER, mKey, L"DisplayName", L"ShellThumbs Markdown Preview Handler");
-        SetRegString(HKEY_CURRENT_USER, mKey, L"AppID", APPID);
-        SetRegDword(HKEY_CURRENT_USER, mKey, L"DisableLowILProcessIsolation", 1);
-        SetRegDword(HKEY_CURRENT_USER, mKey, L"AutomaticallyPreviewUntrustedFiles", 1);
+        UseOwnPreviewHost(mKey);
         SetRegString(HKEY_CURRENT_USER, mKey + L"\\InprocServer32", nullptr, targetDll);
         SetRegString(HKEY_CURRENT_USER, mKey + L"\\InprocServer32", L"ThreadingModel", L"Both");
         SetRegString(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\PreviewHandlers", MD_CLSID,
@@ -616,9 +633,7 @@ void NativeRegistryService::SetCodeGroupEnabled(CodeGroup group, bool enable) {
         std::wstring cKey = L"Software\\Classes\\CLSID\\" + std::wstring(CODE_CLSID);
         SetRegString(HKEY_CURRENT_USER, cKey, nullptr, L"ShellThumbs Code Preview Handler");
         SetRegString(HKEY_CURRENT_USER, cKey, L"DisplayName", L"ShellThumbs Code Preview Handler");
-        SetRegString(HKEY_CURRENT_USER, cKey, L"AppID", APPID);
-        SetRegDword(HKEY_CURRENT_USER, cKey, L"DisableLowILProcessIsolation", 1);
-        SetRegDword(HKEY_CURRENT_USER, cKey, L"AutomaticallyPreviewUntrustedFiles", 1);
+        UseOwnPreviewHost(cKey);
         SetRegString(HKEY_CURRENT_USER, cKey + L"\\InprocServer32", nullptr, targetDll);
         SetRegString(HKEY_CURRENT_USER, cKey + L"\\InprocServer32", L"ThreadingModel", L"Both");
         SetRegString(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\PreviewHandlers", CODE_CLSID,
@@ -706,10 +721,8 @@ void NativeRegistryService::SetFormatHandlers(FormatItemState& fmt, bool enableT
         if (canSetThumbnail) {
             std::wstring clsidKey = L"Software\\Classes\\CLSID\\" + fmt.thumbnailClsid;
             SetRegString(HKEY_CURRENT_USER, clsidKey, nullptr, fmt.displayName);
-            const FormatDescriptor* fd = FormatRegistry::FindByExtension(fmt.extension.c_str());
-            if (fd && fd->preferFilePath) {
-                SetRegDword(HKEY_CURRENT_USER, clsidKey, L"DisableProcessIsolation", 1);
-            }
+            // Never inside Explorer itself; the original ShellThumbs did that for .sbsar.
+            DeleteRegValue(clsidKey, L"DisableProcessIsolation");
             SetRegString(HKEY_CURRENT_USER, clsidKey + L"\\InprocServer32", nullptr, targetDll);
             SetRegString(HKEY_CURRENT_USER, clsidKey + L"\\InprocServer32", L"ThreadingModel", L"Both");
 
@@ -735,7 +748,7 @@ void NativeRegistryService::SetFormatHandlers(FormatItemState& fmt, bool enableT
         std::wstring clsidKey = L"Software\\Classes\\CLSID\\" + fmt.previewClsid;
         SetRegString(HKEY_CURRENT_USER, clsidKey, nullptr, prevName);
         SetRegString(HKEY_CURRENT_USER, clsidKey, L"DisplayName", prevName);
-        SetRegString(HKEY_CURRENT_USER, clsidKey, L"AppID", APPID);
+        UseOwnPreviewHost(clsidKey);
         SetRegString(HKEY_CURRENT_USER, clsidKey + L"\\InprocServer32", nullptr, targetDll);
         SetRegString(HKEY_CURRENT_USER, clsidKey + L"\\InprocServer32", L"ThreadingModel", L"Both");
 
@@ -802,6 +815,7 @@ void NativeRegistryService::UninstallAllFormats(std::vector<FormatItemState>& fo
     SetCodeFormatsEnabled(false);
     if (!IsRunningPackaged()) {
         CleanAllOurProgIdShellEx();
+        DeleteSubKeyTree(HKEY_CURRENT_USER, L"Software\\Classes\\AppID\\" + std::wstring(APPID));
     }
     RestartExplorer();
 }

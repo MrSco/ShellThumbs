@@ -70,8 +70,8 @@ void AppState::LoadSettingsFromRegistry() {
     raw_max_size = NativeRegistryService::GetSettingInt(L"RawMaxFileSizeMB", 3);
     markdown_theme = NativeRegistryService::GetSettingInt(L"MarkdownTheme", 0);
     markdown_font_size = NativeRegistryService::GetSettingInt(L"MarkdownFontSize", 1);
-    markdown_load_github_assets = (NativeRegistryService::GetSettingInt(L"MarkdownLoadGithubAssets", 1) != 0);
-    markdown_video_player = (NativeRegistryService::GetSettingInt(L"MarkdownVideoPlayer", 1) != 0);
+    markdown_load_web_images = (NativeRegistryService::GetSettingInt(L"MarkdownLoadWebImages", 0) != 0);
+    markdown_video_player = (NativeRegistryService::GetSettingInt(L"MarkdownVideoPlayer", 0) != 0);
     doc_max_size = NativeRegistryService::GetSettingInt(L"DocMaxFileSizeMB", 3);
     table_theme = NativeRegistryService::GetSettingInt(L"TableTheme", 0);
     table_max_rows = NativeRegistryService::GetSettingInt(L"TableMaxRows", 1);

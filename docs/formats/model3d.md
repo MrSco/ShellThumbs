@@ -1,14 +1,14 @@
-# Model3D (`.obj`, `.fbx`, `.glb`, `.gltf`, `.stl`, `.ply`, `.dae`, `.3ds`, `.usd`, `.usdz`)
+# Model3D (`.dae`, `.3ds`, `.usd`, `.usdz`)
 
 Header: [`src/formats/model3d/Model3DRender.h`](../../src/formats/model3d/Model3DRender.h)  
 Implementation: [`src/formats/model3d/Model3DRender.cpp`](../../src/formats/model3d/Model3DRender.cpp)
 
-Core Direct3D 11 3D mesh parser and renderer, used both directly for standard 3D formats and as the shared backend for `amf`, `flt`, `ms3d`, `rhino3dm`, `step`, and `wrl`.
+Core Direct3D 11 3D mesh parser and renderer, used directly for the formats above and as the shared backend for `amf`, `flt`, `ms3d`, `rhino3dm`, IGES and `wrl`. STL, 3MF, GLB, glTF, FBX, OBJ, PLY and STEP are drawn by [`src/formats/model`](model.md) instead.
 
 ## Parsing & Rendering Logic
 
 1. **Format Parsers**:
-   - Hand-crafted native parsers for `.obj`, `.stl` (ASCII & binary), `.ply`, `.glb`/`.gltf`, `.fbx`, `.dae` (Collada), `.3ds`, and `.usd`/`.usdz` (using `puff.h` for deflate decompression where needed).
+   - Hand-crafted native parsers for `.dae` (Collada), `.3ds`, and `.usd`/`.usdz` (using `puff.h` for deflate decompression where needed).
    - Populates `MeshData` (`vertices`, `indices`, `bMin`/`bMax` bounding box).
 2. **Direct3D 11 Pipeline**:
    - Compiles/loads `MeshVS.h` and `MeshPS.h` shaders with a `ConstantBufferData` (`worldViewProj`, `world`, `lightDir`, `cameraPos`, `baseColor`).

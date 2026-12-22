@@ -303,7 +303,7 @@ bool ExtractResinImage(const uint8_t* data, size_t size, std::vector<uint8_t>& o
         uint32_t offset = *(const uint32_t*)&data[344];
         uint32_t totalBytes = *(const uint32_t*)&data[348];
         if (w > 0 && h > 0 && w < 2048 && h < 2048 && totalBytes == w * h * 2) {
-            if (offset + totalBytes <= size) {
+            if ((uint64_t)offset + totalBytes <= size) {
                 return ConvertRgb565ToBmp(&data[offset], w, h, outImage);
             }
         }
@@ -313,13 +313,13 @@ bool ExtractResinImage(const uint8_t* data, size_t size, std::vector<uint8_t>& o
     if (size >= 80 && *(const uint32_t*)data == 0x12fd0019) {
         uint32_t p0Off = *(const uint32_t*)&data[60];
         uint32_t p1Off = *(const uint32_t*)&data[72];
-        uint32_t chosenOff = (p1Off > 0 && p1Off + 16 <= size) ? p1Off : p0Off;
-        if (chosenOff > 0 && chosenOff + 16 <= size) {
+        uint32_t chosenOff = (p1Off > 0 && (uint64_t)p1Off + 16 <= size) ? p1Off : p0Off;
+        if (chosenOff > 0 && (uint64_t)chosenOff + 16 <= size) {
             uint32_t w = *(const uint32_t*)&data[chosenOff];
             uint32_t h = *(const uint32_t*)&data[chosenOff + 4];
             uint32_t dataOff = *(const uint32_t*)&data[chosenOff + 8];
             uint32_t streamBytes = *(const uint32_t*)&data[chosenOff + 12];
-            if (w > 0 && h > 0 && w < 2048 && h < 2048 && dataOff + streamBytes <= size) {
+            if (w > 0 && h > 0 && w < 2048 && h < 2048 && (uint64_t)dataOff + streamBytes <= size) {
                 // Decode RLE15 into 24-bit BMP
                 uint32_t rowSize = ((w * 3 + 3) / 4) * 4;
                 uint32_t imageSize = rowSize * h;

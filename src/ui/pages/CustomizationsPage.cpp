@@ -148,14 +148,15 @@ Spec BuildCustomizationsPage(AppState& state) {
          Loc::Tr("custom.md_font.opt_large", "Large (16px)")},
         state.markdown_font_size, L"MarkdownFontSize", 210.0f));
     custom_sections.push_back(SettingsCard{
-        .header = Loc::Tr("custom.md_github.header", "Load GitHub Assets"),
-        .description = Loc::Tr("custom.md_github.desc", "Download and render remote GitHub-hosted media assets (e.g. "
-                                                        "github.com/user-attachments/assets) in Markdown previews"),
+        .header = Loc::Tr("custom.md_web.header", "Load Web Images"),
+        .description = Loc::Tr("custom.md_web.desc",
+                               "Download pictures from the internet when a Markdown file is previewed. "
+                               "Their servers can see your address and when you looked"),
         .icon = IconGlyph{U'\uE753', "Segoe Fluent Icons", 18.0f},
-        .content = FluentToggle(state.markdown_load_github_assets,
+        .content = FluentToggle(state.markdown_load_web_images,
                                 [&state](bool on) {
-                                    state.markdown_load_github_assets = on;
-                                    NativeRegistryService::SetSettingInt(L"MarkdownLoadGithubAssets", on ? 1 : 0);
+                                    state.markdown_load_web_images = on;
+                                    NativeRegistryService::SetSettingInt(L"MarkdownLoadWebImages", on ? 1 : 0);
                                     NativeRegistryService::NotifySettingsChanged(false);
                                 }),
     });

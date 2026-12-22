@@ -255,7 +255,7 @@ bool ExtractOLEDocThumbnail(const uint8_t* p, size_t size, std::vector<uint8_t>&
         uint32_t startSec = *(const uint32_t*)(entry + 116);
         uint64_t streamSize = *(const uint64_t*)(entry + 120);
 
-        if (nameLen > 2 && entryType == 2 && streamSize >= miniCutoff && streamSize < 50 * 1024 * 1024) {
+        if (nameLen > 2 && nameLen <= 64 && entryType == 2 && streamSize >= miniCutoff && streamSize < 50 * 1024 * 1024) {
             std::wstring name((const wchar_t*)entry, nameLen / 2);
             if (name.find(L"SummaryInformation") != std::wstring::npos ||
                 name.find(L"C3teagxw") != std::wstring::npos) {
@@ -270,10 +270,10 @@ bool ExtractOLEDocThumbnail(const uint8_t* p, size_t size, std::vector<uint8_t>&
                 if (summaryData.size() > streamSize) summaryData.resize((size_t)streamSize);
 
                 if (summaryData.size() >= 48) {
-                    uint32_t secOffset = *(const uint32_t*)(summaryData.data() + 44);
+                    size_t secOffset = *(const uint32_t*)(summaryData.data() + 44);
                     if (secOffset + 8 <= summaryData.size()) {
                         uint32_t numProps = *(const uint32_t*)(summaryData.data() + secOffset + 4);
-                        for (uint32_t pi = 0; pi < numProps && secOffset + 8 + (pi + 1) * 8 <= summaryData.size();
+                        for (uint32_t pi = 0; pi < numProps && secOffset + 8 + ((size_t)pi + 1) * 8 <= summaryData.size();
                              ++pi) {
                             uint32_t propId = *(const uint32_t*)(summaryData.data() + secOffset + 8 + pi * 8);
                             uint32_t propOffset = *(const uint32_t*)(summaryData.data() + secOffset + 12 + pi * 8);

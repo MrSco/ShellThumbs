@@ -52,7 +52,7 @@ static int g_failures = 0;
 static void TestFormatRegistryAndCodeExtensions() {
     std::printf("[Test] FormatRegistry & CodeExtensions...\n");
     const auto& formats = FormatRegistry::GetAllFormats();
-    EXPECT_EQ(formats.size(), static_cast<size_t>(171));
+    EXPECT_EQ(formats.size(), static_cast<size_t>(172));
 
     std::set<std::wstring> seenExts;
     for (const auto& fmt : formats) {

@@ -61,36 +61,20 @@ static std::wstring GetLocalCachePathForUrl(const std::wstring& url, const wchar
     return basePath + ext;
 }
 
-static bool IsGithubAssetUrl(const std::wstring& url) {
-    auto containsNoCase = [](const std::wstring& haystack, const wchar_t* needle) {
-        size_t nLen = wcslen(needle);
-        if (haystack.size() < nLen) return false;
-        for (size_t i = 0; i <= haystack.size() - nLen; ++i) {
-            if (_wcsnicmp(haystack.c_str() + i, needle, nLen) == 0) return true;
-        }
-        return false;
-    };
-    return containsNoCase(url, L"github.com/") || containsNoCase(url, L"githubusercontent.com/") ||
-           containsNoCase(url, L"githubassets.com/");
-}
-
+// Fetching a picture tells its server when, and from which address, the document was looked at, so it is off
+// until switched on in Customizations.
 static bool ShouldLoadRemoteAsset(const std::wstring& url) {
-    if (IsGithubAssetUrl(url)) {
-        HKEY hKey = nullptr;
-        DWORD val = 1;
-        if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\ShellThumbs\\Settings", 0, KEY_READ, &hKey) == ERROR_SUCCESS) {
-            DWORD cb = sizeof(val);
-            RegQueryValueExW(hKey, L"MarkdownLoadGithubAssets", nullptr, nullptr, (LPBYTE)&val, &cb);
-            RegCloseKey(hKey);
-        }
-        return val != 0;
-    }
-    return true;
+    if (_wcsnicmp(url.c_str(), L"https://", 8) != 0) return false;
+    DWORD val = 0;
+    DWORD cb = sizeof(val);
+    return RegGetValueW(HKEY_CURRENT_USER, L"Software\\ShellThumbs\\Settings", L"MarkdownLoadWebImages",
+                        RRF_RT_REG_DWORD, nullptr, &val, &cb) == ERROR_SUCCESS &&
+           val != 0;
 }
 
 static bool IsMarkdownVideoPlayerEnabled() {
     HKEY hKey = nullptr;
-    DWORD val = 1;
+    DWORD val = 0;
     if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\ShellThumbs\\Settings", 0, KEY_READ, &hKey) == ERROR_SUCCESS) {
         DWORD cb = sizeof(val);
         RegQueryValueExW(hKey, L"MarkdownVideoPlayer", nullptr, nullptr, (LPBYTE)&val, &cb);
@@ -116,7 +100,7 @@ static bool DownloadUrlWithWinHttp(const std::wstring& url, const std::wstring& 
 
     DWORD timeouts = 8000;
     WinHttpSetTimeouts(hSession, timeouts, timeouts, timeouts, 15000);
-    DWORD redirectPolicy = WINHTTP_OPTION_REDIRECT_POLICY_ALWAYS;
+    DWORD redirectPolicy = WINHTTP_OPTION_REDIRECT_POLICY_DISALLOW_HTTPS_TO_HTTP;
     WinHttpSetOption(hSession, WINHTTP_OPTION_REDIRECT_POLICY, &redirectPolicy, sizeof(redirectPolicy));
 
     bool ok = false;
@@ -126,6 +110,11 @@ static bool DownloadUrlWithWinHttp(const std::wstring& url, const std::wstring& 
         HINTERNET hRequest = WinHttpOpenRequest(hConnect, L"GET", path[0] ? path : L"/", nullptr, WINHTTP_NO_REFERER,
                                                 WINHTTP_DEFAULT_ACCEPT_TYPES, flags);
         if (hRequest) {
+            // Never answer a server's request to sign in with the user's Windows account, and send no cookies.
+            DWORD autologon = WINHTTP_AUTOLOGON_SECURITY_LEVEL_HIGH;
+            WinHttpSetOption(hRequest, WINHTTP_OPTION_AUTOLOGON_POLICY, &autologon, sizeof(autologon));
+            DWORD off = WINHTTP_DISABLE_COOKIES | WINHTTP_DISABLE_AUTHENTICATION;
+            WinHttpSetOption(hRequest, WINHTTP_OPTION_DISABLE_FEATURE, &off, sizeof(off));
             if (WinHttpSendRequest(hRequest, WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0) &&
                 WinHttpReceiveResponse(hRequest, nullptr)) {
                 DWORD statusCode = 0;

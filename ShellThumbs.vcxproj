@@ -82,6 +82,19 @@
     <ClCompile Include="src\formats\sbsar\SbsarRender.cpp" />
     <ClCompile Include="src\formats\psd\PsdRender.cpp" />
     <ClCompile Include="src\formats\dxf\DxfRender.cpp" />
+    <ClCompile Include="src\formats\model\fbx.cpp" />
+    <ClCompile Include="src\formats\model\formats.cpp" />
+    <ClCompile Include="src\formats\model\gpu.cpp" />
+    <ClCompile Include="src\formats\model\loaders.cpp" />
+    <ClCompile Include="src\formats\model\ModelRender.cpp" />
+    <ClCompile Include="src\formats\model\render.cpp" />
+    <ClCompile Include="src\formats\model\textures.cpp" />
+    <ClCompile Include="src\formats\model\threemf.cpp" />
+    <ClCompile Include="src\formats\model\zip.cpp" />
+    <ClCompile Include="third_party\ufbx\ufbx.c">
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+    </ClCompile>
     <ClCompile Include="src\formats\model3d\Model3DRender.cpp" />
     <ClCompile Include="src\formats\model3d\puff.c" />
     <ClCompile Include="src\formats\vector\VectorRender.cpp" />

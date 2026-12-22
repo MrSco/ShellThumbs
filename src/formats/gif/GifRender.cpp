@@ -322,7 +322,9 @@ HRESULT RenderGifToWindow(const wchar_t* filePath, IStream* inStream, HWND hwnd)
             f0->GetSize(&globalW, &globalH);
         }
     }
-    if (globalW == 0 || globalH == 0) return E_FAIL;
+    // The size comes from the file: at most 100 million pixels, and as many frames as fit in 512 MB
+    const uint64_t canvasPixels = (uint64_t)globalW * globalH;
+    if (canvasPixels == 0 || canvasPixels > 100000000) return E_FAIL;
 
     RECT rcClient{};
     GetClientRect(hwnd, &rcClient);
@@ -332,7 +334,7 @@ HRESULT RenderGifToWindow(const wchar_t* filePath, IStream* inStream, HWND hwnd)
     if (previewH <= 0) previewH = 400;
 
     // Limit maximum loaded preview frames to 64 to conserve memory
-    UINT maxFrames = (std::min)(64U, frameCount);
+    UINT maxFrames = (UINT)(std::min<uint64_t>)((std::min)(64U, frameCount), (128ull << 20) / canvasPixels);
     auto state = std::make_unique<GifPreviewState>();
     state->frames.reserve(maxFrames);
 
@@ -408,6 +410,7 @@ HRESULT RenderGifToWindow(const wchar_t* filePath, IStream* inStream, HWND hwnd)
                                     WICBitmapPaletteTypeCustom)))
             continue;
 
+        if ((uint64_t)frameW * frameH > 100000000) continue;
         std::vector<uint32_t> subPixels((size_t)frameW * (size_t)frameH);
         if (FAILED(conv->CopyPixels(nullptr, frameW * 4, frameW * 4 * frameH, (BYTE*)subPixels.data()))) continue;
 

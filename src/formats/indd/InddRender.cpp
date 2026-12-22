@@ -147,13 +147,13 @@ static bool ReadZipCentralDirectory(const uint8_t* p, size_t size, std::vector<Z
 }
 
 static bool ExtractZipFileData(const uint8_t* p, size_t size, const ZipEntry& entry, std::vector<uint8_t>& out) {
-    if (entry.localOffset + 30 > size) return false;
+    if (size < 30 || entry.localOffset > size - 30) return false;
     const uint8_t* loc = &p[entry.localOffset];
     if (loc[0] != 'P' || loc[1] != 'K' || loc[2] != 0x03 || loc[3] != 0x04) return false;
 
     uint16_t nameLen = *(const uint16_t*)&loc[26];
     uint16_t extraLen = *(const uint16_t*)&loc[28];
-    size_t dataOffset = entry.localOffset + 30 + nameLen + extraLen;
+    size_t dataOffset = (size_t)entry.localOffset + 30 + nameLen + extraLen;
     if (dataOffset + entry.compSize > size) return false;
 
     const uint8_t* src = &p[dataOffset];

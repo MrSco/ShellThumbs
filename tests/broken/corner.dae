@@ -1,0 +1,1 @@
+<COLLADA><mesh><source id="p"><float_array>0 0 0 1 0 0 0 1 0 </float_array></source><vertices id="v"><input semantic="POSITION" source="#p"/></vertices><triangles><input semantic="VERTEX" source="#v" offset="0"/><p>0 1 2 0 9 1</p></triangles></mesh></COLLADA>

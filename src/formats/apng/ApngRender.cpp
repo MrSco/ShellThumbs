@@ -204,6 +204,11 @@ static void WriteBE32(uint8_t* p, uint32_t v) {
     p[3] = (uint8_t)v;
 }
 
+// The sizes come from the file: at most 100 million pixels a picture, and for the animation as much as fits in
+// 512 MB and five seconds of reading. What was read by then still plays.
+constexpr uint64_t MAX_PIXELS = 100000000, MAX_ANIMATION_PIXELS = 128ull << 20;
+constexpr ULONGLONG MAX_READ_MS = 5000;
+
 struct ParsedApngFrame {
     uint32_t width{0};
     uint32_t height{0};
@@ -326,7 +331,10 @@ static bool ParseApngBytes(const std::vector<uint8_t>& data, ParsedApng& apng) {
         }
     }
 
-    if (apng.globalW == 0 || apng.globalH == 0 || tempFrames.empty()) return false;
+    auto fits = [](uint32_t w, uint32_t h) { return w > 0 && h > 0 && (uint64_t)w * h <= MAX_PIXELS; };
+    if (!fits(apng.globalW, apng.globalH) || apng.ihdr_tail.size() != 5 || tempFrames.empty()) return false;
+    for (const auto& f : tempFrames)
+        if (!fits(f.width, f.height)) return false;
     apng.frames = std::move(tempFrames);
     return true;
 }
@@ -624,7 +632,10 @@ HRESULT RenderApngToWindow(const wchar_t* filePath, IStream* stream, HWND hwnd) 
     uint32_t prevX = 0, prevY = 0, prevW = 0, prevH = 0;
     uint8_t prevDisp = 0;
 
+    const ULONGLONG started = GetTickCount64();
+    const uint64_t canvasPixels = (uint64_t)apng.globalW * apng.globalH;
     for (size_t i = 0; i < apng.frames.size(); ++i) {
+        if (i > 0 && ((i + 1) * canvasPixels > MAX_ANIMATION_PIXELS || GetTickCount64() - started > MAX_READ_MS)) break;
         const auto& f = apng.frames[i];
 
         // 1. Dispose previous frame

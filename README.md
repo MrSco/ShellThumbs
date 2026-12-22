@@ -92,14 +92,16 @@ ShellThumbs supports **172 primary formats** and **636 programming language code
 
 ## Installation
 
-There is no download of this fork yet. [Build it](docs/BUILD_GUIDE.md) with Visual Studio 2022 or newer (the Build Tools are enough):
+Download one of these from the [latest release](https://github.com/MrSco/ShellThumbs/releases/latest):
 
-```powershell
-git submodule update --init --recursive
-.\build.ps1 -Target portable      # release\ShellThumbs.exe
-```
+- **`ShellThumbsSetup.exe`**: the installer, with a Start menu entry and an uninstaller
+- **`ShellThumbs.exe`**: the same program without an installer. Keep it where you want it, and use its uninstall button before you delete it
 
-Start `release\ShellThumbs.exe` and switch on the formats you want. It installs for you only, without administrator rights. The original's installers, its WinGet package and its website are at [jishnu-kv/ShellThumbs](https://github.com/jishnu-kv/ShellThumbs); they do not contain these changes. Both use the same registration, so use one or the other.
+Start ShellThumbs and switch on the formats you want. It works for you only and needs no administrator rights. File managers that were open may need a restart.
+
+The files are not code-signed, so Windows SmartScreen may warn about an unknown publisher. `SHA256SUMS.txt` has their checksums. You can also [build it yourself](docs/BUILD_GUIDE.md).
+
+The original's installers, its WinGet package and its website are at [jishnu-kv/ShellThumbs](https://github.com/jishnu-kv/ShellThumbs); they do not contain these changes. Both use the same registration, so use one or the other.
 
 ---
 

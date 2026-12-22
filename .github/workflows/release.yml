@@ -88,8 +88,12 @@ jobs:
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
           prerelease: ${{ steps.ver.outputs.is_prerelease }}
-          generate_release_notes: true
+          # Try the files, then publish it by hand
+          draft: true
           files: |
             release\ShellThumbsSetup.exe
             release\ShellThumbs.exe
             release\SHA256SUMS.txt
+            LICENSE
+            THIRD_PARTY_LICENSES.md
+            THIRD_PARTY_NOTICES.md

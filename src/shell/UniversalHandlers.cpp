@@ -640,7 +640,7 @@ HRESULT UniversalThumbnailProvider::QueryInterface(REFIID riid, void** ppv) {
     } else if (riid == IID_IPersistFile || riid == IID_IPersist) {
         *ppv = static_cast<IPersistFile*>(this);
     } else if (riid == IID_IInitializeWithStream) {
-        if (desc_ && desc_->preferFilePath) return E_NOINTERFACE;
+        // Always offered: Windows gives thumbnail code in its isolated host a stream and never a path.
         *ppv = static_cast<IInitializeWithStream*>(this);
     } else if (riid == IID_IInitializeWithFile) {
         *ppv = static_cast<IInitializeWithFile*>(this);

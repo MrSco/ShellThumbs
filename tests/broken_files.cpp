@@ -69,6 +69,12 @@ void Thumbnail(REFCLSID id, const wchar_t* path) {
         InterlockedIncrement(&g_faults);
         return;
     }
+    // Windows hands thumbnail code in its isolated host a stream only: without this there would be no thumbnail
+    ComPtr<IInitializeWithStream> stream;
+    if (FAILED(t.As(&stream))) {
+        printf("takes no stream; ");
+        InterlockedIncrement(&g_faults);
+    }
     HBITMAP b = nullptr;
     WTS_ALPHATYPE alpha;
     if (SUCCEEDED(Open(t.Get(), path))) t->GetThumbnail(256, &b, &alpha);

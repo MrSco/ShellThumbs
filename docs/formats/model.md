@@ -14,4 +14,4 @@ Source: [`src/formats/model`](../../src/formats/model). Told apart by their cont
 
 After changing `shaders.hlsl`, run `src/formats/model/`'s shaders through `fxc` again to make the `.h` files.
 
-`.gltf` may keep its data in a separate `.bin`, `.png` or `.jpg`. Only plain names in the same folder are read: no folders, drives, links or addresses (`PlainName` in `mesh.h`).
+`.gltf` may keep its data in a separate `.bin`, `.png` or `.jpg`. Only plain names in the same folder are read: no folders, drives, links or addresses (`PlainName` in `mesh.h`). Windows makes thumbnails from the file alone, so such a file has a preview but may keep its icon; a `.gltf` with everything inside gets a thumbnail too.
